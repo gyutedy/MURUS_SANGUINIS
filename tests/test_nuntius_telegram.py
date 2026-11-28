@@ -201,6 +201,12 @@ def test_t84_le_guide_couvre_chaque_commande():
 
     assert "/guide" in guide.index()
 
+    # les exemples ne doivent pas ressembler a une donnee reelle : un operateur lit
+    # "PREME" comme une obligation (panne signalee le 2026-11-28)
+    source_guide = (RACINE / "FR_A_CERVEAU/SF_09_NUNTIUS/CODEBASE/guide.py").read_text(encoding="utf-8")
+    assert "PREME" not in source_guide, "un nom de campagne reel traine dans les exemples"
+    assert "<NOM_CAMPAGNE>" in source_guide, "les exemples doivent etre des placeholders"
+
     # le flux doit montrer la suite par des fleches, dans l'ordre reel
     flux = guide.section("flux")
     assert flux.count("v" + chr(10)) >= 8 or flux.count("->") >= 3,         "le flux n'a pas de fleches"

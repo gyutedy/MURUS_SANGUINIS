@@ -1,4 +1,4 @@
-"""Commandes /campagne et /directive — la campagne et ses declarations.\n\n/campagne                      l'etat : quelle campagne est active, lesquelles existent\n/campagne <star> <token>       l'etat detaille de cette campagne\n/campagne <star> <token> go    activer (et desactiver les autres dans le meme geste)\n/campagne <star> <token> nogo  desactiver\n\n/directive                     ce qui est declare, et ce qui manque\n/directive <bloc cle: valeur>  appliquer un bloc, chaque info a sa place\n"""
+"""Commandes /campagne et /directive — la campagne et ses declarations.\n\n/campagne                      l'etat : quelle campagne est active, lesquelles existent\n/campagne <NOM_CAMPAGNE> <TOKEN>       l'etat detaille de cette campagne\n/campagne <NOM_CAMPAGNE> <TOKEN> go    activer (et desactiver les autres dans le meme geste)\n/campagne <NOM_CAMPAGNE> <TOKEN> nogo  desactiver\n\n/directive                     ce qui est declare, et ce qui manque\n/directive <bloc cle: valeur>  appliquer un bloc, chaque info a sa place\n"""
 from __future__ import annotations
 
 import sys
@@ -11,11 +11,11 @@ import directives  # noqa: E402
 
 AIDE_CAMPAGNE = (
     "/campagne — la campagne active\n"
-    "/campagne <star> <token> — l'etat de cette campagne\n"
-    "/campagne <star> <token> go — l'activer (une seule active a la fois)\n"
-    "/campagne <star> <token> nogo — la desactiver\n"
-    "/campagne nouvelle <nom> <star> dir — NOUVELLE campagne, MEME directive (seule la VOD change)\n"
-    "/campagne nouvelle <nom> <star> — campagne NEUVE : sa directive reste a declarer")
+    "/campagne <NOM_CAMPAGNE> <TOKEN> — l'etat de cette campagne\n"
+    "/campagne <NOM_CAMPAGNE> <TOKEN> go — l'activer (une seule active a la fois)\n"
+    "/campagne <NOM_CAMPAGNE> <TOKEN> nogo — la desactiver\n"
+    "/campagne nouvelle <NOM_CAMPAGNE> <STAR> dir — NOUVELLE campagne, MEME directive (seule la VOD change)\n"
+    "/campagne nouvelle <NOM_CAMPAGNE> <STAR> — campagne NEUVE : sa directive reste a declarer")
 
 AIDE_DIRECTIVE = (
     "/directive — ce qui est declare et ce qui manque\n"
