@@ -46,6 +46,7 @@ NOMS_ATTENDUS = {
     "lancer": "ouvrir une fregate (siege, look, postprod, livraison)",
     "campagne": "voir, activer ou desactiver une campagne",
     "watermark": "voir ou remplacer le PNG du watermark",
+    "guide": "le guide : chaque commande, sa forme exacte et un exemple",
     "directive": "recevoir un bloc de directive et le repartir",
     "rendu": "lancer les 9 clips (mode non-live)",
     "vive": "lancer la coupe par le moteur (mode live)",
@@ -54,7 +55,7 @@ NOMS_ATTENDUS = {
 }
 ARGUMENTS_REQUIS = {"rapport": True, "verdict": True, "lancer": True}
 ARGUMENTS_AUTORISES = {"rapport", "publier", "stop", "verdict", "parcours", "lancer",
-                       "campagne", "directive"}
+                       "campagne", "directive", "guide"}
 
 AIDE = (
     "MURUS — commandes\n"
@@ -64,7 +65,7 @@ AIDE = (
     "/rendu — lance les 9 clips\n"
     "/stop <run> — arrete un run\n"
     "/publier — voir la phrase de validation complete\n"
-    "/aide — ce message"
+    "/guide — le guide complet (forme exacte + exemple pour chaque commande)"
 )
 
 

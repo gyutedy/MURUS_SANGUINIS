@@ -174,6 +174,30 @@ def test_t81_stop_sans_argument_montre_ce_qui_tourne():
     finally:
         nuntius.api = vrai
 
+def test_t84_le_guide_couvre_chaque_commande():
+    """Le guide doit couvrir ce qui existe, avec la forme exacte et un exemple."""
+    import guide
+    import nuntius
+
+    tout = "\n".join("\n".join(x["lignes"]) for x in guide.SECTIONS.values())
+    assert len(guide.section("toutes")) <= 3800, "le guide complet depasse la limite Telegram"
+    for commande in nuntius.COMMANDES:
+        if commande in ("/aide", "/guides"):
+            continue
+        nom = commande.lstrip("/")
+        assert "/" + nom in tout, "commande absente du guide : %s" % commande
+
+    attendus = {"campagne", "directive", "watermark", "siege", "verdict", "parcours",
+                "rendu", "stop", "publication"}
+    assert set(guide.SECTIONS) == attendus, "sections du guide incompletes"
+
+    for cle, section in guide.SECTIONS.items():
+        texte = "\n".join(section["lignes"])
+        assert "Exemple" in texte or "Colle le bloc" in texte,             "section sans exemple copiable : %s" % cle
+        assert len(texte) < 3900, "section trop longue pour Telegram : %s" % cle
+
+    assert "/guide" in guide.index()
+
 
 if __name__ == "__main__":
     sys.exit(_main())

@@ -15,7 +15,8 @@
  */
 
 const NOMS = new Set(["etat", "clips", "rapport", "parcours", "verdict", "lancer",
-  "campagne", "directive", "watermark", "rendu", "vive", "publier", "stop", "aide"]);
+  "campagne", "directive", "watermark", "guide", "rendu", "vive", "publier",
+  "stop", "aide"]);
 const AIDE =
   "MURUS — commandes\n" +
   "/etat — ce qui tourne, ce qui a echoue\n" +
@@ -24,6 +25,7 @@ const AIDE =
   "/rendu — lance les 9 clips\n" +
   "/stop <run> — arrete un run\n" +
   "/publier — donne la phrase de validation complete\n" +
+  "/guide — le guide complet (forme exacte + exemple)\n" +
   "/aide — ce message";
 
 // Les seules cles qu'un bloc de directive peut porter.

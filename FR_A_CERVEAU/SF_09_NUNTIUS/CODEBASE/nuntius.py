@@ -25,6 +25,7 @@ import verdicts  # noqa: E402  (registre des verdicts de l'operateur)
 import lancer  # noqa: E402  (ouvrir une fregate, si l'amont est valide)
 import commandes_campagne  # noqa: E402  (campagne et directives)
 import watermark  # noqa: E402  (le PNG du watermark)
+import guide  # noqa: E402  (le guide des commandes)
 
 NL = chr(10)                 # saut de ligne, sans piege d'echappement
 RACINE = Path(__file__).resolve().parents[3]
@@ -166,6 +167,11 @@ def cmd_campagne(arguments, chat_id):
 def cmd_directive(arguments, chat_id):
     """Recoit un bloc et met chaque information a sa place. Une cle inconnue = refus."""
     return commandes_campagne.repondre_directive(arguments)
+
+
+def cmd_guide(arguments, chat_id):
+    """Le guide : forme exacte, effet, exemple. `/guide <section>` pour le detail."""
+    return guide.repondre(arguments)
 
 
 def cmd_watermark(arguments, chat_id):
@@ -385,6 +391,7 @@ def cmd_publier(arguments, chat_id):
 
 
 COMMANDES = {
+    "/guide": cmd_guide, "/guides": cmd_guide,
     "/campagne": cmd_campagne, "/directive": cmd_directive,
     "/watermark": cmd_watermark,
     "/lancer": cmd_lancer, "/etat": cmd_etat, "/clips": cmd_clips, "/rapport": cmd_rapport,
