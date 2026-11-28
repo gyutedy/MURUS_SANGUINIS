@@ -84,6 +84,9 @@ jobs:
           python FR_A_CERVEAU/SF_09_NUNTIUS/CODEBASE/nuntius.py             --commande "${{ inputs.cmd }}"             --arguments "${{ inputs.arguments }}"             --update-id "${{ inputs.update_id }}"             --chat-id "${{ inputs.chat_id }}"             --fichier-id "${{ inputs.fichier_id }}"
 
       - name: Enregistrer les actes (journal, verdicts, campagne, directive)
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_OPERATEUR_ID: ${{ secrets.TELEGRAM_OPERATEUR_ID }}
         run: |
           # Un acte qui n'est pas pousse n'existe pas : le runner disparait avec ses
           # fichiers. On pousse donc TOUT ce qu'une commande peut ecrire.
@@ -101,3 +104,22 @@ jobs:
             sleep 5
           done
           echo "::warning::actes non pousses (course git) — la trace reste dans le log du run"
+          # Un acte non enregistre est un acte perdu (campagne 'test' du 2026-11-28) :
+          # on previent l'operateur au lieu de le laisser croire que c'est fait.
+          python - <<'PY'
+          import json, os, urllib.request
+          jeton = os.environ.get("TELEGRAM_BOT_TOKEN")
+          chat = os.environ.get("TELEGRAM_OPERATEUR_ID")
+          if jeton and chat:
+              corps = json.dumps({"chat_id": int(chat),
+                  "text": "ATTENTION : ton acte n'a pas pu etre enregistre dans le depot "
+                          "(course git perdue). La commande a peut-etre agi, mais rien n'est "
+                          "prouve. Verifie avec /campagne, et recommence si besoin."}).encode()
+              req = urllib.request.Request(
+                  "https://api.telegram.org/bot%s/sendMessage" % jeton, data=corps,
+                  headers={"Content-Type": "application/json"})
+              try:
+                  urllib.request.urlopen(req, timeout=30)
+              except Exception:
+                  pass
+          PY

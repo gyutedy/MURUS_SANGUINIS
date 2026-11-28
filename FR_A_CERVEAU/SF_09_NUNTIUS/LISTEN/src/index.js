@@ -68,9 +68,20 @@ export default {
       return json({ ok: true, ...d });
     }
     await dire(env, d.chat_id, "Recu " + d.commande + " — execution en cours.");
-    const r = await declencher(env, d);
-    if (!r.ok) await dire(env, d.chat_id, "Declenchement GitHub echoue : " + r.error);
-    return json({ ok: r.ok, ...d, dispatched: r.ok });
+    // Une panne APRES l'accuse ne doit jamais etre silencieuse : sans ce try, une
+    // exception laissait l'operateur avec « execution en cours » et rien d'autre.
+    let r;
+    try {
+      r = await declencher(env, d);
+    } catch (e) {
+      r = { ok: false, error: (e && e.message) || String(e) };
+    }
+    if (!r.ok) {
+      await dire(env, d.chat_id,
+        "ECHEC du declenchement : " + r.error +
+        "\nRien n'a ete lance. Reessaie, ou regarde les Actions du depot.");
+    }
+    return json({ ok: r.ok, ...d, dispatched: r.ok, erreur: r.ok ? undefined : r.error });
   },
 };
 
