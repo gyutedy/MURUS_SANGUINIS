@@ -14,8 +14,8 @@ AIDE_CAMPAGNE = (
     "/campagne <star> <token> — l'etat de cette campagne\n"
     "/campagne <star> <token> go — l'activer (une seule active a la fois)\n"
     "/campagne <star> <token> nogo — la desactiver\n"
-    "/campagne nouvelle <star> dir — NOUVELLE campagne, MEME directive (seule la VOD change)\n"
-    "/campagne nouvelle <star> — campagne NEUVE : sa directive reste a declarer")
+    "/campagne nouvelle <nom> <star> dir — NOUVELLE campagne, MEME directive (seule la VOD change)\n"
+    "/campagne nouvelle <nom> <star> — campagne NEUVE : sa directive reste a declarer")
 
 AIDE_DIRECTIVE = (
     "/directive — ce qui est declare et ce qui manque\n"

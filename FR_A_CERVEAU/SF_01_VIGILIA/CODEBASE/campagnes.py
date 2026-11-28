@@ -74,12 +74,16 @@ def noter(**evenement):
     return evenement
 
 
-def nommer(star, token=None):
-    """Le nom interne : la star en majuscules. `Preme` -> `PREME`."""
-    nom = str(star or "").strip().upper().replace(" ", "_")
-    if not nom:
-        raise Refus("une campagne a besoin du nom de sa star")
-    return nom
+def nommer(nom):
+    """Le nom interne d'une CAMPAGNE (l'accord), pas de la star.
+
+    `PREME_202611` est une campagne ; `Preme` est la star qui la porte. Une star peut
+    avoir plusieurs campagnes, donc le nom ne peut pas etre celui de la star.
+    """
+    propre = str(nom or "").strip().upper().replace(" ", "_")
+    if not propre:
+        raise Refus("une campagne a besoin d'un nom")
+    return propre
 
 
 def chemin_directive(token):
@@ -91,27 +95,28 @@ def directive_de(campagne):
     return RACINE / str(campagne.get("directive") or "ARCHIVUM/campaign/campaign_directive.json")
 
 
-def creer(star, token=None, campaign_id=None, platforms=None, directive=None, etat=None,
-          meme_directive=True, activer_par_defaut=True):
+def creer(nom, star=None, token=None, campaign_id=None, platforms=None, directive=None,
+          etat=None, meme_directive=True, activer_par_defaut=True):
     """Declare une nouvelle campagne. Le token est taille ici s'il n'est pas donne.
 
     `meme_directive=True` : on reutilise la directive existante (seule la VOD change).
     `meme_directive=False` : campagne neuve, directive a declarer, et tant qu'elle
     n'est pas prete, aucun siege ne part.
     """
-    nom = nommer(star)
+    propre = nommer(nom)
+    star = str(star or nom).strip()
     d = charger(etat)
-    if nom in d["campagnes"]:
+    if propre in d["campagnes"]:
         raise Refus("la campagne %s existe deja (token %s)"
-                    % (nom, d["campagnes"][nom].get("token")))
+                    % (propre, d["campagnes"][propre].get("token")))
     token = (token or secrets.token_hex(4)).lower()
     for autre, c in d["campagnes"].items():
         if c.get("token") == token:
             raise Refus("ce token est deja celui de %s : un token identifie UNE campagne" % autre)
-    d["campagnes"][nom] = {
-        "star": str(star).strip(),
+    d["campagnes"][propre] = {
+        "star": star,
         "token": token,
-        "campaign_id": campaign_id or ("%s_CLIPIFY_OPEN" % nom),
+        "campaign_id": campaign_id or ("%s_CLIPIFY_OPEN" % propre),
         "statut": "inactive",
         "cree": maintenant(),
         "platforms": list(platforms or []),
@@ -120,28 +125,29 @@ def creer(star, token=None, campaign_id=None, platforms=None, directive=None, et
         "directive_prete": bool(meme_directive),
         "meme_directive": bool(meme_directive),
     }
+    nom = propre
     if not meme_directive:
-        cible = RACINE / d["campagnes"][nom]["directive"]
+        cible = RACINE / d["campagnes"][propre]["directive"]
         cible.parent.mkdir(parents=True, exist_ok=True)
         if not cible.exists():
-            cible.write_text(json.dumps({"campaign_id": d["campagnes"][nom]["campaign_id"]},
+            cible.write_text(json.dumps({"campaign_id": d["campagnes"][propre]["campaign_id"]},
                                         ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     if activer_par_defaut:
         desactivees = []
         for autre_nom, autre in d["campagnes"].items():
-            if autre_nom != nom and autre.get("statut") == "actif":
+            if autre_nom != propre and autre.get("statut") == "actif":
                 autre["statut"] = "inactive"
                 desactivees.append(autre_nom)
-        d["campagnes"][nom]["statut"] = "actif"
-        d["campagnes"][nom]["active_le"] = maintenant()
-        d["actif"] = nom
+        d["campagnes"][propre]["statut"] = "actif"
+        d["campagnes"][propre]["active_le"] = maintenant()
+        d["actif"] = propre
     else:
         desactivees = []
     ecrire(d, etat)
-    noter(acte="creer", campagne=nom, token=token,
-          meme_directive=bool(meme_directive), actif=(d.get("actif") == nom),
+    noter(acte="creer", campagne=propre, star=star, token=token,
+          meme_directive=bool(meme_directive), actif=(d.get("actif") == propre),
           desactivees=desactivees)
-    return d["campagnes"][nom]
+    return d["campagnes"][propre]
 
 
 def marquer_directive_prete(etat=None):
@@ -277,14 +283,15 @@ def main(argv=None):
 
     ap = argparse.ArgumentParser(description="registre des campagnes")
     ap.add_argument("--etat", action="store_true")
-    ap.add_argument("--creer", default=None, metavar="STAR")
+    ap.add_argument("--creer", default=None, metavar="NOM_CAMPAGNE")
+    ap.add_argument("--star", default=None)
     ap.add_argument("--token", default=None)
     ap.add_argument("--activer", default=None, metavar="NOM_OU_TOKEN")
     ap.add_argument("--desactiver", default=None, metavar="NOM_OU_TOKEN")
     args = ap.parse_args(argv)
     try:
         if args.creer:
-            c = creer(args.creer, args.token)
+            c = creer(args.creer, star=args.star, token=args.token)
             print("campagne creee : %s token=%s" % (c["star"], c["token"]))
         if args.activer:
             c, des = activer(args.activer)

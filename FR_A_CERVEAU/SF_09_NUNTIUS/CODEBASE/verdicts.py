@@ -127,7 +127,8 @@ def main(argv=None):
     import argparse
 
     ap = argparse.ArgumentParser(description="registre des verdicts de l'operateur")
-    ap.add_argument("--campagne", default="PREME")
+    ap.add_argument("--campagne", default=None,
+                    help="nom de la campagne ; par defaut, la campagne active")
     ap.add_argument("--mode", default="non-live", choices=sorted(CHAINES))
     ap.add_argument("--etat", action="store_true", help="affiche la chaine et ses verdicts")
     ap.add_argument("--peut", default=None, metavar="FREGATE",
@@ -137,6 +138,19 @@ def main(argv=None):
     ap.add_argument("--fregate", default=None)
     ap.add_argument("--motif", default="")
     args = ap.parse_args(argv)
+
+    if not args.campagne:
+        # aucune valeur inventee : on lit la campagne active, sinon on le dit
+        try:
+            import campagnes
+            actif = campagnes.actif()
+        except Exception:  # noqa: BLE001
+            actif = None
+        if not actif:
+            print("Aucune campagne active : precise --campagne")
+            return 2
+        args.campagne = [n for n, c in campagnes.charger()["campagnes"].items()
+                         if c.get("token") == actif.get("token")][0]
 
     if args.etat:
         for l in etat(args.campagne, args.mode):

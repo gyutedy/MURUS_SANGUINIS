@@ -186,17 +186,37 @@ def cmd_watermark(arguments, chat_id):
 
 def cmd_lancer(arguments, chat_id):
     """Ouvre une fregate. La porte amont est verifiee AVANT tout declenchement."""
-    return lancer.lancer(arguments, verdicts, "PREME",
+    return lancer.lancer(arguments, verdicts, campagne_du_moment(),
                          url_defaut="https://www.twitch.tv/videos/2909800627")
+
+
+def campagne_du_moment():
+    """Le nom de la campagne active. None si aucune : on ne retombe sur AUCUN defaut."""
+    try:
+        import campagnes
+        c = campagnes.actif()
+    except Exception:  # noqa: BLE001
+        return None
+    if not c:
+        return None
+    for nom, entree in campagnes.charger()["campagnes"].items():
+        if entree.get("token") == c.get("token"):
+            return nom
+    return None
 
 
 def cmd_parcours(arguments, chat_id):
     """Montre la chaine et dit ce qui attend un acte de l'operateur."""
     lignes = []
     attente = None
+    campagne = campagne_du_moment()
+    if campagne is None:
+        return ("Aucune campagne active : declare-en une, puis active-la. "
+                "/campagne nouvelle <nom> <star> [dir]")
+    lignes.append("Campagne : %s" % campagne)
     for mode in ("non-live", "live"):
         lignes.append("— mode %s" % mode)
-        for l in verdicts.etat("PREME", mode):
+        for l in verdicts.etat(campagne, mode):
             marque = {"valide": "OK", "refuse": "REFUS"}.get(l["verdict"], "...")
             lignes.append("  %-10s %-6s %s" % (l["fregate"], marque, l["sortie"] or ""))
             if attente is None and l["verdict"] == "en_attente":
@@ -226,11 +246,14 @@ def cmd_verdict(arguments, chat_id):
     else:
         sortie, motif = sortie_par_defaut(fregate), " ".join(reste)
     try:
-        ligne = verdicts.enregistrer("PREME", fregate, decision, sortie, motif, mode=mode)
+        campagne = campagne_du_moment()
+        if campagne is None:
+            return "Aucune campagne active : un verdict sans campagne ne veut rien dire."
+        ligne = verdicts.enregistrer(campagne, fregate, decision, sortie, motif, mode=mode)
     except verdicts.Refus as e:
         return "Acte refuse : %s" % e
     prochain = None
-    for l in verdicts.etat("PREME", mode):
+    for l in verdicts.etat(campagne, mode):
         if l["verdict"] == "en_attente":
             prochain = l
             break

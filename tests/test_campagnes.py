@@ -181,6 +181,31 @@ def test_t80_directive_prete_apres_un_bloc(tmp_path):
     c = campagnes.marquer_directive_prete(etat=reg)
     assert c["directive_prete"] is True
 
+def test_t82_aucun_nom_de_campagne_en_dur():
+    """La campagne se lit dans le registre, elle ne s'ecrit pas dans le code.
+
+    Panne du 2026-11-28 : `PREME` etait ecrit en dur a sept endroits, donc une
+    campagne NOVA aurait ecrit ses verdicts sous PREME.
+    """
+    dossier = RACINE / "FR_A_CERVEAU/SF_09_NUNTIUS/CODEBASE"
+    coupables = []
+    for fichier in sorted(dossier.glob("*.py")):
+        texte = fichier.read_text(encoding="utf-8")
+        for ligne in texte.splitlines():
+            if '"PREME"' in ligne and not ligne.strip().startswith("#"):
+                coupables.append("%s: %s" % (fichier.name, ligne.strip()[:70]))
+    assert not coupables, "nom de campagne en dur : " + " | ".join(coupables)
+
+
+def test_t83_le_nom_de_campagne_n_est_pas_la_star(tmp_path):
+    reg = tmp_path / "campagnes.json"
+    c = campagnes.creer("PREME_202611", star="Preme", token="70f120a8", etat=reg)
+    assert c["star"] == "Preme", "la star reste la star"
+    assert "PREME_202611" in campagnes.charger(reg)["campagnes"],         "la campagne est enregistree sous le nom de l'accord, pas sous celui de la star"
+    c2 = campagnes.creer("PREME_202612", star="Preme", etat=reg)
+    assert c2["token"] != c["token"], "deux campagnes de la meme star ont deux tokens"
+    assert len(campagnes.charger(reg)["campagnes"]) == 2,         "la meme star doit pouvoir porter deux campagnes distinctes"
+
 
 if __name__ == "__main__":
     sys.exit(_main())

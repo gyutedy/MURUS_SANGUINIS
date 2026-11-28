@@ -60,7 +60,7 @@ def _api(chemin, corps=None, jeton=None):
         return 0, "%s: %s" % (type(e).__name__, e)
 
 
-def sortie_amont(fregate, verdicts, campagne="PREME", registre=None):
+def sortie_amont(fregate, verdicts, campagne, registre=None):
     """Ce sur quoi porte le verdict amont : le pack pour le siege, le run sinon."""
     amont = FREGATES[fregate][1]
     if amont is None:
@@ -88,7 +88,7 @@ def entree(workflow, inputs):
     return code, texte
 
 
-def lancer(arguments, verdicts, campagne="PREME", url_defaut=None, registre=None,
+def lancer(arguments, verdicts, campagne=None, url_defaut=None, registre=None,
            registre_campagnes=None):
     """Rend le texte de reponse. Ne leve pas : une porte fermee se dit.
 
@@ -104,7 +104,9 @@ def lancer(arguments, verdicts, campagne="PREME", url_defaut=None, registre=None
         return ("REFUS : la campagne %s n'a pas encore sa directive. Colle ton bloc "
                 "(plateformes, taux, budget...) puis relance. Rien n'a ete lance."
                 % active.get("star"))
-    campagne = active.get("campagne_id") or campagne
+    # Le nom qui compte est celui du REGISTRE (l'accord), pas le `campaign_id` du
+    # brief : les verdicts sont ecrits sous ce nom-la.
+    campagne = campagnes.nom_de(active, registre_campagnes) or campagne
     morceaux = (arguments or "").split()
     if not morceaux:
         return ("Forme attendue :\n" + "\n".join(FORMES.values()))
