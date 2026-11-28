@@ -10,6 +10,57 @@ section tient sous la limite Telegram (4096 caracteres), sinon on la coupe en de
 from __future__ import annotations
 
 SECTIONS = {
+    "flux": {
+        "titre": "FLUX — la fleche dit ou aller ensuite",
+        "lignes": [
+            "MODE NON-LIVE",
+            "",
+            "/campagne nouvelle PREME_202612 Preme dir",
+            "        |  (campagne active, directive partagee)",
+            "        v",
+            "photo + legende /watermark",
+            "        |  (le logo est declare)",
+            "        v",
+            "/lancer siege https://www.twitch.tv/videos/...",
+            "        |  /parcours tant que ca tourne",
+            "        v",
+            "/verdict siege valide          (le pack te va ?)",
+            "        v",
+            "/lancer look  --> revue GitHub Pages --> /verdict look valide",
+            "        v",
+            "/lancer postprod --> revue Pages --> /verdict postprod valide",
+            "        v",
+            "/rendu   puis   /etat   puis   /clips   puis   /rapport A01",
+            "        v",
+            "/lancer livraison   puis   /verdict livraison valide",
+            "        v",
+            "/publier VALIDER PUBLICATION PREME_202612 A01",
+            "",
+            "MODE LIVE (raccourci : rien a juger, rien n'est grave)",
+            "",
+            "/campagne nouvelle NOM STAR dir  ->  /watermark  ->  /lancer siege <url>",
+            "        -> /verdict siege valide  ->  /vive A01,A02,A03  ->  /etat",
+            "        -> /lancer livraison  ->  /verdict livraison valide",
+            "",
+            "LES BRANCHES (ce qui change la suite)",
+            "",
+            "/campagne nouvelle NOM STAR      (sans 'dir')",
+            "        -> colle ton bloc de directive      -> puis comme ci-dessus",
+            "        (le siege est REFUSE tant que la directive manque)",
+            "",
+            "/verdict ... refuse",
+            "        -> la chaine s'arrete la. Corrige, puis reprends A CETTE FRIGATE.",
+            "",
+            "/lancer ... -> REFUS",
+            "        -> lis la raison donnee, corrige, relance LA MEME commande.",
+            "",
+            "/etat montre un run rouge",
+            "        -> /stop pour voir ce qui tourne encore, /guide <section> pour la forme.",
+            "",
+            "Tu es perdu a n'importe quel moment : /parcours te dit ou tu en es",
+            "et quelle commande taper maintenant.",
+        ],
+    },
     "scenario": {
         "titre": "0. PARCOURS COMPLET — de zero au livrable, dans l'ordre",
         "lignes": [
@@ -252,6 +303,7 @@ SECTIONS = {
 
 def index():
     lignes = ["GUIDE MURUS", "",
+              "/guide flux = LA FLECHE : quelle commande apres laquelle", "",
               "/guide scenario = LE PARCOURS COMPLET, commande par commande", "",
               "/guide <section> pour le detail :", ""]
     for cle, section in SECTIONS.items():

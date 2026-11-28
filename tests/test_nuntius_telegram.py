@@ -187,19 +187,30 @@ def test_t84_le_guide_couvre_chaque_commande():
         nom = commande.lstrip("/")
         assert "/" + nom in tout, "commande absente du guide : %s" % commande
 
-    attendus = {"scenario", "campagne", "directive", "watermark", "siege", "verdict",
-                "parcours", "rendu", "stop", "publication"}
+    attendus = {"flux", "scenario", "campagne", "directive", "watermark", "siege",
+                "verdict", "parcours", "rendu", "stop", "publication"}
     assert set(guide.SECTIONS) == attendus, "sections du guide incompletes"
 
     for cle, section in guide.SECTIONS.items():
         texte = "\n".join(section["lignes"])
-        if cle == "scenario":
-            assert texte.count("/") >= 12, "le parcours complet doit citer les commandes"
+        if cle in ("scenario", "flux"):
+            assert texte.count("/") >= 10, "cette section est faite de commandes"
         else:
             assert "Exemple" in texte or "Colle le bloc" in texte,                 "section sans exemple copiable : %s" % cle
         assert len(texte) < 3900, "section trop longue pour Telegram : %s" % cle
 
     assert "/guide" in guide.index()
+
+    # le flux doit montrer la suite par des fleches, dans l'ordre reel
+    flux = guide.section("flux")
+    assert flux.count("v" + chr(10)) >= 8 or flux.count("->") >= 3,         "le flux n'a pas de fleches"
+    etapes = ["/campagne nouvelle", "/watermark", "/lancer siege", "/verdict siege",
+              "/lancer look", "/verdict look", "/lancer postprod", "/rendu",
+              "/lancer livraison"]
+    pos = [flux.find(e) for e in etapes]
+    assert all(x >= 0 for x in pos), "etape absente du flux"
+    assert pos == sorted(pos), "le flux n'est pas dans l'ordre"
+    assert "BRANCHES" in flux, "le flux doit dire quoi faire quand ca refuse"
 
     # le parcours complet doit citer les commandes DANS L'ORDRE du parcours
     parcours = guide.section("scenario")

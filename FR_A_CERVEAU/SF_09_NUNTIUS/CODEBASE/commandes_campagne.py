@@ -54,12 +54,13 @@ def repondre_campagne(arguments, source="telegram"):
                         "prouve l'identite de la campagne.")
             cible = candidat
         except campagnes.Refus as e:
-            return "REFUS : %s" % e
+            return "REFUS : %s" + NL + "  -> /guide flux" % e
         c = cible
 
     if intention == "go":
         c, desactivees = campagnes.activer(c["token"], par=source)
-        return ("Campagne ACTIVE : %s (token %s).%s"
+        return ("Campagne ACTIVE : %s (token %s).%s" + NL +
+                "  -> ensuite : /watermark (si pas encore pose), puis /lancer siege <url>"
                 % (c["star"], c["token"],
                    (" Desactivees : %s." % ", ".join(desactivees)) if desactivees else ""))
     if intention == "nogo":
