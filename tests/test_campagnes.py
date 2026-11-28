@@ -17,6 +17,7 @@ from pathlib import Path
 
 RACINE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RACINE / "FR_A_CERVEAU/SF_01_VIGILIA/CODEBASE"))
+sys.path.insert(0, str(RACINE / "FR_A_CERVEAU/SF_09_NUNTIUS/CODEBASE"))
 
 import campagnes  # noqa: E402
 import directives  # noqa: E402
@@ -205,6 +206,48 @@ def test_t83_le_nom_de_campagne_n_est_pas_la_star(tmp_path):
     c2 = campagnes.creer("PREME_202612", star="Preme", etat=reg)
     assert c2["token"] != c["token"], "deux campagnes de la meme star ont deux tokens"
     assert len(campagnes.charger(reg)["campagnes"]) == 2,         "la meme star doit pouvoir porter deux campagnes distinctes"
+
+def test_t85_les_commandes_repondent_vraiment(tmp_path):
+    """On EXECUTE la commande, pas seulement le registre.
+
+    Panne du 2026-11-28 : `/campagne nouvelle ...` plantait sur un `NameError: NL`
+    et sur un `%` mal place — aucune porte ne lancait la commande, seulement ses
+    fonctions internes. Ici chaque branche est appelee pour de vrai.
+    """
+    import commandes_campagne as cc
+
+    reg = tmp_path / "campagnes.json"
+    journal = tmp_path / "campagnes_journal.jsonl"
+    ancien_etat, ancien_journal = campagnes.ETAT, campagnes.JOURNAL
+    campagnes.ETAT, campagnes.JOURNAL = reg, journal
+    try:
+        # 1. campagne neuve (sans dir) : active, directive a declarer
+        r = cc.repondre_campagne("nouvelle NOVA_202612 Nova")
+        assert "NOVA_202612" in r and "directive NEUVE" in r, r
+        assert "/lancer siege" in r, "la reponse doit donner la commande suivante"
+        assert campagnes.actif()["token"], "la campagne doit etre active"
+
+        # 2. meme directive (dir) : active et prete
+        r2 = cc.repondre_campagne("nouvelle AUTRE_202611 Autre dir")
+        assert "MEME directive" in r2 and "AUTRE_202611" in r2, r2
+        assert campagnes.actif()["star"] == "Autre", "la nouvelle campagne devient active"
+
+        # 3. nogo puis go
+        token = campagnes.actif()["token"]
+        r3 = cc.repondre_campagne("AUTRE_202611 %s nogo" % token)
+        assert "desactivee" in r3, r3
+        assert campagnes.actif() is None, "nogo doit couper la campagne active"
+        r4 = cc.repondre_campagne("AUTRE_202611 %s go" % token)
+        assert "ACTIVE" in r4 and "/watermark" in r4, r4
+
+        # 4. campagne inconnue : refus explicite, avec la suite
+        r5 = cc.repondre_campagne("INCONNUE_202601 xyz")
+        assert "REFUS" in r5 and "/guide flux" in r5, r5
+
+        # 5. etat sans argument
+        assert "Campagne active" in cc.repondre_campagne("")
+    finally:
+        campagnes.ETAT, campagnes.JOURNAL = ancien_etat, ancien_journal
 
 
 if __name__ == "__main__":

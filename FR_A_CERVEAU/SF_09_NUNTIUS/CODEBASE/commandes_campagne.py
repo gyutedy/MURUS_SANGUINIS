@@ -6,6 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "SF_01_VIGILIA" / "CODEBASE"))
 
+NL = chr(10)          # saut de ligne, sans piege d'echappement
 import campagnes  # noqa: E402
 import directives  # noqa: E402
 
@@ -33,10 +34,26 @@ def repondre_campagne(arguments, source="telegram"):
     if morceaux[0].lower() == "nouvelle":
         if len(morceaux) < 2:
             return AIDE_CAMPAGNE
-        c = campagnes.creer(morceaux[1], token=morceaux[2] if len(morceaux) > 2 else None)
-        return ("Campagne declaree : %s (star %s), token %s.\nActive-la avec : "
-                "/campagne %s %s go" % (morceaux[1], c["star"], c["token"],
-                                        morceaux[1], c["token"]))
+        # /campagne nouvelle <NOM_CAMPAGNE> <STAR> [dir] [token]
+        nom_campagne = morceaux[1]
+        reste = morceaux[2:]
+        meme = any(m.lower() == "dir" for m in reste)
+        libres = [m for m in reste if m.lower() != "dir"]
+        star = libres[0] if libres else None
+        token = libres[1] if len(libres) > 1 else None
+        try:
+            c = campagnes.creer(nom_campagne, star=star, token=token, meme_directive=meme)
+        except campagnes.Refus as e:
+            return ("REFUS : %s" % e) + NL + "  -> /guide flux"
+        if meme:
+            texte = ("Campagne %s ACTIVE (star %s, token %s), MEME directive : "
+                     "seule la VOD change." % (nom_campagne, c["star"], c["token"]))
+            return texte + NL + "  -> ensuite : /lancer siege <url>"
+        texte = ("Campagne %s ACTIVE (star %s, token %s), directive NEUVE."
+                 % (nom_campagne, c["star"], c["token"]))
+        return (texte + NL +
+                "  -> ensuite : colle ton bloc (plateformes, taux, budget...), "
+                "puis /lancer siege <url>")
 
     reference = morceaux[0]
     token = morceaux[1] if len(morceaux) > 1 and morceaux[1].lower() not in ("go", "nogo") else None
@@ -54,15 +71,16 @@ def repondre_campagne(arguments, source="telegram"):
                         "prouve l'identite de la campagne.")
             cible = candidat
         except campagnes.Refus as e:
-            return "REFUS : %s" + NL + "  -> /guide flux" % e
+            return ("REFUS : %s" % e) + NL + "  -> /guide flux"
         c = cible
 
     if intention == "go":
         c, desactivees = campagnes.activer(c["token"], par=source)
-        return ("Campagne ACTIVE : %s (token %s).%s" + NL +
-                "  -> ensuite : /watermark (si pas encore pose), puis /lancer siege <url>"
-                % (c["star"], c["token"],
-                   (" Desactivees : %s." % ", ".join(desactivees)) if desactivees else ""))
+        texte = "Campagne ACTIVE : %s (token %s)." % (c["star"], c["token"])
+        if desactivees:
+            texte += " Desactivees : %s." % ", ".join(desactivees)
+        return (texte + NL +
+                "  -> ensuite : /watermark (si pas encore pose), puis /lancer siege <url>")
     if intention == "nogo":
         c = campagnes.desactiver(c["token"], par=source)
         return "Campagne desactivee : %s (token %s). Aucune campagne active si c'etait la derniere." % (
