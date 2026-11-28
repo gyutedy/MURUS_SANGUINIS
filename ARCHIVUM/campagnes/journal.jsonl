@@ -89,3 +89,102 @@
 {"acte": "activer", "campagne": "AUTRE", "token": "abcd1234", "par": "operateur", "desactivees": ["PREME"], "quand": "2026-11-28T11:01:14Z"}
 {"acte": "creer", "campagne": "PREME", "token": "70f120a8", "quand": "2026-11-28T11:01:14Z"}
 {"acte": "creer", "campagne": "PREME", "token": "70f120a8", "quand": "2026-11-28T11:01:14Z"}
+{"acte": "creer", "campagne": "PREME", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-28T13:25:52Z"}
+{"acte": "creer", "campagne": "AUTRE", "token": "abcd1234", "meme_directive": true, "actif": true, "desactivees": ["PREME"], "quand": "2026-11-28T13:25:52Z"}
+{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": ["AUTRE"], "quand": "2026-11-28T13:25:52Z"}
+{"acte": "activer", "campagne": "AUTRE", "token": "abcd1234", "par": "operateur", "desactivees": ["PREME"], "quand": "2026-11-28T13:25:52Z"}
+{"acte": "creer", "campagne": "PREME", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-28T13:25:52Z"}
+{"acte": "creer", "campagne": "PREME", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-28T13:25:52Z"}
+{"acte": "creer", "campagne": "PREME", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-28T13:25:52Z"}
+{"acte": "creer", "campagne": "NOVA", "token": "aa11bb22", "meme_directive": false, "actif": true, "desactivees": ["PREME"], "quand": "2026-11-28T13:25:52Z"}
+{"acte": "creer", "campagne": "PREME2", "token": "cc33dd44", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-28T13:25:53Z"}
+{"acte": "creer", "campagne": "NOVA", "token": "ee55ff66", "meme_directive": false, "actif": true, "desactivees": [], "quand": "2026-11-28T13:25:53Z"}
+{"acte": "directive_prete", "campagne": "NOVA", "directive": "ARCHIVUM/campaign/directives/ee55ff66.json", "quand": "2026-11-28T13:25:53Z"}
+{"acte": "creer", "campagne": "PREME", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-28T13:25:53Z"}
+{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-11-28T13:25:53Z"}
+{"acte": "ouvrir_fregate", "fregate": "siege", "workflow": "murus_siege.yml", "campagne": "Preme", "token": "70f120a8", "quand": "2026-11-28T13:25:53Z"}
+{"acte": "creer", "campagne": "PREME", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-28T13:25:53Z"}
+{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-11-28T13:25:53Z"}
+{"acte": "creer", "campagne": "PREME", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-28T13:25:53Z"}
+{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-11-28T13:25:53Z"}
+{"acte": "creer", "campagne": "PREME", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-28T13:25:53Z"}
+{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-11-28T13:25:53Z"}
+{"acte": "ouvrir_fregate", "fregate": "look", "workflow": "murus_preview_1.yml", "campagne": "Preme", "token": "70f120a8", "quand": "2026-11-28T13:25:54Z"}
+{"acte": "creer", "campagne": "PREME", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-28T13:25:54Z"}
+{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-11-28T13:25:54Z"}
+{"acte": "ouvrir_fregate", "fregate": "postprod", "workflow": "murus_preview_2.yml", "campagne": "Preme", "token": "70f120a8", "quand": "2026-11-28T13:25:54Z"}
+{"acte": "creer", "campagne": "PREME", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-28T13:25:54Z"}
+{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-11-28T13:25:54Z"}
+{"acte": "creer", "campagne": "PREME", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-28T13:25:54Z"}
+{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-11-28T13:25:54Z"}
+{"acte": "ouvrir_fregate", "fregate": "siege", "workflow": "murus_siege.yml", "campagne": "Preme", "token": "70f120a8", "quand": "2026-11-28T13:25:54Z"}
+{"acte": "creer", "campagne": "PREME", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-28T13:26:04Z"}
+{"acte": "creer", "campagne": "AUTRE", "token": "abcd1234", "meme_directive": true, "actif": true, "desactivees": ["PREME"], "quand": "2026-11-28T13:26:04Z"}
+{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": ["AUTRE"], "quand": "2026-11-28T13:26:04Z"}
+{"acte": "activer", "campagne": "AUTRE", "token": "abcd1234", "par": "operateur", "desactivees": ["PREME"], "quand": "2026-11-28T13:26:04Z"}
+{"acte": "creer", "campagne": "PREME", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-28T13:26:04Z"}
+{"acte": "creer", "campagne": "PREME", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-28T13:26:04Z"}
+{"acte": "creer", "campagne": "PREME", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-28T13:26:04Z"}
+{"acte": "creer", "campagne": "NOVA", "token": "aa11bb22", "meme_directive": false, "actif": true, "desactivees": ["PREME"], "quand": "2026-11-28T13:26:04Z"}
+{"acte": "creer", "campagne": "PREME2", "token": "cc33dd44", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-28T13:26:04Z"}
+{"acte": "creer", "campagne": "NOVA", "token": "ee55ff66", "meme_directive": false, "actif": true, "desactivees": [], "quand": "2026-11-28T13:26:04Z"}
+{"acte": "directive_prete", "campagne": "NOVA", "directive": "ARCHIVUM/campaign/directives/ee55ff66.json", "quand": "2026-11-28T13:26:04Z"}
+{"acte": "creer", "campagne": "PREME", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-28T13:26:26Z"}
+{"acte": "creer", "campagne": "AUTRE", "token": "abcd1234", "meme_directive": true, "actif": true, "desactivees": ["PREME"], "quand": "2026-11-28T13:26:26Z"}
+{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": ["AUTRE"], "quand": "2026-11-28T13:26:26Z"}
+{"acte": "activer", "campagne": "AUTRE", "token": "abcd1234", "par": "operateur", "desactivees": ["PREME"], "quand": "2026-11-28T13:26:26Z"}
+{"acte": "creer", "campagne": "PREME", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-28T13:26:26Z"}
+{"acte": "creer", "campagne": "PREME", "token": "70f120a8", "meme_directive": true, "actif": false, "desactivees": [], "quand": "2026-11-28T13:26:26Z"}
+{"acte": "creer", "campagne": "PREME", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-28T13:26:26Z"}
+{"acte": "creer", "campagne": "NOVA", "token": "aa11bb22", "meme_directive": false, "actif": true, "desactivees": ["PREME"], "quand": "2026-11-28T13:26:26Z"}
+{"acte": "creer", "campagne": "PREME2", "token": "cc33dd44", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-28T13:26:26Z"}
+{"acte": "creer", "campagne": "NOVA", "token": "ee55ff66", "meme_directive": false, "actif": true, "desactivees": [], "quand": "2026-11-28T13:26:26Z"}
+{"acte": "directive_prete", "campagne": "NOVA", "directive": "ARCHIVUM/campaign/directives/ee55ff66.json", "quand": "2026-11-28T13:26:26Z"}
+{"acte": "creer", "campagne": "PREME", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-28T13:26:33Z"}
+{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-11-28T13:26:33Z"}
+{"acte": "ouvrir_fregate", "fregate": "siege", "workflow": "murus_siege.yml", "campagne": "Preme", "token": "70f120a8", "quand": "2026-11-28T13:26:33Z"}
+{"acte": "creer", "campagne": "PREME", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-28T13:26:33Z"}
+{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-11-28T13:26:33Z"}
+{"acte": "creer", "campagne": "PREME", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-28T13:26:33Z"}
+{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-11-28T13:26:33Z"}
+{"acte": "creer", "campagne": "PREME", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-28T13:26:33Z"}
+{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-11-28T13:26:33Z"}
+{"acte": "ouvrir_fregate", "fregate": "look", "workflow": "murus_preview_1.yml", "campagne": "Preme", "token": "70f120a8", "quand": "2026-11-28T13:26:33Z"}
+{"acte": "creer", "campagne": "PREME", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-28T13:26:33Z"}
+{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-11-28T13:26:33Z"}
+{"acte": "ouvrir_fregate", "fregate": "postprod", "workflow": "murus_preview_2.yml", "campagne": "Preme", "token": "70f120a8", "quand": "2026-11-28T13:26:33Z"}
+{"acte": "creer", "campagne": "PREME", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-28T13:26:33Z"}
+{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-11-28T13:26:33Z"}
+{"acte": "creer", "campagne": "PREME", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-28T13:26:33Z"}
+{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-11-28T13:26:33Z"}
+{"acte": "ouvrir_fregate", "fregate": "siege", "workflow": "murus_siege.yml", "campagne": "Preme", "token": "70f120a8", "quand": "2026-11-28T13:26:33Z"}
+{"acte": "annule", "fregate": "siege", "run": 111, "campagne": null, "http": 202, "quand": "2026-11-28T13:28:58Z"}
+{"acte": "creer", "campagne": "PREME", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-28T13:29:12Z"}
+{"acte": "creer", "campagne": "AUTRE", "token": "abcd1234", "meme_directive": true, "actif": true, "desactivees": ["PREME"], "quand": "2026-11-28T13:29:12Z"}
+{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": ["AUTRE"], "quand": "2026-11-28T13:29:12Z"}
+{"acte": "activer", "campagne": "AUTRE", "token": "abcd1234", "par": "operateur", "desactivees": ["PREME"], "quand": "2026-11-28T13:29:12Z"}
+{"acte": "creer", "campagne": "PREME", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-28T13:29:12Z"}
+{"acte": "creer", "campagne": "PREME", "token": "70f120a8", "meme_directive": true, "actif": false, "desactivees": [], "quand": "2026-11-28T13:29:12Z"}
+{"acte": "creer", "campagne": "PREME", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-28T13:29:13Z"}
+{"acte": "creer", "campagne": "NOVA", "token": "aa11bb22", "meme_directive": false, "actif": true, "desactivees": ["PREME"], "quand": "2026-11-28T13:29:13Z"}
+{"acte": "creer", "campagne": "PREME2", "token": "cc33dd44", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-28T13:29:13Z"}
+{"acte": "creer", "campagne": "NOVA", "token": "ee55ff66", "meme_directive": false, "actif": true, "desactivees": [], "quand": "2026-11-28T13:29:13Z"}
+{"acte": "directive_prete", "campagne": "NOVA", "directive": "ARCHIVUM/campaign/directives/ee55ff66.json", "quand": "2026-11-28T13:29:13Z"}
+{"acte": "creer", "campagne": "PREME", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-28T13:29:13Z"}
+{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-11-28T13:29:13Z"}
+{"acte": "ouvrir_fregate", "fregate": "siege", "workflow": "murus_siege.yml", "campagne": "Preme", "token": "70f120a8", "quand": "2026-11-28T13:29:13Z"}
+{"acte": "creer", "campagne": "PREME", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-28T13:29:13Z"}
+{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-11-28T13:29:13Z"}
+{"acte": "creer", "campagne": "PREME", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-28T13:29:13Z"}
+{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-11-28T13:29:13Z"}
+{"acte": "creer", "campagne": "PREME", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-28T13:29:13Z"}
+{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-11-28T13:29:13Z"}
+{"acte": "ouvrir_fregate", "fregate": "look", "workflow": "murus_preview_1.yml", "campagne": "Preme", "token": "70f120a8", "quand": "2026-11-28T13:29:13Z"}
+{"acte": "creer", "campagne": "PREME", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-28T13:29:13Z"}
+{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-11-28T13:29:13Z"}
+{"acte": "ouvrir_fregate", "fregate": "postprod", "workflow": "murus_preview_2.yml", "campagne": "Preme", "token": "70f120a8", "quand": "2026-11-28T13:29:13Z"}
+{"acte": "creer", "campagne": "PREME", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-28T13:29:13Z"}
+{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-11-28T13:29:13Z"}
+{"acte": "creer", "campagne": "PREME", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-28T13:29:13Z"}
+{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-11-28T13:29:13Z"}
+{"acte": "ouvrir_fregate", "fregate": "siege", "workflow": "murus_siege.yml", "campagne": "Preme", "token": "70f120a8", "quand": "2026-11-28T13:29:13Z"}

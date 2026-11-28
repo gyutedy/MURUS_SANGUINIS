@@ -100,6 +100,10 @@ def lancer(arguments, verdicts, campagne="PREME", url_defaut=None, registre=None
         active = campagnes.exiger_active(registre_campagnes)
     except campagnes.Refus as e:
         return ("REFUS : %s. Rien n'a ete lance." % e)
+    if not active.get("directive_prete", True):
+        return ("REFUS : la campagne %s n'a pas encore sa directive. Colle ton bloc "
+                "(plateformes, taux, budget...) puis relance. Rien n'a ete lance."
+                % active.get("star"))
     campagne = active.get("campagne_id") or campagne
     morceaux = (arguments or "").split()
     if not morceaux:

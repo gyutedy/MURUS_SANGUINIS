@@ -51,7 +51,8 @@ def test_t71_token_unique_et_resolution(tmp_path):
 
 def test_t72_aucune_active_refuse(tmp_path):
     reg = tmp_path / "campagnes.json"
-    campagnes.creer("Preme", token="70f120a8", etat=reg)
+    # creation sans activation : c'est le cas ou rien n'est pret
+    campagnes.creer("Preme", token="70f120a8", etat=reg, activer_par_defaut=False)
     try:
         campagnes.exiger_active(etat=reg)
         raise AssertionError("sans campagne active, une frigate doit refuser")
@@ -156,6 +157,29 @@ def _main():
     print("\n%s" % ("TOUTES LES PORTES DES CAMPAGNES SONT VERTES" if not echecs
                     else "%d PORTE(S) EN ECHEC" % echecs))
     return 1 if echecs else 0
+
+def test_t78_campagne_neuve_active_par_defaut_et_directive_a_declarer(tmp_path):
+    reg = tmp_path / "campagnes.json"
+    campagnes.creer("Preme", token="70f120a8", etat=reg)
+    c = campagnes.creer("Nova", token="aa11bb22", meme_directive=False, etat=reg)
+    assert c["statut"] == "actif", "une campagne neuve est active par defaut"
+    assert campagnes.actif(etat=reg)["token"] == "aa11bb22",         "activer la neuve doit desactiver l'ancienne"
+    assert c["directive_prete"] is False,         "une campagne neuve n'a pas de directive : le siege doit etre refuse tant qu'elle manque"
+    assert "directives/aa11bb22.json" in c["directive"], "chaque campagne neuve a son fichier"
+
+
+def test_t79_meme_directive_quand_dir(tmp_path):
+    reg = tmp_path / "campagnes.json"
+    c = campagnes.creer("Preme2", token="cc33dd44", meme_directive=True, etat=reg)
+    assert c["directive_prete"] is True, "avec dir, la directive existante est reutilisee"
+    assert c["directive"].endswith("campaign_directive.json")
+
+
+def test_t80_directive_prete_apres_un_bloc(tmp_path):
+    reg = tmp_path / "campagnes.json"
+    campagnes.creer("Nova", token="ee55ff66", meme_directive=False, etat=reg)
+    c = campagnes.marquer_directive_prete(etat=reg)
+    assert c["directive_prete"] is True
 
 
 if __name__ == "__main__":

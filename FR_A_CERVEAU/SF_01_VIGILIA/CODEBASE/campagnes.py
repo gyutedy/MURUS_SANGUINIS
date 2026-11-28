@@ -13,9 +13,17 @@ Trois objets distincts, a ne jamais confondre :
 La cle de publication complete est donc `campagne:token_pack:clip`, ce qui rend un
 doublon impossible meme si deux campagnes utilisent `A01`.
 
+Deux facons de creer une campagne, et il faut les distinguer :
+
+  `dir`  : MEME directive, seule la VOD change (nouveau siege, memes termes).
+  sans   : campagne NEUVE, avec sa propre directive a declarer. Tant qu'elle n'est
+           pas declaree, aucun siege ne peut partir : pas de directive = pas de
+           watermark ni de regles, donc pas de livrable valable.
+
 Fichiers :
-  REVIEW/campagnes.json            l'etat courant (lisible, commite)
-  ARCHIVUM/campagnes/journal.jsonl  l'historique des actes (append-only, jamais reecrit)
+  REVIEW/campagnes.json                        l'etat courant (lisible, commite)
+  ARCHIVUM/campagnes/journal.jsonl              l'historique des actes (append-only)
+  ARCHIVUM/campaign/directives/<token>.json     directive propre a une campagne neuve
 """
 from __future__ import annotations
 
@@ -74,8 +82,23 @@ def nommer(star, token=None):
     return nom
 
 
-def creer(star, token=None, campaign_id=None, platforms=None, directive=None, etat=None):
-    """Declare une nouvelle campagne. Le token est taille ici s'il n'est pas donne."""
+def chemin_directive(token):
+    return "ARCHIVUM/campaign/directives/%s.json" % str(token).lower()
+
+
+def directive_de(campagne):
+    """Le fichier de directive de CETTE campagne (jamais devine)."""
+    return RACINE / str(campagne.get("directive") or "ARCHIVUM/campaign/campaign_directive.json")
+
+
+def creer(star, token=None, campaign_id=None, platforms=None, directive=None, etat=None,
+          meme_directive=True, activer_par_defaut=True):
+    """Declare une nouvelle campagne. Le token est taille ici s'il n'est pas donne.
+
+    `meme_directive=True` : on reutilise la directive existante (seule la VOD change).
+    `meme_directive=False` : campagne neuve, directive a declarer, et tant qu'elle
+    n'est pas prete, aucun siege ne part.
+    """
     nom = nommer(star)
     d = charger(etat)
     if nom in d["campagnes"]:
@@ -92,11 +115,47 @@ def creer(star, token=None, campaign_id=None, platforms=None, directive=None, et
         "statut": "inactive",
         "cree": maintenant(),
         "platforms": list(platforms or []),
-        "directive": directive or "ARCHIVUM/campaign/campaign_directive.json",
+        "directive": (directive or ("ARCHIVUM/campaign/campaign_directive.json"
+                                    if meme_directive else chemin_directive(token))),
+        "directive_prete": bool(meme_directive),
+        "meme_directive": bool(meme_directive),
     }
+    if not meme_directive:
+        cible = RACINE / d["campagnes"][nom]["directive"]
+        cible.parent.mkdir(parents=True, exist_ok=True)
+        if not cible.exists():
+            cible.write_text(json.dumps({"campaign_id": d["campagnes"][nom]["campaign_id"]},
+                                        ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if activer_par_defaut:
+        desactivees = []
+        for autre_nom, autre in d["campagnes"].items():
+            if autre_nom != nom and autre.get("statut") == "actif":
+                autre["statut"] = "inactive"
+                desactivees.append(autre_nom)
+        d["campagnes"][nom]["statut"] = "actif"
+        d["campagnes"][nom]["active_le"] = maintenant()
+        d["actif"] = nom
+    else:
+        desactivees = []
     ecrire(d, etat)
-    noter(acte="creer", campagne=nom, token=token)
+    noter(acte="creer", campagne=nom, token=token,
+          meme_directive=bool(meme_directive), actif=(d.get("actif") == nom),
+          desactivees=desactivees)
     return d["campagnes"][nom]
+
+
+def marquer_directive_prete(etat=None):
+    """Appele quand un bloc de directive a ete applique : la campagne peut partir."""
+    d = charger(etat)
+    nom = d.get("actif")
+    if not nom or nom not in d["campagnes"]:
+        raise Refus("aucune campagne active : la directive ne peut pas lui etre attribuee")
+    c = d["campagnes"][nom]
+    c["directive_prete"] = True
+    c["directive_le"] = maintenant()
+    ecrire(d, etat)
+    noter(acte="directive_prete", campagne=nom, directive=c.get("directive"))
+    return c
 
 
 def resoudre(reference, etat=None):

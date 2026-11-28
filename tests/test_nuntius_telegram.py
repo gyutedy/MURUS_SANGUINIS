@@ -147,6 +147,33 @@ def test_t49_watermark_refuse_ce_qui_n_est_pas_une_image():
     faux.unlink(missing_ok=True)
     vide.unlink(missing_ok=True)
 
+def test_t81_stop_sans_argument_montre_ce_qui_tourne():
+    """`/stop` seul ne stoppe rien : il montre. Sinon on coupe une chaine par erreur."""
+    import nuntius
+
+    appels = {"cancel": 0}
+
+    def faux_api(chemin, methode="GET", corps=None, jeton=None):
+        if "/cancel" in chemin:
+            appels["cancel"] += 1
+            return 202, ""
+        return 200, {"workflow_runs": [
+            {"id": 111, "status": "in_progress", "html_url": "u"},
+            {"id": 222, "status": "completed", "html_url": "u"},
+        ]}
+
+    vrai = nuntius.api
+    nuntius.api = faux_api
+    try:
+        texte = nuntius.cmd_stop("", OPERATEUR)
+        assert "Ce qui tourne" in texte and "111" in texte, texte
+        assert appels["cancel"] == 0, "/stop sans argument ne doit rien annuler"
+
+        texte2 = nuntius.cmd_stop("siege", OPERATEUR)
+        assert "Arret demande" in texte2 and appels["cancel"] >= 1, texte2
+    finally:
+        nuntius.api = vrai
+
 
 if __name__ == "__main__":
     sys.exit(_main())

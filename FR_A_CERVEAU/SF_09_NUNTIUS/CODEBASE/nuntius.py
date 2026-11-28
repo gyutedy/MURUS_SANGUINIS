@@ -26,6 +26,7 @@ import lancer  # noqa: E402  (ouvrir une fregate, si l'amont est valide)
 import commandes_campagne  # noqa: E402  (campagne et directives)
 import watermark  # noqa: E402  (le PNG du watermark)
 
+NL = chr(10)                 # saut de ligne, sans piege d'echappement
 RACINE = Path(__file__).resolve().parents[3]
 JOURNAL = RACINE / "ARCHIVUM" / "telegram" / "journal.jsonl"
 PACK = RACINE / "REVIEW" / "pack_stage.json"
@@ -272,12 +273,86 @@ def cmd_rendu(arguments, chat_id):
     return "Rendu refuse par GitHub (HTTP %s) : %s" % (code, json.dumps(d)[:200])
 
 
+WORKFLOWS_FREGATES = {
+    "siege": "murus_siege.yml",
+    "transcription": "murus_transcribe.yml",
+    "synchro": "v2_synchro.yml",
+    "vive": "v2_vive.yml",
+    "rendu": "murus_rendu.yml",
+    "livraison": "murus_v7.yml",
+    "test": "murus_tests.yml",
+    "elocution": "v2_elocution.yml",
+}
+
+
+def runs_actifs():
+    """Les runs en cours ou en file pour les frégates connues."""
+    actifs = []
+    for fregate, workflow in WORKFLOWS_FREGATES.items():
+        code, d = api("/repos/%s/actions/workflows/%s/runs?per_page=5" % (DEPOT, workflow))
+        if code != 200 or not isinstance(d, dict):
+            continue
+        for r in d.get("workflow_runs") or []:
+            if r.get("status") in ("in_progress", "queued", "waiting", "pending"):
+                actifs.append({"fregate": fregate, "run": r.get("id"),
+                               "statut": r.get("status"), "url": r.get("html_url")})
+    return actifs
+
+
+def annuler(fregate, run):
+    code, texte = api("/repos/%s/actions/runs/%s/cancel" % (DEPOT, run), methode="POST")
+    try:
+        import campagnes
+        active = campagnes.actif()
+        campagnes.noter(acte="annule", fregate=fregate, run=run,
+                        campagne=(active or {}).get("star"), http=code)
+    except Exception:  # noqa: BLE001 - le journal ne doit jamais empecher l'arret
+        pass
+    return code, texte
+
+
 def cmd_stop(arguments, chat_id):
-    run = (arguments or "").strip()
-    if not run:
-        return "Quel run ? /stop 45425091798"
-    code, _ = api("/repos/%s/actions/runs/%s/cancel" % (DEPOT, run), methode="POST")
-    return ("Run %s : arret demande (HTTP %s)." % (run, code))
+    """Sans argument : montre ce qui tourne. Avec : arrete une fregate ou un run.
+
+    Arreter est reversible et ne coute rien : pas de phrase a taper. La publication,
+    elle, exige une phrase, parce qu'un post ne se retire pas.
+    """
+    morceaux = (arguments or "").split()
+    if not morceaux:
+        actifs = runs_actifs()
+        if not actifs:
+            return "Rien ne tourne. /parcours pour voir ou en est la chaine."
+        lignes = ["Ce qui tourne :"]
+        for a in actifs:
+            lignes.append("  %-14s run %s (%s)" % (a["fregate"], a["run"], a["statut"]))
+        lignes.append("")
+        lignes.append("Pour arreter : /stop <fregate>  ou  /stop <run_id>  ou  /stop tout")
+        return NL.join(lignes)
+
+    cible = morceaux[0].lower()
+    if cible == "tout":
+        actifs = runs_actifs()
+        if not actifs:
+            return "Rien ne tourne : rien a arreter."
+        resultats = []
+        for a in actifs:
+            code, _ = annuler(a["fregate"], a["run"])
+            resultats.append("  %s (%s) : HTTP %s" % (a["fregate"], a["run"], code))
+        return "Arret demande :" + NL + NL.join(resultats)
+
+    if cible in WORKFLOWS_FREGATES:
+        actifs = [a for a in runs_actifs() if a["fregate"] == cible]
+        if not actifs:
+            return "Aucun run de %s en cours." % cible
+        code, _ = annuler(cible, actifs[0]["run"])
+        return "Arret demande pour %s (run %s) : HTTP %s." % (cible, actifs[0]["run"], code)
+
+    if cible.isdigit():
+        code, _ = annuler("run", cible)
+        return "Arret demande pour le run %s : HTTP %s." % (cible, code)
+
+    return ("Je ne connais pas %s. Fregates : %s — ou un run_id, ou tout."
+            % (cible, ", ".join(sorted(WORKFLOWS_FREGATES))))
 
 
 def cmd_publier(arguments, chat_id):

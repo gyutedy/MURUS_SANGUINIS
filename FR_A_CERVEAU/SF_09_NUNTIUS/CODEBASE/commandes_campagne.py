@@ -1,13 +1,4 @@
-"""Commandes /campagne et /directive — la campagne et ses declarations.
-
-/campagne                      l'etat : quelle campagne est active, lesquelles existent
-/campagne <star> <token>       l'etat detaille de cette campagne
-/campagne <star> <token> go    activer (et desactiver les autres dans le meme geste)
-/campagne <star> <token> nogo  desactiver
-
-/directive                     ce qui est declare, et ce qui manque
-/directive <bloc cle: valeur>  appliquer un bloc, chaque info a sa place
-"""
+"""Commandes /campagne et /directive — la campagne et ses declarations.\n\n/campagne                      l'etat : quelle campagne est active, lesquelles existent\n/campagne <star> <token>       l'etat detaille de cette campagne\n/campagne <star> <token> go    activer (et desactiver les autres dans le meme geste)\n/campagne <star> <token> nogo  desactiver\n\n/directive                     ce qui est declare, et ce qui manque\n/directive <bloc cle: valeur>  appliquer un bloc, chaque info a sa place\n"""
 from __future__ import annotations
 
 import sys
@@ -23,7 +14,8 @@ AIDE_CAMPAGNE = (
     "/campagne <star> <token> — l'etat de cette campagne\n"
     "/campagne <star> <token> go — l'activer (une seule active a la fois)\n"
     "/campagne <star> <token> nogo — la desactiver\n"
-    "/campagne nouvelle <star> — declarer une campagne (token taille ici)")
+    "/campagne nouvelle <star> dir — NOUVELLE campagne, MEME directive (seule la VOD change)\n"
+    "/campagne nouvelle <star> — campagne NEUVE : sa directive reste a declarer")
 
 AIDE_DIRECTIVE = (
     "/directive — ce qui est declare et ce qui manque\n"
