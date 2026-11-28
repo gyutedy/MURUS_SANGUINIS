@@ -26,6 +26,7 @@ import lancer  # noqa: E402  (ouvrir une fregate, si l'amont est valide)
 import commandes_campagne  # noqa: E402  (campagne et directives)
 import watermark  # noqa: E402  (le PNG du watermark)
 import guide  # noqa: E402  (le guide des commandes)
+import prochaine  # noqa: E402  (la commande suivante, calculee)
 
 NL = chr(10)                 # saut de ligne, sans piege d'echappement
 RACINE = Path(__file__).resolve().parents[3]
@@ -227,10 +228,15 @@ def cmd_parcours(arguments, chat_id):
             lignes.append("  %-10s %-6s %s" % (l["fregate"], marque, l["sortie"] or ""))
             if attente is None and l["verdict"] == "en_attente":
                 attente = (mode, l["fregate"])
-    if attente:
+    try:
+        d = prochaine.calculer()
         lignes.append("")
-        lignes.append("Prochain acte : /verdict %s valide <sortie>  (mode %s)"
-                      % (attente[1], attente[0]))
+        lignes.append("-> ensuite : %s  (%s)" % (d["commande"], d["raison"]))
+    except Exception:  # noqa: BLE001
+        if attente:
+            lignes.append("")
+            lignes.append("Prochain acte : /verdict %s valide  (mode %s)"
+                          % (attente[1], attente[0]))
     return chr(10).join(lignes)
 
 
@@ -427,6 +433,19 @@ def main(argv=None):
         return 0
 
     reponse = fonction(args.arguments, chat_id)
+
+    # « -> ensuite : ... » en fin de message. On ne radote pas : si la meme etape a
+    # deja ete annoncee il y a moins de 30 minutes, on la repete quand meme sur les
+    # commandes de lecture (/parcours, /etat) qui sont justement la pour ca.
+    if "-> ensuite" not in reponse:
+        try:
+            ligne, cle = prochaine.ligne(runs=runs_actifs
+                                         if args.commande in ("/etat", "/parcours", "/clips", "/campagne")
+                                         else None)
+            reponse = reponse + NL + NL + ligne
+        except Exception as e:  # noqa: BLE001 - une boussole cassee ne doit pas bloquer
+            print("[NUNTIUS] prochaine etape indisponible : %s" % e)
+
     envoye = dire(reponse, chat_id)
     noter(commande=args.commande, arguments=args.arguments, update_id=args.update_id,
           chat_id=chat_id, effet="execute", resultat="ok" if envoye else "non_envoye",
