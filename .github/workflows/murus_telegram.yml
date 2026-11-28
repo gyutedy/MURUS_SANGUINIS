@@ -92,7 +92,8 @@ jobs:
           # fichiers. On pousse donc TOUT ce qu'une commande peut ecrire.
           git config user.name "MURUS NUNTIUS"
           git config user.email "nuntius@murus.local"
-          git add ARCHIVUM/telegram/journal.jsonl ARCHIVUM/campagnes/journal.jsonl                   ARCHIVUM/campaign/ REVIEW/campagnes.json REVIEW/verdicts.jsonl 2>/dev/null || true
+          git add ARCHIVUM/telegram/journal.jsonl ARCHIVUM/campagnes/journal.jsonl                   ARCHIVUM/campaign/ REVIEW/campagnes.json REVIEW/verdicts.jsonl \
+                  ARCHIVUM/telegram/prochaine_etat.json 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "aucun acte a enregistrer"
             exit 0

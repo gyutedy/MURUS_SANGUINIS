@@ -206,6 +206,26 @@ def _main():
                     else "%d PORTE(S) EN ECHEC" % echecs))
     return 1 if echecs else 0
 
+def test_t93_pas_de_radot_sur_la_meme_etape(tmp_path):
+    """Robuste = utile, pas envahissant : la meme ligne ne se repete pas.
+
+    Elle revient si l'etape change, ou si la derniere annonce date de plus de
+    30 minutes (l'operateur a pu oublier).
+    """
+    etat = tmp_path / "prochaine_etat.json"
+    assert prochaine.deja_dite("lancer_siege", etat=etat) is False
+
+    prochaine.marquer("lancer_siege", etat=etat)
+    assert prochaine.deja_dite("lancer_siege", etat=etat) is True,         "la meme etape ne doit pas etre repetee tout de suite"
+    assert prochaine.deja_dite("verdict_siege", etat=etat) is False,         "un changement d'etape doit reapparaitre"
+
+    # au-dela de la fenetre, on la redit : il a pu oublier
+    assert prochaine.deja_dite("lancer_siege", minutes=-1, etat=etat) is False
+
+    # un fichier casse ne doit pas empecher de repondre
+    etat.write_text("pas du json", encoding="utf-8")
+    assert prochaine.deja_dite("lancer_siege", etat=etat) is False
+
 
 if __name__ == "__main__":
     sys.exit(_main())

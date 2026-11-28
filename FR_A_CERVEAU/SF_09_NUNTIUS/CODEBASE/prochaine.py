@@ -13,7 +13,9 @@ Regles :
 """
 from __future__ import annotations
 
+import json
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parents[3]
@@ -127,6 +129,48 @@ def calculer(mode="non-live", runs=None):
     return {"cle": "chaine_complete",
             "commande": "/publier VALIDER PUBLICATION %s A01" % nom,
             "raison": "chaine complete : reste la publication"}
+
+
+ETAT = RACINE / "ARCHIVUM" / "telegram" / "prochaine_etat.json"
+RAFRAICHIR_MIN = 30          # au-dela, on la redit meme si rien n'a change
+
+
+def _maintenant():
+    return datetime.now(timezone.utc)
+
+
+def deja_dite(cle, minutes=RAFRAICHIR_MIN, etat=None):
+    """La meme etape a-t-elle deja ete annoncee il y a moins de N minutes ?
+
+    Robuste = utile, pas envahissant : une ligne identique sur chaque message devient
+    du papier peint et on ne la lit plus.
+    """
+    fichier = Path(etat or ETAT)
+    if not fichier.exists():
+        return False
+    try:
+        d = json.loads(fichier.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError):
+        return False
+    if d.get("cle") != cle:
+        return False
+    try:
+        quand = datetime.strptime(d.get("quand", ""), "%Y-%m-%dT%H:%M:%SZ").replace(
+            tzinfo=timezone.utc)
+    except ValueError:
+        return False
+    return (_maintenant() - quand).total_seconds() < minutes * 60
+
+
+def marquer(cle, etat=None):
+    fichier = Path(etat or ETAT)
+    try:
+        fichier.parent.mkdir(parents=True, exist_ok=True)
+        fichier.write_text(json.dumps({
+            "cle": cle, "quand": _maintenant().strftime("%Y-%m-%dT%H:%M:%SZ"),
+        }, ensure_ascii=False) + chr(10), encoding="utf-8")
+    except OSError:
+        pass          # un etat non ecrit ne doit pas empecher de repondre
 
 
 def ligne(mode="non-live", runs=None):

@@ -439,10 +439,13 @@ def main(argv=None):
     # commandes de lecture (/parcours, /etat) qui sont justement la pour ca.
     if "-> ensuite" not in reponse:
         try:
-            ligne, cle = prochaine.ligne(runs=runs_actifs
-                                         if args.commande in ("/etat", "/parcours", "/clips", "/campagne")
-                                         else None)
-            reponse = reponse + NL + NL + ligne
+            avec_runs = args.commande in ("/etat", "/parcours", "/clips", "/campagne")
+            ligne, cle = prochaine.ligne(runs=runs_actifs if avec_runs else None)
+            # /parcours est LA commande de navigation : elle dit toujours la suite.
+            # Ailleurs, on ne radote pas : meme etape + moins de 30 minutes = silence.
+            if args.commande == "/parcours" or not prochaine.deja_dite(cle):
+                reponse = reponse + NL + NL + ligne
+                prochaine.marquer(cle)
         except Exception as e:  # noqa: BLE001 - une boussole cassee ne doit pas bloquer
             print("[NUNTIUS] prochaine etape indisponible : %s" % e)
 
