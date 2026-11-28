@@ -55,6 +55,29 @@ def repondre_campagne(arguments, source="telegram"):
                 "  -> ensuite : colle ton bloc (plateformes, taux, budget...), "
                 "puis /lancer siege <url>")
 
+    if morceaux[0].lower() == "supprimer":
+        # /campagne supprimer <NOM> <TOKEN> SUPPRIMER CAMPAGNE <NOM>
+        if len(morceaux) < 3:
+            return AIDE_CAMPAGNE
+        nom = morceaux[1]
+        token = morceaux[2]
+        phrase = " ".join(morceaux[3:])
+        try:
+            r = campagnes.supprimer(nom, token, phrase or "SUPPRIMER CAMPAGNE %s"
+                                    % nom.upper().replace(" ", "_"))
+        except campagnes.Refus as e:
+            return ("REFUS : %s" % e) + NL +                    "  -> la forme exacte : /campagne supprimer %s %s SUPPRIMER CAMPAGNE %s" % (
+                       nom, token, nom.upper().replace(" ", "_"))
+        lignes = ["Campagne %s SUPPRIMEE." % r["campagne"]]
+        if r["emporte"]:
+            lignes.append("Emporte : %s" % ", ".join(r["emporte"]))
+        else:
+            lignes.append("Rien d'autre n'etait attache.")
+        if r["artefacts_a_nettoyer"]:
+            lignes.append("Artefacts a nettoyer : %s" % ", ".join(r["artefacts_a_nettoyer"]))
+        lignes.append("Le journal garde la trace de la suppression.")
+        return NL.join(lignes)
+
     reference = morceaux[0]
     token = morceaux[1] if len(morceaux) > 1 and morceaux[1].lower() not in ("go", "nogo") else None
     intention = morceaux[-1].lower() if len(morceaux) > 1 else ""

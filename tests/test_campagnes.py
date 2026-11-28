@@ -20,6 +20,7 @@ sys.path.insert(0, str(RACINE / "FR_A_CERVEAU/SF_01_VIGILIA/CODEBASE"))
 sys.path.insert(0, str(RACINE / "FR_A_CERVEAU/SF_09_NUNTIUS/CODEBASE"))
 
 import campagnes  # noqa: E402
+import verdicts  # noqa: E402
 import directives  # noqa: E402
 
 
@@ -248,6 +249,54 @@ def test_t85_les_commandes_repondent_vraiment(tmp_path):
         assert "Campagne active" in cc.repondre_campagne("")
     finally:
         campagnes.ETAT, campagnes.JOURNAL = ancien_etat, ancien_journal
+
+def test_t94_suppression_totale_verrouillee(tmp_path):
+    """Supprimer emporte tout, et ne se fait pas sur un mot mal tape.
+
+    Verrous : token exact + phrase `SUPPRIMER CAMPAGNE <NOM>`. Emporte : directive
+    propre, verdicts de la campagne, entree du registre. Le journal garde la trace.
+    """
+    reg = tmp_path / "campagnes.json"
+    journal = tmp_path / "campagnes_journal.jsonl"
+    verdicts_chemin = RACINE / "REVIEW" / "verdicts.jsonl"
+    sauvegarde = verdicts_chemin.read_text(encoding="utf-8") if verdicts_chemin.exists() else None
+    ancien_etat, ancien_journal = campagnes.ETAT, campagnes.JOURNAL
+    campagnes.ETAT, campagnes.JOURNAL = reg, journal
+    try:
+        c = campagnes.creer("TEST_202611", star="Test", token="abc12345",
+                            meme_directive=False, etat=reg)
+        token = c["token"]
+        verdicts.enregistrer("TEST_202611", "siege", "valide", "pack:1")
+
+        # phrase fausse : refus, rien ne bouge
+        try:
+            campagnes.supprimer("TEST_202611", token, "supprimer")
+            raise AssertionError("une phrase incomplete doit etre refusee")
+        except campagnes.Refus as e:
+            assert "phrase" in str(e)
+        assert "TEST_202611" in campagnes.charger()["campagnes"], "un refus ne doit rien effacer"
+
+        # token faux : refus
+        try:
+            campagnes.supprimer("TEST_202611", "00000000",
+                                "SUPPRIMER CAMPAGNE TEST_202611")
+            raise AssertionError("un token faux doit etre refuse")
+        except campagnes.Refus as e:
+            assert "token" in str(e)
+
+        # la vraie suppression
+        r = campagnes.supprimer("TEST_202611", token, "SUPPRIMER CAMPAGNE TEST_202611")
+        assert r["campagne"] == "TEST_202611"
+        assert "TEST_202611" not in campagnes.charger()["campagnes"], "l'entree doit disparaitre"
+        restants = [json.loads(l) for l in (RACINE / "REVIEW" / "verdicts.jsonl")
+                    .read_text(encoding="utf-8").splitlines() if l.strip()]
+        assert not [x for x in restants if x.get("campagne") == "TEST_202611"],             "les verdicts de la campagne supprimee doivent partir"
+        lignes = [json.loads(l) for l in journal.read_text(encoding="utf-8").splitlines() if l.strip()]
+        assert any(x.get("acte") == "supprime" for x in lignes),             "le journal doit garder la trace de la suppression"
+    finally:
+        campagnes.ETAT, campagnes.JOURNAL = ancien_etat, ancien_journal
+        if sauvegarde is not None:
+            verdicts_chemin.write_text(sauvegarde, encoding="utf-8")
 
 
 if __name__ == "__main__":

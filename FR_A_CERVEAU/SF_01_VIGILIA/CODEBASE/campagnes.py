@@ -265,6 +265,61 @@ def cle_publication(token_campagne, token_pack, clip):
                          str(clip).strip().upper())
 
 
+def supprimer(reference, token, phrase, par="operateur", etat=None, supprimer_fichiers=True):
+    """Supprime une campagne et TOUT ce qui lui est attache.
+
+    Acte irreversible : deux verrous — le token doit correspondre, et la phrase
+    `SUPPRIMER CAMPAGNE <NOM>` doit etre tapee en entier. L'histoire n'est pas
+    effacee : le journal garde la ligne `supprime`.
+    """
+    d = charger(etat)
+    nom, c = _reference_dans(d, reference)
+    attendu = "SUPPRIMER CAMPAGNE %s" % nom
+    if str(phrase or "").strip().upper() != attendu:
+        raise Refus("phrase de confirmation incorrecte. Tape exactement : %s" % attendu)
+    if str(token or "").lower() != str(c.get("token") or "").lower():
+        raise Refus("le token ne correspond pas a %s : refus de supprimer" % nom)
+
+    emporte = []
+    chemin_directive = RACINE / str(c.get("directive") or "")
+    if supprimer_fichiers and c.get("meme_directive") is False and chemin_directive.exists():
+        chemin_directive.unlink()
+        emporte.append("directive %s" % chemin_directive.name)
+
+    wm = c.get("watermark")
+    if supprimer_fichiers and wm:
+        autres = [a for n, a in d["campagnes"].items() if n != nom and a.get("watermark") == wm]
+        if not autres:
+            f = RACINE / "ARCHIVUM" / "campaign" / "watermarks" / str(wm)
+            if f.exists():
+                f.unlink()
+                emporte.append("watermark %s" % wm)
+
+    if supprimer_fichiers:
+        chemin_v = RACINE / "REVIEW" / "verdicts.jsonl"
+        if chemin_v.exists():
+            gardees = []
+            for ligne in chemin_v.read_text(encoding="utf-8").splitlines():
+                if not ligne.strip():
+                    continue
+                try:
+                    e = json.loads(ligne)
+                except json.JSONDecodeError:
+                    continue
+                if e.get("campagne") != nom:
+                    gardees.append(ligne)
+            chemin_v.write_text("".join(l + chr(10) for l in gardees), encoding="utf-8")
+            emporte.append("verdicts de %s" % nom)
+
+    del d["campagnes"][nom]
+    if d.get("actif") == nom:
+        d["actif"] = None
+    ecrire(d, etat)
+    noter(acte="supprime", campagne=nom, token=c.get("token"), par=par, emporte=emporte)
+    return {"campagne": nom, "emporte": emporte,
+            "artefacts_a_nettoyer": c.get("artefacts") or []}
+
+
 def etat_lisible(etat=None):
     d = charger(etat)
     lignes = ["Campagne active : %s" % (d.get("actif") or "AUCUNE"), ""]
@@ -288,6 +343,8 @@ def main(argv=None):
     ap.add_argument("--token", default=None)
     ap.add_argument("--activer", default=None, metavar="NOM_OU_TOKEN")
     ap.add_argument("--desactiver", default=None, metavar="NOM_OU_TOKEN")
+    ap.add_argument("--supprimer", default=None, metavar="NOM_OU_TOKEN")
+    ap.add_argument("--phrase", default="")
     args = ap.parse_args(argv)
     try:
         if args.creer:
@@ -299,6 +356,9 @@ def main(argv=None):
         if args.desactiver:
             c = desactiver(args.desactiver)
             print("desactivee : %s" % c["star"])
+        if args.supprimer:
+            r = supprimer(args.supprimer, args.token, args.phrase)
+            print("supprimee : %s (%s)" % (r["campagne"], ", ".join(r["emporte"]) or "rien"))
         if args.etat or not any((args.creer, args.activer, args.desactiver)):
             print(etat_lisible())
         return 0
