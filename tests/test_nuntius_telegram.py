@@ -187,16 +187,29 @@ def test_t84_le_guide_couvre_chaque_commande():
         nom = commande.lstrip("/")
         assert "/" + nom in tout, "commande absente du guide : %s" % commande
 
-    attendus = {"campagne", "directive", "watermark", "siege", "verdict", "parcours",
-                "rendu", "stop", "publication"}
+    attendus = {"scenario", "campagne", "directive", "watermark", "siege", "verdict",
+                "parcours", "rendu", "stop", "publication"}
     assert set(guide.SECTIONS) == attendus, "sections du guide incompletes"
 
     for cle, section in guide.SECTIONS.items():
         texte = "\n".join(section["lignes"])
-        assert "Exemple" in texte or "Colle le bloc" in texte,             "section sans exemple copiable : %s" % cle
+        if cle == "scenario":
+            assert texte.count("/") >= 12, "le parcours complet doit citer les commandes"
+        else:
+            assert "Exemple" in texte or "Colle le bloc" in texte,                 "section sans exemple copiable : %s" % cle
         assert len(texte) < 3900, "section trop longue pour Telegram : %s" % cle
 
     assert "/guide" in guide.index()
+
+    # le parcours complet doit citer les commandes DANS L'ORDRE du parcours
+    parcours = guide.section("scenario")
+    ordre = ["/campagne nouvelle", "/watermark", "/lancer siege", "/verdict siege",
+             "/lancer look", "/verdict look", "/lancer postprod", "/verdict postprod",
+             "/rendu", "/clips", "/lancer livraison"]
+    positions = [parcours.find(c) for c in ordre]
+    assert all(p >= 0 for p in positions), "commande absente du parcours complet"
+    assert positions == sorted(positions), "le parcours complet n'est pas dans l'ordre"
+    assert "/vive" in parcours, "le mode live doit avoir son parcours"
 
 
 if __name__ == "__main__":

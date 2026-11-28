@@ -10,6 +10,61 @@ section tient sous la limite Telegram (4096 caracteres), sinon on la coupe en de
 from __future__ import annotations
 
 SECTIONS = {
+    "scenario": {
+        "titre": "0. PARCOURS COMPLET — de zero au livrable, dans l'ordre",
+        "lignes": [
+            "MODE NON-LIVE (titre + glow + sous-titres)",
+            "",
+            "1. Creer et activer la campagne (une seule active a la fois) :",
+            "   /campagne nouvelle PREME_202612 Preme dir",
+            "   ('dir' = meme directive, seule la VOD change ; sans 'dir' = directive neuve)",
+            "",
+            "2. Verifier ce que la campagne exige :",
+            "   /campagne PREME_202612 <token>",
+            "   /directive        (ce qui est declare, ce qui manque)",
+            "",
+            "3. Poser le logo (une image avec sa legende) :",
+            "   photo + legende /watermark",
+            "",
+            "4. Ouvrir le siege, en donnant la VOD :",
+            "   /lancer siege https://www.twitch.tv/videos/...",
+            "   /parcours         (attend la fin, puis donne ta prochaine commande)",
+            "",
+            "5. Lire le pack, puis ton acte :",
+            "   /verdict siege valide",
+            "",
+            "6. Revue 1 — LOOK (blur, titre, watermark) :",
+            "   /lancer look      puis   /verdict look valide",
+            "",
+            "7. Revue 2 — POSTPROD (glow, sous-titres, LUT, fade) :",
+            "   /lancer postprod   puis   /verdict postprod valide",
+            "",
+            "8. Rendu des 9 clips :",
+            "   /rendu            puis   /etat",
+            "",
+            "9. Verifier chaque clip avant de livrer :",
+            "   /clips            /rapport A01      /rapport A02 ...",
+            "",
+            "10. Livraison + ton verdict final :",
+            "    /lancer livraison   puis   /verdict livraison valide",
+            "",
+            "11. Publication (pas encore branchee) :",
+            "    /publier VALIDER PUBLICATION PREME_202612 A01",
+            "",
+            "MODE LIVE (coupe moteur : ni titre, ni sous-titres, ni glow)",
+            "",
+            "1. /campagne nouvelle <nom> <star> dir",
+            "2. photo + legende /watermark",
+            "3. /lancer siege <url>        puis  /verdict siege valide",
+            "4. /vive A01,A02,A03          puis  /etat",
+            "5. /lancer livraison          puis  /verdict livraison valide",
+            "",
+            "A TOUT MOMENT",
+            "  /parcours  ou j'en suis, et la prochaine commande",
+            "  /stop      ce qui tourne (n'arrete rien)",
+            "  /stop siege | /stop tout",
+        ],
+    },
     "campagne": {
         "titre": "1. CAMPAGNE — pour qui je travaille",
         "lignes": [
@@ -196,7 +251,9 @@ SECTIONS = {
 
 
 def index():
-    lignes = ["GUIDE MURUS", "", "/guide <section> pour le detail :", ""]
+    lignes = ["GUIDE MURUS", "",
+              "/guide scenario = LE PARCOURS COMPLET, commande par commande", "",
+              "/guide <section> pour le detail :", ""]
     for cle, section in SECTIONS.items():
         lignes.append("  /guide %-12s %s" % (cle, section["titre"]))
     lignes.append("")
