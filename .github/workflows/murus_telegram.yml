@@ -89,33 +89,44 @@ jobs:
           TELEGRAM_OPERATEUR_ID: ${{ secrets.TELEGRAM_OPERATEUR_ID }}
         run: |
           # Un acte qui n'est pas pousse n'existe pas : le runner disparait avec ses
-          # fichiers. On pousse donc TOUT ce qu'une commande peut ecrire.
+          # fichiers. Deux pieges deja payes (campagne 'Test' du 2026-11-28, jamais
+          # enregistree) :
+          #  1. `git add A B C` est ATOMIQUE : un seul chemin absent annule tout, et
+          #     le `|| true` faisait passer ca pour « aucun acte » -> perte silencieuse.
+          #  2. pousser en detached HEAD echange sans bruit.
           git config user.name "MURUS NUNTIUS"
           git config user.email "nuntius@murus.local"
-          git add ARCHIVUM/telegram/journal.jsonl ARCHIVUM/campagnes/journal.jsonl                   ARCHIVUM/campaign/ REVIEW/campagnes.json REVIEW/verdicts.jsonl \
-                  ARCHIVUM/telegram/prochaine_etat.json 2>/dev/null || true
+          for f in ARCHIVUM/telegram/journal.jsonl ARCHIVUM/campagnes/journal.jsonl                    ARCHIVUM/campaign ARCHIVUM/telegram/prochaine_etat.json                    REVIEW/campagnes.json REVIEW/verdicts.jsonl; do
+            if [ -e "$f" ]; then
+              git add "$f" || echo "::warning::git add impossible pour $f"
+            fi
+          done
           if git diff --cached --quiet; then
             echo "aucun acte a enregistrer"
             exit 0
           fi
           git commit -m "telegram: ${{ inputs.cmd }} ${{ inputs.arguments }} (update ${{ inputs.update_id }})" || true
-          for essai in 1 2 3; do
-            if git push; then echo "actes pousses"; exit 0; fi
-            git pull --rebase --autostash || true
+          SHA=$(git rev-parse --short HEAD)
+          for essai in 1 2 3 4 5; do
+            # refspec EXPLICITE : on ne depend pas de la branche courante
+            if git push origin "HEAD:refs/heads/v2"; then
+              echo "actes pousses ($SHA)"
+              exit 0
+            fi
+            git fetch -q origin v2 || true
+            git rebase -q FETCH_HEAD || git rebase --abort || true
             sleep 5
           done
-          echo "::warning::actes non pousses (course git) — la trace reste dans le log du run"
-          # Un acte non enregistre est un acte perdu (campagne 'test' du 2026-11-28) :
-          # on previent l'operateur au lieu de le laisser croire que c'est fait.
+          echo "::error::actes non pousses apres 5 essais — l'acte n'est PAS enregistre"
           python - <<'PY'
           import json, os, urllib.request
           jeton = os.environ.get("TELEGRAM_BOT_TOKEN")
           chat = os.environ.get("TELEGRAM_OPERATEUR_ID")
           if jeton and chat:
               corps = json.dumps({"chat_id": int(chat),
-                  "text": "ATTENTION : ton acte n'a pas pu etre enregistre dans le depot "
-                          "(course git perdue). La commande a peut-etre agi, mais rien n'est "
-                          "prouve. Verifie avec /campagne, et recommence si besoin."}).encode()
+                  "text": "ATTENTION : ton acte n'a PAS pu etre enregistre dans le depot "
+                          "apres 5 essais. La commande a peut-etre agi, mais rien n'est "
+                          "prouve. Verifie avec /campagne, et recommence."}).encode()
               req = urllib.request.Request(
                   "https://api.telegram.org/bot%s/sendMessage" % jeton, data=corps,
                   headers={"Content-Type": "application/json"})
@@ -124,3 +135,4 @@ jobs:
               except Exception:
                   pass
           PY
+          exit 1
