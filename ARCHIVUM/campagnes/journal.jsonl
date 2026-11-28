@@ -624,3 +624,4 @@
 {"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-28T18:37:25Z"}
 {"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-11-28T18:37:25Z"}
 {"acte": "ouvrir_fregate", "fregate": "siege", "workflow": "murus_siege.yml", "campagne": "Preme", "token": "70f120a8", "quand": "2026-11-28T18:37:25Z"}
+{"acte": "creer", "campagne": "AISHAH_202611", "star": "Aishah", "token": "d3957c6b", "meme_directive": false, "actif": true, "desactivees": [], "quand": "2026-11-28T19:24:28Z"}
