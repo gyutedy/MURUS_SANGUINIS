@@ -8,8 +8,8 @@
   "elocutions": 0,
   "replis": 9,
   "budget_epuise": false,
-  "secondes_totales": 331.6,
-  "jetons_total": 4905,
+  "secondes_totales": 333.4,
+  "jetons_total": 4926,
   "regle": "le LLM ne décide jamais : sa sortie est re-jugée par les gabarits du dépôt",
   "titres": [
     {
@@ -20,12 +20,12 @@
       "source": "gabarit",
       "essais": 3,
       "elocution_fallback": true,
-      "jetons": 552,
+      "jetons": 558,
       "verdicts": [
         {
           "essai": 1,
           "titre": "Us Today Too",
-          "metadata_title": "Preme Probably 30 45 minutes",
+          "metadata_title": "Preme Probably like I don't know 30 45 minutes",
           "accepte": false,
           "violations": [
             "too_short",
@@ -74,12 +74,12 @@
       "source": "gabarit",
       "essais": 3,
       "elocution_fallback": true,
-      "jetons": 537,
+      "jetons": 543,
       "verdicts": [
         {
           "essai": 1,
           "titre": "500 Million Art Piece",
-          "metadata_title": "His family is biggest art collector",
+          "metadata_title": "Preme his family is the biggest art collector in the world",
           "accepte": false,
           "violations": [
             "unexplained_entity"
@@ -233,12 +233,12 @@
       "source": "gabarit",
       "essais": 3,
       "elocution_fallback": true,
-      "jetons": 549,
+      "jetons": 550,
       "verdicts": [
         {
           "essai": 1,
           "titre": "Day Long Show Some",
-          "metadata_title": "Preme Next 24 hours random act of kindness",
+          "metadata_title": "Preme Next 24 hours one random act of kindness",
           "accepte": false,
           "violations": [
             "unexplained_entity",
@@ -395,7 +395,7 @@
       "source": "gabarit",
       "essais": 3,
       "elocution_fallback": true,
-      "jetons": 552,
+      "jetons": 557,
       "verdicts": [
         {
           "essai": 1,
@@ -449,20 +449,20 @@
       "source": "gabarit",
       "essais": 3,
       "elocution_fallback": true,
-      "jetons": 543,
+      "jetons": 546,
       "verdicts": [
         {
           "essai": 1,
-          "titre": "Day Yes Beautiful",
+          "titre": "Day Yes That's Beautiful",
           "metadata_title": "Do you like going to work with this person every day",
           "accepte": false,
           "violations": [
-            "too_short"
+            "unexplained_entity"
           ]
         },
         {
           "essai": 1,
-          "erreur": "refusé par les gabarits : ['too_short']"
+          "erreur": "refusé par les gabarits : ['unexplained_entity']"
         },
         {
           "essai": 2,
