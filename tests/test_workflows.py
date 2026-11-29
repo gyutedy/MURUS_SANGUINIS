@@ -103,6 +103,26 @@ def test_t102_la_commande_passe_par_un_fichier_et_une_panne_se_voit():
     assert "PIPESTATUS" in run, "le code de sortie reel doit etre lu, pas celui de tee"
 
 
+def test_t103_un_modele_vide_ne_part_jamais():
+    """Une variable DEFINIE mais VIDE ne doit pas produire un modele vide.
+
+    `vars.NVIDIA_MODEL` non defini arrive comme une variable vide, et
+    `os.environ.get(cle, defaut)` rend "" : le modele partait vide, l'API
+    repondait "model field is required", et la lecture ET l'elocution
+    tombaient en repli sans que personne ne voie pourquoi.
+    """
+    import subprocess
+    code = (
+        "import os; os.environ['NVIDIA_MODEL'] = '';"
+        "import sys; sys.path.insert(0, 'FR_A_CERVEAU/SF_01_VIGILIA/CODEBASE');"
+        "import brief; print(brief.MODELE_DEFAUT)"
+    )
+    sortie = subprocess.run([sys.executable, "-c", code], cwd=str(RACINE),
+                            capture_output=True, text=True)
+    assert sortie.returncode == 0, sortie.stderr[-300:]
+    assert sortie.stdout.strip(), "le modele ne doit jamais etre vide"
+    assert "nemotron" in sortie.stdout, "le defaut doit s'appliquer"
+
 def _main():
     echecs = 0
     for nom, fonction in sorted(globals().items()):

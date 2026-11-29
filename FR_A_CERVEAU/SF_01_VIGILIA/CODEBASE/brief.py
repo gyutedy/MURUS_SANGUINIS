@@ -43,7 +43,10 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 BASE_URL = os.environ.get("NVIDIA_BASE_URL", "https://integrate.api.nvidia.com/v1")
 SCHEMA = "murus.brief.v1"
-MODELE_DEFAUT = os.environ.get("NVIDIA_MODEL", "nvidia/nemotron-3.5-bolt-e4b")
+# Piege paye : `vars.NVIDIA_MODEL` non defini arrive ici comme une variable VIDE,
+# et `os.environ.get(cle, defaut)` rend "" (le defaut ne s'applique que si la cle
+# est ABSENTE). Le modele partait vide -> "model field is required" (HTTP 400).
+MODELE_DEFAUT = os.environ.get("NVIDIA_MODEL") or "nvidia/nemotron-3.5-bolt-e4b"
 
 # plateformes : forme lue -> nom interne accepte par la directive
 PLATEFORMES = {

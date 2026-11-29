@@ -82,7 +82,6 @@ jobs:
           # la lecture d'un brief colle passe par NVIDIA (aucune valeur n'est
           # devinee sans cette cle : le bot refuse alors franchement)
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
-          NVIDIA_MODEL: ${{ vars.NVIDIA_MODEL }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           CMD_TEXTE: ${{ inputs.cmd }}
           ARGS_TEXTE: ${{ inputs.arguments }}

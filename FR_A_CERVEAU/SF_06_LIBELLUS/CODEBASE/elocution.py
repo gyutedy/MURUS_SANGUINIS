@@ -197,7 +197,9 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description="seconde passe des titres, re-jugée par les gabarits")
     ap.add_argument("--pack", required=True)
     ap.add_argument("--out", required=True)
-    ap.add_argument("--model", default=os.environ.get("NVIDIA_MODEL", "nvidia/nemotron-3.5-bolt-e4b"))
+    # une variable VIDE ne doit pas produire un modele vide (meme piege que brief.py)
+    ap.add_argument("--model",
+                    default=os.environ.get("NVIDIA_MODEL") or "nvidia/nemotron-3.5-bolt-e4b")
     ap.add_argument("--tentatives", type=int, default=3)
     ap.add_argument("--delais", default="5,30,120",
                     help="secondes entre tentatives (1re, 2e, 3e) — 0,0,0 pour un test")
