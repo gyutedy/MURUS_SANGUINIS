@@ -180,6 +180,7 @@ SECTIONS = {
             "  le prouve. Rien n'est pose avant que tu tapes OK.",
             "  /directive OK                 enregistrer la lecture",
             "  /directive corriger focus: oui   corriger un point",
+            "  /brief                        la lecture complete : regles + citations + bloc",
             "  /bib                          ce qui a ete REFUSE de poser, et pourquoi",
             "  /diag                         la lecture marche-t-elle ? (modele, panne)",
             "  Regle : une valeur sans citation litterale dans le brief n'est pas posee.",

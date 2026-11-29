@@ -418,45 +418,91 @@ def lire(brief, modele=None, cle=None, reponses=None, timeout=120):
     return lus
 
 
-def resume_lisible(lus):
-    """Ce que le bot repond : ce qu'il a compris, avec l'extrait qui le prouve."""
+def _dup(valeur, extrait):
+    """La citation repete-t-elle la regle ? Alors elle n'apprend rien."""
+    v, e = normaliser(valeur), normaliser(extrait)
+    if not e:
+        return True
+    return v == e or v in e or e in v or len(e) - len(v) < 8
+
+
+def resume_lisible(lus, compact=True, limite=6):
+    """Ce que le bot repond : ce qu'il a compris, lisible sur un telephone.
+
+    Une citation n'est affichee que si elle APPREND quelque chose : quand le modele
+    recopie la regle dans `extrait`, la repeter double la longueur pour rien. Au-dela
+    de `limite` regles, on annonce le reste et on renvoie vers /brief.
+    """
     c = lus.get("champs") or {}
     lignes = ["J'ai lu ton brief. Voici ce que je retiens :", ""]
     if "star" in c:
         lignes.append("star        : %s" % c["star"]["valeur"])
-        lignes.append("              \"%s\"" % _court(c["star"]["extrait"]))
+        if not (compact and _dup(c["star"]["valeur"], c["star"]["extrait"])):
+            lignes.append("              \"%s\"" % _court(c["star"]["extrait"]))
     if "langue" in c:
         lignes.append("langue      : %s" % c["langue"]["valeur"])
-        lignes.append("              \"%s\"" % _court(c["langue"]["extrait"]))
     if "plateformes" in c:
         lignes.append("plateformes : %s" % ", ".join(c["plateformes"]["valeur"]))
-        lignes.append("              \"%s\"" % _court(c["plateformes"]["extrait"]))
-    if c.get("requirements"):
-        lignes.append("requirements: %d regle(s)" % len(c["requirements"]))
-        for n, r in enumerate(c["requirements"], 1):
-            lignes.append("  %d. %s" % (n, r["valeur"]))
-            lignes.append("     \"%s\"" % _court(r["extrait"]))
-    if c.get("banned"):
-        lignes.append("banned      : %d regle(s)" % len(c["banned"]))
-        for r in c["banned"]:
-            lignes.append("  - %s" % r["valeur"])
-    if c.get("tags"):
-        lignes.append("tags        : %s" % " · ".join(
-            "%s %s" % (p, t) for p, t in c["tags"]["valeur"].items()))
     if c.get("watermark"):
         w = _phrase_watermark(c["watermark"]["valeur"])
         if w:
             lignes.append("watermark   : %s" % w.split(" ", 1)[1])
+    if c.get("tags"):
+        lignes.append("tags        : %s" % " . ".join(
+            "%s %s" % (p, t) for p, t in c["tags"]["valeur"].items()))
+
+    regles = c.get("requirements") or []
+    if regles:
+        montrees = regles if not compact else regles[:limite]
+        lignes.append("")
+        lignes.append("a faire (%d) :" % len(regles))
+        for n, r in enumerate(montrees, 1):
+            lignes.append("  %d. %s" % (n, _court(r["valeur"], 100)))
+            if not (compact and _dup(r["valeur"], r["extrait"])):
+                lignes.append("     \"%s\"" % _court(r["extrait"]))
+        if len(regles) > len(montrees):
+            lignes.append("  ... et %d de plus (/brief pour tout voir)"
+                          % (len(regles) - len(montrees)))
+    if c.get("banned"):
+        lignes.append("")
+        lignes.append("interdit (%d) :" % len(c["banned"]))
+        for r in c["banned"]:
+            lignes.append("  - %s" % _court(r["valeur"], 90))
     if lus.get("a_confirmer"):
         lignes.append("")
-        lignes.append("A confirmer par toi : %s" % ", ".join(lus["a_confirmer"]))
+        lignes.append("a confirmer par toi : %s" % ", ".join(lus["a_confirmer"]))
     lignes.append("")
-    lignes.append("Paiement : IGNORE (hors sujet).")
+    lignes.append("Paiement : ignore (hors sujet).")
     if lus.get("abandons"):
-        lignes.append("Non pose (sans citation dans le brief) : %d element(s) — "
-                      "tape /bib pour les voir" % len(lus["abandons"]))
+        lignes.append("Non pose (%d) : /bib dit quoi et pourquoi." % len(lus["abandons"]))
     lignes.append("")
-    lignes.append("Tape OK pour enregistrer, ou corrige : corriger <cle>: <valeur>")
+    lignes.append("Tape OK pour enregistrer, /brief pour le detail, "
+                  "ou corrige : corriger <cle>: <valeur>")
+    return "\n".join(lignes)
+
+
+def detail_lisible(lus):
+    """La vue complete : chaque regle avec SA citation, et le bloc applique."""
+    c = lus.get("champs") or {}
+    lignes = ["Detail de la lecture :", ""]
+    for cle in ("star", "langue", "plateformes"):
+        if cle in c:
+            lignes.append("%s : %s" % (cle, c[cle]["valeur"]))
+            lignes.append("   citation : \"%s\"" % _court(c[cle]["extrait"], 160))
+    for groupe, titre in (("requirements", "a faire"), ("banned", "interdit")):
+        for n, r in enumerate(c.get(groupe) or [], 1):
+            lignes.append("%s %d. %s" % (titre, n, _court(r["valeur"], 120)))
+            lignes.append("   citation : \"%s\"" % _court(r["extrait"], 160))
+    if c.get("watermark"):
+        lignes.append("watermark : %s" % _phrase_watermark(c["watermark"]["valeur"]))
+    lignes.append("")
+    lignes.append("Bloc qui sera applique par OK :")
+    lignes.append(lus.get("bloc") or "(vide)")
+    if lus.get("abandons"):
+        lignes.append("")
+        lignes.append("Non pose :")
+        for a in lus["abandons"]:
+            lignes.append("  %s -> %s" % (a["champ"], a["raison"]))
     return "\n".join(lignes)
 
 

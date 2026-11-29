@@ -390,6 +390,23 @@ def cmd_stop(arguments, chat_id):
             % (cible, ", ".join(sorted(WORKFLOWS_FREGATES))))
 
 
+def cmd_brief(arguments, chat_id):
+    """La vue COMPLETE de la lecture : chaque regle avec sa citation, et le bloc.
+
+    Le resume court tient sur un telephone mais ne permet pas de controler ; ici on
+    montre tout, y compris le bloc exact que `OK` appliquera.
+    """
+    import commandes_campagne as cc
+    import brief as lecteur_brief
+    brouillon = cc._lire_brouillon()
+    if not brouillon:
+        return "Aucun brouillon : colle ton brief avec /directive, je le lirai d'abord."
+    detail = lecteur_brief.detail_lisible(brouillon)
+    if len(detail) > 3800:
+        detail = detail[:3800] + NL + "... (tronque : le bloc entier est dans le depot)"
+    return detail
+
+
 def cmd_diag(arguments, chat_id):
     """Sonde le modele de lecture de brief : panne silencieuse impossible.
 
@@ -445,7 +462,7 @@ COMMANDES = {
     "/lancer": cmd_lancer, "/etat": cmd_etat, "/clips": cmd_clips, "/rapport": cmd_rapport,
     "/parcours": cmd_parcours, "/verdict": cmd_verdict, "/vive": cmd_vive,
     "/rendu": cmd_rendu, "/stop": cmd_stop, "/publier": cmd_publier,
-    "/bib": cmd_bib, "/diag": cmd_diag,
+    "/bib": cmd_bib, "/brief": cmd_brief, "/diag": cmd_diag,
 }
 
 
