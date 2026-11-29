@@ -506,6 +506,9 @@ def main(argv=None):
           chat_id=chat_id, effet="execute", resultat="ok" if envoye else "non_envoye",
           reponse=reponse[:400])
     print("[NUNTIUS] %s -> %s" % (args.commande, "repondu" if envoye else "echec envoi"))
+    # le texte de la reponse reste dans le log du run : sans ca, un diagnostic
+    # n'est lisible que sur le telephone, et une panne ne se documente pas.
+    print("[NUNTIUS] reponse :" + NL + (reponse or ""))
     return 0
 
 
