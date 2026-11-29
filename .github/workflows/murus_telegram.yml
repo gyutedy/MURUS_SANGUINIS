@@ -84,7 +84,6 @@ jobs:
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
           NVIDIA_MODEL: ${{ vars.NVIDIA_MODEL }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        env:
           CMD_TEXTE: ${{ inputs.cmd }}
           ARGS_TEXTE: ${{ inputs.arguments }}
           UPDATE_ID_TEXTE: ${{ inputs.update_id }}
