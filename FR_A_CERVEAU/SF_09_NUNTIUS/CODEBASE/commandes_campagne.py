@@ -1,6 +1,7 @@
 """Commandes /campagne et /directive — la campagne et ses declarations.\n\n/campagne                      l'etat : quelle campagne est active, lesquelles existent\n/campagne <NOM_CAMPAGNE> <TOKEN>       l'etat detaille de cette campagne\n/campagne <NOM_CAMPAGNE> <TOKEN> go    activer (et desactiver les autres dans le meme geste)\n/campagne <NOM_CAMPAGNE> <TOKEN> nogo  desactiver\n\n/directive                     ce qui est declare, et ce qui manque\n/directive <bloc cle: valeur>  appliquer un bloc, chaque info a sa place\n"""
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -9,6 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "SF_01_VIGILIA" / "
 NL = chr(10)          # saut de ligne, sans piege d'echappement
 import campagnes  # noqa: E402
 import directives  # noqa: E402
+import brief as lecteur_brief  # noqa: E402
 
 AIDE_CAMPAGNE = (
     "/campagne — la campagne active\n"
@@ -114,19 +116,95 @@ def repondre_campagne(arguments, source="telegram"):
                c.get("campaign_id") or "?", ", ".join(c.get("platforms") or []) or "-"))
 
 
+def _chemin_brouillon():
+    c = campagnes.actif()
+    if not c:
+        return None
+    return campagnes.RACINE / "ARCHIVUM" / "campaign" / ("brouillon_%s.json" % c["token"])
+
+
+def _lire_brouillon():
+    chemin = _chemin_brouillon()
+    if not chemin or not chemin.exists():
+        return None
+    try:
+        return json.loads(chemin.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return None
+
+
+def _proposer_brief(texte):
+    """Le brief colle tel quel -> un brouillon. RIEN n'est pose."""
+    try:
+        lus = lecteur_brief.lire(texte)
+    except (ValueError, OSError) as e:
+        return ("Je n'ai pas pu lire ton brief : %s" % e) + NL +                "Rien n'a ete pose. Envoie un bloc cle: valeur, ou renvoie le brief."
+    chemin = _chemin_brouillon()
+    if chemin:
+        chemin.parent.mkdir(parents=True, exist_ok=True)
+        chemin.write_text(json.dumps(lus, ensure_ascii=False, indent=2), encoding="utf-8")
+    return lecteur_brief.resume_lisible(lus)
+
+
 def repondre_directive(arguments, source="telegram"):
     bloc = (arguments or "").strip()
     if not bloc:
+        brouillon = _lire_brouillon()
+        if brouillon:
+            return ("Brouillon en attente (lecture de ton brief)." + NL +
+                    lecteur_brief.resume_lisible(brouillon))
         texte, manques = directives.resume()
-        return texte + ("\n\nRien n'est applique : envoie /directive suivi du bloc." if True else "")
+        return texte + NL + NL + "Rien n'est applique : envoie /directive suivi d'un bloc, "                "ou colle ton brief entier."
+
+    # 1. valider la lecture
+    if bloc.upper() in ("OK", "OUI", "VALIDE"):
+        brouillon = _lire_brouillon()
+        if not brouillon:
+            return "Aucun brouillon a appliquer. Colle ton brief, je le lirai d'abord."
+        try:
+            jour = directives.appliquer(brouillon["bloc"], source=source)
+        except directives.Refus as e:
+            return "REFUS : %s. Rien n'a ete applique." % e
+        _chemin_brouillon().unlink()
+        lignes = ["%d information(s) posee(s) depuis ton brief :" % len(jour)]
+        for ligne in jour:
+            lignes.append("  %s -> %s" % (ligne["cle"], ligne["valeur"]))
+        texte, manques = directives.resume()
+        lignes.extend(["", texte])
+        return NL.join(lignes)
+
+    if bloc.lower().startswith("corriger"):
+        brouillon = _lire_brouillon()
+        if not brouillon:
+            return "Aucun brouillon a corriger. Colle ton brief d'abord."
+        correction = bloc[len("corriger"):].strip()
+        if ":" not in correction:
+            return "Forme attendue : corriger <cle>: <valeur> (exemple : corriger focus: oui)"
+        cle, valeur = correction.split(":", 1)
+        cle, valeur = cle.strip().lower(), valeur.strip()
+        lignes = [l for l in (brouillon.get("bloc") or "").splitlines() if l.strip()]
+        for i, ligne in enumerate(lignes):
+            if ligne.lower().startswith(cle + ":"):
+                lignes[i] = "%s: %s" % (cle, valeur)
+                break
+        else:
+            lignes.append("%s: %s" % (cle, valeur))
+        brouillon["bloc"] = chr(10).join(lignes)
+        _chemin_brouillon().write_text(json.dumps(brouillon, ensure_ascii=False, indent=2),
+                                       encoding="utf-8")
+        return ("Corrige : %s = %s" % (cle, valeur)) + NL + NL + "Bloc propose :" + NL +                brouillon["bloc"] + NL + NL + "Tape OK pour enregistrer."
+
+    # 2. un bloc cle: valeur s'applique directement
     try:
         jour = directives.appliquer(bloc, source=source)
     except directives.Refus as e:
+        # 3. ca ressemble a un brief colle : on le LIT au lieu de refuser
+        if len(bloc) > 150 or "#" in bloc or "- " in bloc:
+            return _proposer_brief(bloc)
         return "REFUS : %s. Rien n'a ete applique." % e
     lignes = ["%d information(s) posee(s) :" % len(jour)]
     for ligne in jour:
         lignes.append("  %s -> %s" % (ligne["cle"], ligne["valeur"]))
     texte, manques = directives.resume()
-    lignes.append("")
-    lignes.append(texte)
-    return "\n".join(lignes)
+    lignes.extend(["", texte])
+    return NL.join(lignes)

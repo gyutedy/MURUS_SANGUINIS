@@ -390,6 +390,27 @@ def cmd_stop(arguments, chat_id):
             % (cible, ", ".join(sorted(WORKFLOWS_FREGATES))))
 
 
+def cmd_bib(arguments, chat_id):
+    """Ce que la lecture du brief a REFUSE de poser, et pourquoi.
+
+    `/bib` sert a verifier la lecture : chaque element abandonne est une valeur qui
+    n'a pas de citation litterale dans le brief. C'est la preuve qu'aucune donnee
+    inventee n'a ete posee.
+    """
+    import commandes_campagne as cc
+    brouillon = cc._lire_brouillon()
+    if not brouillon:
+        return "Aucun brouillon : colle un brief avec /directive, je le lirai d'abord."
+    abandons = brouillon.get("abandons") or []
+    if not abandons:
+        return "Tout ce qui a ete lu avait sa citation. Rien d'abandonne."
+    lignes = ["Ce que je n'ai PAS pose (%d) :" % len(abandons)]
+    for a in abandons:
+        lignes.append("  %s : %s" % (a.get("champ"), str(a.get("valeur"))[:70]))
+        lignes.append("     %s" % a.get("raison"))
+    return NL.join(lignes)
+
+
 def cmd_publier(arguments, chat_id):
     # Honnete : la publication n'est pas branchee, et le dire vaut mieux que simuler.
     return ("Publication non branchee : aucun jeton YouTube/Instagram valide n'a ete "
@@ -403,6 +424,7 @@ COMMANDES = {
     "/lancer": cmd_lancer, "/etat": cmd_etat, "/clips": cmd_clips, "/rapport": cmd_rapport,
     "/parcours": cmd_parcours, "/verdict": cmd_verdict, "/vive": cmd_vive,
     "/rendu": cmd_rendu, "/stop": cmd_stop, "/publier": cmd_publier,
+    "/bib": cmd_bib,
 }
 
 

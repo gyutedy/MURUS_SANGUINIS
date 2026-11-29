@@ -19,9 +19,11 @@ RACINE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RACINE / "FR_A_CERVEAU/SF_01_VIGILIA/CODEBASE"))
 sys.path.insert(0, str(RACINE / "FR_A_CERVEAU/SF_09_NUNTIUS/CODEBASE"))
 
+import brief  # noqa: E402
 import campagnes  # noqa: E402
 import verdicts  # noqa: E402
 import directives  # noqa: E402
+import commandes_campagne as cc  # noqa: E402
 
 
 def test_t70_une_seule_active(tmp_path):
@@ -297,6 +299,119 @@ def test_t94_suppression_totale_verrouillee(tmp_path):
         campagnes.ETAT, campagnes.JOURNAL = ancien_etat, ancien_journal
         if sauvegarde is not None:
             verdicts_chemin.write_text(sauvegarde, encoding="utf-8")
+
+BRIEF_AISHAH = """# Aishah Sofey x Clipify
+- Star: Aishah Sofey must be the main focus or topic of clips.
+- Language: English.
+- Platforms: TikTok, X (Twitter), Instagram Reels, YouTube Shorts.
+- Requirements: Watermark provided by us must be added (Opacity: No less than 75%, Position: Centered).
+- TikTok: Tag @aishah and use the hashtag #aishahsofey.
+- Do not use bots, no bait, never mention OnlyFans.
+- Payout: 20$ per 50k views, budget 5000$.
+"""
+
+REPONSE_BRIEF = {
+    "star": {"valeur": "Aishah Sofey",
+             "extrait": "Aishah Sofey must be the main focus or topic of clips"},
+    "langue": {"valeur": "English", "extrait": "Language: English"},
+    "plateformes": {"valeur": ["TikTok", "X (Twitter)", "Instagram Reels", "YouTube Shorts"],
+                    "extrait": "Platforms: TikTok, X (Twitter), Instagram Reels, YouTube Shorts"},
+    "requirements": [{"valeur": "Aishah Sofey point focal",
+                      "extrait": "must be the main focus or topic of clips"}],
+    "banned": [{"valeur": "botting", "extrait": "Do not use bots"},
+               {"valeur": "bait", "extrait": "no bait"},
+               {"valeur": "INVENTE", "extrait": "phrase qui n'existe pas du tout"}],
+    "tags": {"valeur": {"tiktok": "@aishah #aishahsofey"},
+             "extrait": "TikTok: Tag @aishah and use the hashtag #aishahsofey"},
+    "watermark": {"valeur": {"obligatoire": True, "opacite": 75, "position": "centre"},
+                  "extrait": "Opacity: No less than 75%, Position: Centered"},
+    "payout_tiktok": 20,
+}
+
+
+def test_t95_un_brief_sans_citation_n_est_jamais_pose():
+    """La garde centrale : pas d'extrait litteral dans le brief, pas de valeur.
+
+    Une valeur inventee par le modele n'a pas de citation -> elle tombe, et la
+    chute est declaree. Le paiement, lui, est lu puis jete.
+    """
+    lus = brief.valider(REPONSE_BRIEF, BRIEF_AISHAH)
+    valeurs = [r["valeur"] for r in lus["champs"]["banned"]]
+    assert "INVENTE" not in valeurs, "une valeur sans citation ne doit jamais etre posee"
+    assert any(a["valeur"] == "INVENTE" for a in lus["abandons"]),         "l'abandon doit etre declare, pas silencieux"
+    assert "payout_tiktok" in lus["paiement_ignore"], "le paiement doit etre vu et jete"
+    lus["bloc"] = brief.bloc_de(lus)
+    assert "payout" not in lus["bloc"] and "20$" not in lus["bloc"],         "aucun montant ne doit entrer dans la directive"
+    assert lus["champs"]["plateformes"]["valeur"] == [
+        "tiktok", "twitter_x", "instagram_reels", "youtube_shorts"]
+    assert "focus" in lus["a_confirmer"], "focus ne se deduit pas d'une phrase du brief"
+
+
+def test_t96_lecture_illisible_refuse_sans_rien_ecrire(tmp_path):
+    """Une reponse non-JSON ou vide doit refuser bruyamment, jamais inventer."""
+    rep = tmp_path / "rep.json"
+    rep.write_text("je ne sais pas lire ce brief, desole", encoding="utf-8")
+    try:
+        brief.lire(BRIEF_AISHAH, reponses=str(rep))
+        raise AssertionError("une reponse sans JSON doit echouer")
+    except ValueError as e:
+        assert "JSON" in str(e)
+    rep.write_text('{"star": {"valeur": "Aishah", "extrait": "zzz introuvable"}}',
+                   encoding="utf-8")
+    try:
+        brief.lire(BRIEF_AISHAH, reponses=str(rep))
+        raise AssertionError("aucun champ cite ne doit pas passer")
+    except ValueError as e:
+        assert "aucun champ" in str(e)
+
+
+def test_t97_brouillon_puis_OK_puis_rien(tmp_path):
+    """Colle le brief -> brouillon ; OK -> pose ; le brouillon disparait.
+
+    Rien n'est pose avant OK : c'est la garantie que l'operateur valide.
+    """
+    reg, jour = tmp_path / "campagnes.json", tmp_path / "cj.jsonl"
+    d_directe = tmp_path / "campaign_directive.json"
+    d_decl = tmp_path / "operator_declarations.json"
+    rep = tmp_path / "rep.json"
+    rep.write_text(json.dumps(REPONSE_BRIEF), encoding="utf-8")
+    ancien = (campagnes.ETAT, campagnes.JOURNAL, directives.DIRECTIVE,
+              directives.DECLARATIONS)
+    campagnes.ETAT, campagnes.JOURNAL = reg, jour
+    directives.DIRECTIVE = d_directe
+    directives.DECLARATIONS = d_decl
+    d_directe.write_text('{"platforms": [], "requirements": []}', encoding="utf-8")
+    d_decl.write_text('{"campaign": {}, "account": {}}', encoding="utf-8")
+
+    vrai_lire = brief.lire
+    brief.lire = lambda texte, **kw: vrai_lire(texte, reponses=str(rep))
+    try:
+        campagnes.creer("AISHAH_202611", star="Aishah", token="b1b2b3b4",
+                        meme_directive=False, etat=reg)
+        reponse = cc.repondre_directive(BRIEF_AISHAH)
+        assert "J'ai lu ton brief" in reponse
+        assert "Tape OK" in reponse
+        lu = json.loads(d_directe.read_text(encoding="utf-8"))
+        assert lu.get("language") in (None, ""), "rien ne doit etre pose avant OK"
+
+        reponse = cc.repondre_directive("OK")
+        assert "posee(s) depuis ton brief" in reponse
+        lu = json.loads(d_directe.read_text(encoding="utf-8"))
+        assert lu["language"] == "English"
+        assert lu["platforms"] == ["tiktok", "twitter_x", "instagram_reels", "youtube_shorts"]
+        assert not cc._chemin_brouillon().exists(), "le brouillon doit disparaitre apres OK"
+        reponse = cc.repondre_directive("OK")
+        assert "Aucun brouillon" in reponse, "deux OK ne doivent pas rejouer le meme brief"
+    finally:
+        brief.lire = vrai_lire
+        (campagnes.ETAT, campagnes.JOURNAL, directives.DIRECTIVE,
+         directives.DECLARATIONS) = ancien
+
+
+def test_t98_un_court_bloc_faux_reste_un_refus():
+    """Un texte court et fautif ne doit PAS etre pris pour un brief : refus net."""
+    reponse = cc.repondre_directive("bonjour: ceci n'est pas une cle")
+    assert reponse.startswith("REFUS"), "un bloc court fautif ne se lit pas comme un brief"
 
 
 if __name__ == "__main__":

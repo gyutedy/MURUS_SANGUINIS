@@ -79,6 +79,10 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_OPERATEUR_ID: ${{ secrets.TELEGRAM_OPERATEUR_ID }}
+          # la lecture d'un brief colle passe par NVIDIA (aucune valeur n'est
+          # devinee sans cette cle : le bot refuse alors franchement)
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          NVIDIA_MODEL: ${{ vars.NVIDIA_MODEL }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python FR_A_CERVEAU/SF_09_NUNTIUS/CODEBASE/nuntius.py             --commande "${{ inputs.cmd }}"             --arguments "${{ inputs.arguments }}"             --update-id "${{ inputs.update_id }}"             --chat-id "${{ inputs.chat_id }}"             --fichier-id "${{ inputs.fichier_id }}"
