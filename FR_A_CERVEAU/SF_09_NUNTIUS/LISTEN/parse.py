@@ -52,6 +52,9 @@ NOMS_ATTENDUS = {
     "vive": "lancer la coupe par le moteur (mode live)",
     "publier": "programmer une publication",
     "stop": "arreter un run", "aide": "le mode d'emploi",
+    "brief": "la lecture complete d'un brief colle (regles, citations, bloc)",
+    "bib": "ce que la lecture du brief a refuse de poser, et pourquoi",
+    "diag": "la lecture de brief fonctionne-t-elle (modele, erreur exacte)",
 }
 ARGUMENTS_REQUIS = {"rapport": True, "verdict": True, "lancer": True}
 ARGUMENTS_AUTORISES = {"rapport", "publier", "stop", "verdict", "parcours", "lancer",
@@ -153,7 +156,10 @@ def analyser(update, autorises):
                     "message_id": msg.get("message_id")}
         return {"action": "repondre", "chat_id": chat_id, "raison": "pas_une_commande",
                 "texte": "Commande inconnue. /aide pour la liste."}
-    if nom not in NOMS_ATTENDUS:
+    # Le relais ne tient plus la liste : il accepte toute forme de commande et
+    # laisse le PROJET trancher (il repond "commande non cablee" si besoin). On
+    # garde NOMS_ATTENDUS pour l'aide, pas comme portillon.
+    if not re.fullmatch(r"[a-z0-9]{2,24}", nom or ""):
         return {"action": "repondre", "chat_id": chat_id, "raison": "inconnue",
                 "texte": "Commande inconnue : /%s. /aide pour la liste." % nom}
     if nom == "aide":

@@ -156,6 +156,27 @@ def repondre_directive(arguments, source="telegram"):
         texte, manques = directives.resume()
         return texte + NL + NL + "Rien n'est applique : envoie /directive suivi d'un bloc, "                "ou colle ton brief entier."
 
+    # 0. raccourcis de lecture. `/brief` et `/bib` existent comme commandes, mais le
+    # relais Telegram deploye n'accepte que les noms qu'il connait : tant qu'il n'est
+    # pas redeploye, /directive brief et /directive bib passent, eux, toujours.
+    court = bloc.lower().strip()
+    if court in ("brief", "detail", "bib", "bloc"):
+        brouillon = _lire_brouillon()
+        if not brouillon:
+            return "Aucun brouillon : colle ton brief avec /directive, je le lirai d'abord."
+        if court in ("bib",):
+            abandons = brouillon.get("abandons") or []
+            if not abandons:
+                return "Tout ce qui a ete lu avait sa citation. Rien d'abandonne."
+            lignes = ["Ce que je n'ai PAS pose (%d) :" % len(abandons)]
+            for a in abandons:
+                lignes.append("  %s : %s" % (a.get("champ"), str(a.get("valeur"))[:70]))
+                lignes.append("     %s" % a.get("raison"))
+            return NL.join(lignes)
+        if court == "bloc":
+            return lecteur_brief.bloc_lisible(brouillon)
+        return lecteur_brief.detail_lisible(brouillon)
+
     # 1. valider la lecture
     if bloc.upper() in ("OK", "OUI", "VALIDE"):
         brouillon = _lire_brouillon()

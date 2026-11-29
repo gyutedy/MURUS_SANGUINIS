@@ -80,8 +80,10 @@ def test_t45_rejeu_impossible(tmp_path=None):
 
 def test_t46_worker_et_contrat_alignes():
     js = (RACINE / "FR_A_CERVEAU/SF_09_NUNTIUS/LISTEN/src/index.js").read_text(encoding="utf-8")
-    for nom in parse.NOMS_ATTENDUS:
-        assert nom in js, "commande absente du Worker : /%s" % nom
+    # Le relais ne tient PLUS la liste des commandes : c'etait une deuxieme verite,
+    # et /brief, cablee dans le projet, etait refusee ici ("Commande inconnue").
+    assert "const NOMS = new Set(" not in js,         "le Worker garde une liste de commandes en dur : le projet doit trancher"
+    assert "NOM_VALIDE" in js, "le Worker doit valider la FORME du nom, pas son existence"
     assert "VALIDER\\s+PUBLICATION" in js, "le Worker ne verifie pas la phrase complete"
     assert "chat_etranger" in js, "le Worker ne marque pas les chats etrangers"
     assert "TELEGRAM_CHAT_IDS" in js, \

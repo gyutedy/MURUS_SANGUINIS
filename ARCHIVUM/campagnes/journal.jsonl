@@ -535,3 +535,20 @@
 {"acte": "directive_prete", "campagne": "NOVA", "directive": "ARCHIVUM/campaign/directives/ee55ff66.json", "quand": "2026-11-29T07:52:02Z"}
 {"acte": "creer", "campagne": "PREME_202611", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T07:52:02Z"}
 {"acte": "creer", "campagne": "PREME_202612", "star": "Preme", "token": "af017d3a", "meme_directive": true, "actif": true, "desactivees": ["PREME_202611"], "quand": "2026-11-29T07:52:02Z"}
+{"acte": "annule", "fregate": "siege", "run": 111, "campagne": "Aishah", "http": 202, "quand": "2026-11-29T08:01:25Z"}
+{"acte": "annule", "fregate": "siege", "run": 111, "campagne": "Aishah", "http": 202, "quand": "2026-11-29T08:01:31Z"}
+{"acte": "annule", "fregate": "siege", "run": 111, "campagne": "Aishah", "http": 202, "quand": "2026-11-29T08:01:45Z"}
+{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T08:02:19Z"}
+{"acte": "creer", "campagne": "AUTRE", "star": "Autre", "token": "abcd1234", "meme_directive": true, "actif": true, "desactivees": ["PREME"], "quand": "2026-11-29T08:02:19Z"}
+{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": ["AUTRE"], "quand": "2026-11-29T08:02:19Z"}
+{"acte": "activer", "campagne": "AUTRE", "token": "abcd1234", "par": "operateur", "desactivees": ["PREME"], "quand": "2026-11-29T08:02:19Z"}
+{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T08:02:19Z"}
+{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": false, "desactivees": [], "quand": "2026-11-29T08:02:19Z"}
+{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T08:02:19Z"}
+{"acte": "creer", "campagne": "NOVA", "star": "Nova", "token": "aa11bb22", "meme_directive": false, "actif": true, "desactivees": ["PREME"], "quand": "2026-11-29T08:02:19Z"}
+{"acte": "creer", "campagne": "PREME2", "star": "Preme2", "token": "cc33dd44", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T08:02:19Z"}
+{"acte": "creer", "campagne": "NOVA", "star": "Nova", "token": "ee55ff66", "meme_directive": false, "actif": true, "desactivees": [], "quand": "2026-11-29T08:02:19Z"}
+{"acte": "directive_prete", "campagne": "NOVA", "directive": "ARCHIVUM/campaign/directives/ee55ff66.json", "quand": "2026-11-29T08:02:19Z"}
+{"acte": "creer", "campagne": "PREME_202611", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T08:02:19Z"}
+{"acte": "creer", "campagne": "PREME_202612", "star": "Preme", "token": "63436ee5", "meme_directive": true, "actif": true, "desactivees": ["PREME_202611"], "quand": "2026-11-29T08:02:19Z"}
+{"acte": "annule", "fregate": "siege", "run": 111, "campagne": "Aishah", "http": 202, "quand": "2026-11-29T08:02:20Z"}

@@ -14,9 +14,11 @@
  * Vars wrangler.toml : GH_OWNER, GH_REPO, GH_WORKFLOW, GH_REF
  */
 
-const NOMS = new Set(["etat", "clips", "rapport", "parcours", "verdict", "lancer",
-  "campagne", "directive", "watermark", "guide", "rendu", "vive", "publier",
-  "stop", "aide"]);
+// Le relais ne tient PAS la liste des commandes : c'est le projet qui la tient.
+// Cause payee : /brief et /bib etaient cablees dans le projet mais refusees ici
+// ("Commande inconnue"), parce que le relais gardait sa propre copie de la verite.
+// Il n'a qu'un role : verifier le secret, l'expediteur, et relayer.
+const NOM_VALIDE = /^\/[a-z0-9]{2,24}$/;
 const AIDE =
   "MURUS — commandes\n" +
   "/etat — ce qui tourne, ce qui a echoue\n" +
@@ -122,9 +124,9 @@ export function analyser(update, autorises) {
     return { action: "repondre", chat_id: chatId, raison: "pas_une_commande",
              texte: "Commande inconnue. /aide pour la liste." };
   }
-  if (!NOMS.has(nom)) {
+  if (!NOM_VALIDE.test("/" + nom)) {
     return { action: "repondre", chat_id: chatId, raison: "inconnue",
-             texte: "Commande inconnue : /" + nom + ". /aide pour la liste." };
+             texte: "Forme de commande invalide : /" + nom + ". /aide pour la liste." };
   }
   if (nom === "aide") {
     return { action: "repondre", chat_id: chatId, raison: "aide", texte: AIDE };

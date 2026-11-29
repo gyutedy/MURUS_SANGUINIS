@@ -481,29 +481,48 @@ def resume_lisible(lus, compact=True, limite=6):
     return "\n".join(lignes)
 
 
-def detail_lisible(lus):
-    """La vue complete : chaque regle avec SA citation, et le bloc applique."""
+def detail_lisible(lus, avec_bloc=False):
+    """La vue complète, mais courte : une ligne par règle, citation seulement si utile.
+
+    Les citations qui recopient la règle ne sont pas répétées : elles doublaient la
+    longueur sans rien apprendre. Le bloc exact qui sera appliqué se demande
+    séparément (`/directive bloc`), pour ne pas noyer la lecture.
+    """
     c = lus.get("champs") or {}
-    lignes = ["Detail de la lecture :", ""]
-    for cle in ("star", "langue", "plateformes"):
-        if cle in c:
-            lignes.append("%s : %s" % (cle, c[cle]["valeur"]))
-            lignes.append("   citation : \"%s\"" % _court(c[cle]["extrait"], 160))
-    for groupe, titre in (("requirements", "a faire"), ("banned", "interdit")):
-        for n, r in enumerate(c.get(groupe) or [], 1):
-            lignes.append("%s %d. %s" % (titre, n, _court(r["valeur"], 120)))
-            lignes.append("   citation : \"%s\"" % _court(r["extrait"], 160))
+    lignes = []
+    if "star" in c:
+        lignes.append("star : %s" % c["star"]["valeur"])
+    if "plateformes" in c:
+        lignes.append("plateformes : %s" % ", ".join(c["plateformes"]["valeur"]))
     if c.get("watermark"):
-        lignes.append("watermark : %s" % _phrase_watermark(c["watermark"]["valeur"]))
-    lignes.append("")
-    lignes.append("Bloc qui sera applique par OK :")
-    lignes.append(lus.get("bloc") or "(vide)")
+        w = _phrase_watermark(c["watermark"]["valeur"])
+        if w:
+            lignes.append(w)
+    for groupe, titre in (("requirements", "a faire"), ("banned", "interdit")):
+        regles = c.get(groupe) or []
+        if not regles:
+            continue
+        lignes.append("")
+        lignes.append("%s (%d) :" % (titre, len(regles)))
+        for n, r in enumerate(regles, 1):
+            lignes.append("%d. %s" % (n, _court(r["valeur"], 110)))
+            if not _dup(r["valeur"], r["extrait"]):
+                lignes.append("   dans le brief : \"%s\"" % _court(r["extrait"], 110))
     if lus.get("abandons"):
         lignes.append("")
-        lignes.append("Non pose :")
-        for a in lus["abandons"]:
-            lignes.append("  %s -> %s" % (a["champ"], a["raison"]))
+        lignes.append("Non pose : %d (detail avec /bib)" % len(lus["abandons"]))
+    lignes.append("")
+    lignes.append("Bloc exact qui sera applique : /directive bloc")
+    lignes.append("Sinon : OK pour enregistrer, ou corriger <cle>: <valeur>")
+    if avec_bloc:
+        lignes.extend(["", lus.get("bloc") or "(vide)"])
     return "\n".join(lignes)
+
+
+def bloc_lisible(lus):
+    """Le bloc de directive, tel qu'il sera applique. Rien d'autre."""
+    return ("Bloc qui sera applique par OK :" + chr(10) + chr(10) +
+            (lus.get("bloc") or "(vide)"))
 
 
 def _court(texte, limite=90):
