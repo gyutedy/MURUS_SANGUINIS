@@ -19,6 +19,8 @@ def _up(texte, chat=OPERATEUR, uid=1):
                                           "text": texte}}
 
 
+import tempfile
+
 def test_t40_chat_etranger_ignore():
     d = parse.analyser(_up("/rendu", chat="999999999"), [OPERATEUR])
     assert d["action"] == "ignore", "un chat etranger doit etre ignore"
@@ -228,6 +230,34 @@ def test_t84_le_guide_couvre_chaque_commande():
     assert positions == sorted(positions), "le parcours complet n'est pas dans l'ordre"
     assert "/vive" in parcours, "le mode live doit avoir son parcours"
 
+
+def test_t99_un_brief_colle_arrive_intact(tmp_path=None):
+    """Le texte de l'operateur passe par un FICHIER, pas par la ligne de commande.
+
+    Cause payee : le brief Aishah contient des guillemets et des tirets ; injecte
+    entre guillemets dans le shell, il fermait la citation, argparse refusait le
+    reste, et le bot restait MUET. Ici on verifie que le fichier rend le texte
+    intact, guillemets et tirets compris.
+    """
+    import argparse
+    from pathlib import Path as _P
+    brief = (
+        "# Aishah Sofey x Clipify" + chr(10) +
+        "- Platforms: TikTok, X (Twitter)" + chr(10) +
+        '- Never mention "OnlyFans"— say Content Creator instead.' + chr(10) +
+        "- Payout: 20$ per 50k" + chr(10)
+    )
+    tmp_path = tmp_path or Path(tempfile.mkdtemp())
+    chemin = tmp_path / "arguments.txt"
+    chemin.write_text(brief, encoding="utf-8")
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--arguments", default="")
+    ap.add_argument("--arguments-fichier", default="")
+    args = ap.parse_args(["--arguments-fichier", str(chemin)])
+    lu = _P(args.arguments_fichier).read_text(encoding="utf-8")
+    assert lu == brief, "le brief doit arriver octet pour octet"
+    assert chr(34) + "OnlyFans" + chr(34) in lu, "les guillemets doivent survivre"
+    assert chr(10) + "- Payout" in lu, "les tirets de debut de ligne doivent survivre"
 
 if __name__ == "__main__":
     sys.exit(_main())

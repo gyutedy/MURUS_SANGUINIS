@@ -432,10 +432,19 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description="execute une commande Telegram MURUS")
     ap.add_argument("--commande", required=True)
     ap.add_argument("--arguments", default="")
+    ap.add_argument("--arguments-fichier", default="",
+                    help="fichier contenant le texte de l'operateur (guillemets et "
+                         "tirets compris) : la voie sure pour un brief colle")
     ap.add_argument("--update-id", default="")
     ap.add_argument("--chat-id", default=None)
     ap.add_argument("--fichier-id", default="")
     args = ap.parse_args(argv)
+    if args.arguments_fichier:
+        try:
+            args.arguments = Path(args.arguments_fichier).read_text(encoding="utf-8")
+        except OSError as e:
+            print("[NUNTIUS] arguments illisibles : %s" % e, file=sys.stderr)
+            return 2
 
     if args.fichier_id:
         os.environ["TELEGRAM_FICHIER_ID"] = args.fichier_id

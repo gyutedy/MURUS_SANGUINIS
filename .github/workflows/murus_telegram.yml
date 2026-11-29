@@ -84,13 +84,33 @@ jobs:
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
           NVIDIA_MODEL: ${{ vars.NVIDIA_MODEL }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        env:
+          CMD_TEXTE: ${{ inputs.cmd }}
+          ARGS_TEXTE: ${{ inputs.arguments }}
+          UPDATE_ID_TEXTE: ${{ inputs.update_id }}
+          CHAT_ID_TEXTE: ${{ inputs.chat_id }}
+          FICHIER_ID_TEXTE: ${{ inputs.fichier_id }}
         run: |
-          python FR_A_CERVEAU/SF_09_NUNTIUS/CODEBASE/nuntius.py             --commande "${{ inputs.cmd }}"             --arguments "${{ inputs.arguments }}"             --update-id "${{ inputs.update_id }}"             --chat-id "${{ inputs.chat_id }}"             --fichier-id "${{ inputs.fichier_id }}"
+          # Le texte de l'operateur n'entre JAMAIS dans la ligne de commande : un
+          # brief contient des guillemets et des tirets, le shell les mangerait et
+          # argparse refuserait (brief Aishah du 2026-11-29, bot muet). On passe par
+          # une variable d'environnement ecrite dans un fichier.
+          printf '%s' "$ARGS_TEXTE" > "$RUNNER_TEMP/arguments.txt"
+          set -o pipefail
+          python FR_A_CERVEAU/SF_09_NUNTIUS/CODEBASE/nuntius.py             --commande "$CMD_TEXTE"             --arguments-fichier "$RUNNER_TEMP/arguments.txt"             --update-id "$UPDATE_ID_TEXTE"             --chat-id "$CHAT_ID_TEXTE"             --fichier-id "$FICHIER_ID_TEXTE" 2>&1 | tee "$RUNNER_TEMP/nuntius.txt"
+          rc=${PIPESTATUS[0]}
+          if [ "$rc" != "0" ]; then
+            # une panne ne doit jamais laisser l'operateur devant un silence
+            python FR_A_CERVEAU/SF_09_NUNTIUS/CODEBASE/echec.py               --sortie "$RUNNER_TEMP/nuntius.txt" --code "$rc" || true
+            exit "$rc"
+          fi
 
       - name: Enregistrer les actes (journal, verdicts, campagne, directive)
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_OPERATEUR_ID: ${{ secrets.TELEGRAM_OPERATEUR_ID }}
+          CMD_TEXTE: ${{ inputs.cmd }}
+          UPDATE_ID_TEXTE: ${{ inputs.update_id }}
         run: |
           # Un acte qui n'est pas pousse n'existe pas : le runner disparait avec ses
           # fichiers. Deux pieges deja payes (campagne 'Test' du 2026-11-28, jamais
@@ -109,7 +129,7 @@ jobs:
             echo "aucun acte a enregistrer"
             exit 0
           fi
-          git commit -m "telegram: ${{ inputs.cmd }} ${{ inputs.arguments }} (update ${{ inputs.update_id }})" || true
+          git commit -m "telegram: ${CMD_TEXTE} (update ${UPDATE_ID_TEXTE})" || true
           SHA=$(git rev-parse --short HEAD)
           for essai in 1 2 3 4 5; do
             # refspec EXPLICITE : on ne depend pas de la branche courante
