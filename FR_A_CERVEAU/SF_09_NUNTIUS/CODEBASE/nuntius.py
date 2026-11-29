@@ -390,6 +390,27 @@ def cmd_stop(arguments, chat_id):
             % (cible, ", ".join(sorted(WORKFLOWS_FREGATES))))
 
 
+def cmd_diag(arguments, chat_id):
+    """Sonde le modele de lecture de brief : panne silencieuse impossible.
+
+    Elle envoie une demande minuscule et rapporte la reponse EXACTE (code, corps
+    d'erreur). Sert a distinguer une cle morte d'un modele inexistant ou d'une
+    requete refusee.
+    """
+    import brief as lecteur_brief
+    import os
+    cle = os.environ.get("NVIDIA_API_KEY", "")
+    modele = os.environ.get("NVIDIA_MODEL") or lecteur_brief.MODELE_DEFAUT
+    if not cle:
+        return "NVIDIA_API_KEY absente du runner : la lecture de brief ne peut pas marcher."
+    try:
+        texte, usage = lecteur_brief.appeler_modele(
+            "Reponds exactement : OK", modele, cle, timeout=40)
+    except (ValueError, OSError) as e:
+        return ("Diagnostic : ECHEC sur %s" % modele) + NL + str(e)[:600]
+    return ("Diagnostic : le modele repond." + NL + "modele : %s" % modele) + NL +            ("max_tokens retenu : %s" % usage.get("max_tokens")) + NL +            ("reponse : %s" % str(texte)[:120])
+
+
 def cmd_bib(arguments, chat_id):
     """Ce que la lecture du brief a REFUSE de poser, et pourquoi.
 
@@ -424,7 +445,7 @@ COMMANDES = {
     "/lancer": cmd_lancer, "/etat": cmd_etat, "/clips": cmd_clips, "/rapport": cmd_rapport,
     "/parcours": cmd_parcours, "/verdict": cmd_verdict, "/vive": cmd_vive,
     "/rendu": cmd_rendu, "/stop": cmd_stop, "/publier": cmd_publier,
-    "/bib": cmd_bib,
+    "/bib": cmd_bib, "/diag": cmd_diag,
 }
 
 

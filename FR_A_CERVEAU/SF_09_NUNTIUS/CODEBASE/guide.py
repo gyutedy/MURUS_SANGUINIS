@@ -181,6 +181,7 @@ SECTIONS = {
             "  /directive OK                 enregistrer la lecture",
             "  /directive corriger focus: oui   corriger un point",
             "  /bib                          ce qui a ete REFUSE de poser, et pourquoi",
+            "  /diag                         la lecture marche-t-elle ? (modele, panne)",
             "  Regle : une valeur sans citation litterale dans le brief n'est pas posee.",
             "",
             "HORS SUJET POUR L'INSTANT : tout ce qui touche au PAIEMENT (taux, budget,",

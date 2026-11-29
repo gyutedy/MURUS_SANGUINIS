@@ -115,14 +115,7 @@ def prompt_de(brief):
     )
 
 
-def appeler_modele(prompt, modele, cle, timeout=120):
-    corps = {
-        "model": modele,
-        "messages": [{"role": "user", "content": prompt}],
-        "temperature": 0.0,
-        "max_tokens": 1400,
-        "stream": False,
-    }
+def _poster(corps, cle, timeout):
     req = urllib.request.Request(
         BASE_URL.rstrip("/") + "/chat/completions",
         data=json.dumps(corps).encode("utf-8"),
@@ -130,14 +123,58 @@ def appeler_modele(prompt, modele, cle, timeout=120):
                  "Accept": "application/json"},
     )
     with urllib.request.urlopen(req, timeout=timeout) as r:
-        data = json.loads(r.read().decode("utf-8", "replace"))
-    message = data["choices"][0]["message"]
-    texte = (message.get("content") or "").strip()
-    if not texte:
-        texte = (message.get("reasoning_content") or "").strip()
-    usage = data.get("usage") or {}
-    return texte, {"jetons_entree": usage.get("prompt_tokens"),
-                   "jetons_sortie": usage.get("completion_tokens")}
+        return json.loads(r.read().decode("utf-8", "replace"))
+
+
+def _corps_erreur(e):
+    """Le corps d'une erreur HTTP dit POURQUOI. On ne le jette jamais."""
+    try:
+        return e.read().decode("utf-8", "replace")[:400]
+    except Exception:  # noqa: BLE001
+        return str(e)
+
+
+def appeler_modele(prompt, modele, cle, timeout=120):
+    """Appel tolerant : un 400 ne doit pas tuer la lecture sans explication.
+
+    Trois paliers, du plus riche au plus modeste. Chacun est moins gourmand en
+    jetons de sortie : un `max_tokens` trop grand est la cause classique d'un
+    `HTTP 400 Bad Request` sur cette API.
+    """
+    paliers = ((1400, 0.0), (700, 0.2), (400, 0.4))
+    derniere = ""
+    for max_tokens, temperature in paliers:
+        corps = {
+            "model": modele,
+            "messages": [{"role": "user", "content": prompt}],
+            "temperature": temperature,
+            "max_tokens": max_tokens,
+            "stream": False,
+        }
+        try:
+            data = _poster(corps, cle, timeout)
+        except urllib.error.HTTPError as e:
+            derniere = "HTTP %s sur %s (max_tokens=%d) : %s" % (
+                e.code, modele, max_tokens, _corps_erreur(e))
+            # 401/403 : la cle est en cause, reessayer ne changerait rien
+            if e.code in (401, 403):
+                raise ValueError(derniere) from e
+            continue
+        except (urllib.error.URLError, TimeoutError, OSError) as e:
+            derniere = "reseau injoignable (%s) sur %s" % (e, modele)
+            continue
+        message = (data.get("choices") or [{}])[0].get("message") or {}
+        texte = (message.get("content") or "").strip()
+        if not texte:
+            texte = (message.get("reasoning_content") or "").strip()
+        if not texte:
+            derniere = "reponse vide du modele %s (max_tokens=%d)" % (modele, max_tokens)
+            continue
+        usage = data.get("usage") or {}
+        return texte, {"jetons_entree": usage.get("prompt_tokens"),
+                       "jetons_sortie": usage.get("completion_tokens"),
+                       "max_tokens": max_tokens}
+    raise ValueError("le modele n'a rien rendu : " + derniere)
 
 
 def extraire_json(texte):
