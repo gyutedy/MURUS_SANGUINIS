@@ -180,15 +180,39 @@ def appeler_modele(prompt, modele, cle, timeout=120):
     raise ValueError("le modele n'a rien rendu : " + derniere)
 
 
+CHAMPS_CONNUS = ("star", "langue", "plateformes", "requirements", "banned", "tags",
+                 "watermark", "focus")
+
+
 def extraire_json(texte):
+    """Prendre LE bon objet JSON, meme si le modele en ecrit plusieurs.
+
+    Cause payee : `Extra data: line 9 column 1` — le modele avait rendu deux objets
+    a la suite, et prendre du premier `{` au dernier `}` les englobait tous les
+    deux. On decode donc objet par objet, et on garde celui qui porte le plus de
+    champs connus (a egalite, le premier). Un texte sans objet exploitable refuse
+    franchement : on ne devine pas.
+    """
     t = str(texte or "").strip()
     if t.startswith("```"):
         t = t.split("```")[1] if "```" in t[3:] else t.strip("`")
         t = t.lstrip("json").strip()
-    debut, fin = t.find("{"), t.rfind("}")
-    if debut < 0 or fin <= debut:
-        raise ValueError("aucun objet JSON dans la reponse du modele")
-    return json.loads(t[debut:fin + 1])
+    decodeur = json.JSONDecoder()
+    candidats = []
+    for trouve in re.finditer(r"\{", t):
+        try:
+            objet, _ = decodeur.raw_decode(t[trouve.start():])
+        except json.JSONDecodeError:
+            continue
+        if isinstance(objet, dict) and objet:
+            connus = len([c for c in CHAMPS_CONNUS if c in objet])
+            # a egalite de champs connus : le plus fourni, puis le DERNIER ecrit
+            # (un modele qui se reprend ecrit sa version finale en dernier)
+            candidats.append((connus, len(objet), trouve.start(), objet))
+    if not candidats:
+        raise ValueError("aucun objet JSON exploitable dans la reponse du modele")
+    candidats.sort(key=lambda c: (c[0], c[1], c[2]), reverse=True)
+    return candidats[0][3]
 
 
 def _champ(brut, brief, quoi, abandons):

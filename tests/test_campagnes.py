@@ -414,5 +414,29 @@ def test_t98_un_court_bloc_faux_reste_un_refus():
     assert reponse.startswith("REFUS"), "un bloc court fautif ne se lit pas comme un brief"
 
 
+def test_t104_deux_objets_json_ne_cassent_plus_la_lecture():
+    """Le modele rend parfois DEUX objets a la suite.
+
+    Panne reelle : `Extra data: line 9 column 1 (char 2348)` — on prenait du
+    premier `{` au dernier `}`, ce qui englobait les deux objets. On decode
+    desormais objet par objet et on garde celui qui porte le plus de champs
+    connus. Un texte sans objet exploitable refuse franchement.
+    """
+    deux = ('{"star": {"valeur": "A", "extrait": "zzz"}}' + chr(10) +
+            '{"star": {"valeur": "Aishah Sofey", "extrait": '
+            '"Aishah Sofey must be the main focus or topic of clips"}}')
+    objet = brief.extraire_json(deux)
+    assert objet["star"]["valeur"] == "Aishah Sofey", \
+        "on garde l'objet qui porte le plus de champs connus"
+    assert brief.extraire_json("Voici : {\"a\": 1} voila.") == {"a": 1}
+    assert brief.extraire_json(chr(96) * 3 + "json" + chr(10) + '{"a": 2}' +
+                               chr(10) + chr(96) * 3) == {"a": 2}
+    try:
+        brief.extraire_json("aucun json ici")
+        raise AssertionError("un texte sans objet doit refuser")
+    except ValueError as e:
+        assert "JSON" in str(e)
+
+
 if __name__ == "__main__":
     sys.exit(_main())
