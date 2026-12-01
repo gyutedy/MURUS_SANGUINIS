@@ -183,6 +183,7 @@ SECTIONS = {
             "  /brief                        la lecture complete : regles + citations + bloc",
             "  /bib                          ce qui a ete REFUSE de poser, et pourquoi",
             "  /diag                         la lecture marche-t-elle ? (modele, panne)",
+            "  /selection oui | non          repondre a la question du projet sur la selection",
             "  Regle : une valeur sans citation litterale dans le brief n'est pas posee.",
             "",
             "HORS SUJET POUR L'INSTANT : tout ce qui touche au PAIEMENT (taux, budget,",

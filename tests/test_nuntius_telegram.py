@@ -261,5 +261,25 @@ def test_t99_un_brief_colle_arrive_intact(tmp_path=None):
     assert chr(34) + "OnlyFans" + chr(34) in lu, "les guillemets doivent survivre"
     assert chr(10) + "- Payout" in lu, "les tirets de debut de ligne doivent survivre"
 
+def test_t118_la_question_du_projet_trouve_sa_reponse():
+    """Une question publiee doit avoir une reponse possible depuis Telegram.
+
+    Sans `/selection`, la porte `selection_approved` ne pouvait etre franchie que par
+    les Actions du depot : le projet posait une question a laquelle l'operateur ne
+    pouvait pas repondre, et la chaine s'arretait pour toujours.
+    """
+    source = (RACINE / "FR_A_CERVEAU/SF_09_NUNTIUS/CODEBASE/nuntius.py").read_text(
+        encoding="utf-8")
+    assert "/selection" in source, "la commande de reponse n'est pas cablee"
+    assert "def cmd_selection" in source
+    assert "selection_approved" in source, "la reponse doit atteindre la porte"
+    assert "answers.json" in source, "la reponse de l'operateur doit etre tracee"
+
+    # le guide doit la documenter (t84 l'exige pour toute commande)
+    guide = (RACINE / "FR_A_CERVEAU/SF_09_NUNTIUS/CODEBASE/guide.py").read_text(
+        encoding="utf-8")
+    assert "/selection" in guide, "commande non documentee dans le guide"
+
+
 if __name__ == "__main__":
     sys.exit(_main())

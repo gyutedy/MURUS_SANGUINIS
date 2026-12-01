@@ -228,6 +228,50 @@ def cmd_lancer(arguments, chat_id):
                          url_defaut="https://www.twitch.tv/videos/2909800627")
 
 
+def cmd_selection(arguments, chat_id):
+    """Repondre a la question que le projet pose sur la selection M1.
+
+    Le projet demande, l'operateur repond, le projet trace : c'est la seule facon de
+    franchir la porte `selection_approved`. Sans cette commande, il fallait passer
+    par les Actions du depot — donc la question restait sans reponse possible.
+    """
+    reponse = (arguments or "").strip().lower()
+    if reponse not in ("oui", "non", "ok", "refus"):
+        return ("Forme : /selection oui  ou  /selection non" + NL +
+                "La question en attente est dans ARCHIVUM/demande/pending/selection.json")
+    oui = reponse in ("oui", "ok")
+    chemin = RACINE / "ARCHIVUM" / "demande" / "pending" / "selection.json"
+    vod = None
+    if chemin.exists():
+        try:
+            vod = (json.loads(chemin.read_text(encoding="utf-8")).get("payload") or {}).get("vod")
+        except json.JSONDecodeError:
+            vod = None
+    # on trace la reponse AVANT de declencher : si le declenchement echoue, la
+    # decision de l'operateur existe quand meme
+    answers = RACINE / "ARCHIVUM" / "demande" / "answers.json"
+    try:
+        d = json.loads(answers.read_text(encoding="utf-8")) if answers.exists() else {}
+    except json.JSONDecodeError:
+        d = {}
+    d.setdefault("answers", {})
+    d["answers"]["selection"] = {"selection_approved": oui, "par": "operateur",
+                                 "quand": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+    answers.parent.mkdir(parents=True, exist_ok=True)
+    answers.write_text(json.dumps(d, ensure_ascii=False, indent=2) + NL, encoding="utf-8")
+
+    code, corps = api("/repos/%s/actions/workflows/murus_siege.yml/dispatches" % DEPOT,
+                      "POST", {"ref": "v2", "inputs": {
+                          "vod_url": vod or "",
+                          "platform": "youtube_shorts",
+                          "selection_approved": "oui" if oui else "non"}})
+    if code not in (204, 200):
+        return ("Reponse enregistree (selection_approved = %s), mais le declenchement a "
+                "echoue (HTTP %s). Relance avec /lancer siege <url>." % (oui, code))
+    return ("Selection %s enregistree et siege relance%s."
+            % ("VALIDEE" if oui else "REFUSEE", (" sur " + vod) if vod else "")) + NL +            "Suis avec /etat ; le bot annoncera la suite."
+
+
 def campagne_du_moment():
     """Le nom de la campagne active. None si aucune : on ne retombe sur AUCUN defaut."""
     try:
@@ -494,6 +538,7 @@ COMMANDES = {
     "/parcours": cmd_parcours, "/verdict": cmd_verdict, "/vive": cmd_vive,
     "/rendu": cmd_rendu, "/stop": cmd_stop, "/publier": cmd_publier,
     "/bib": cmd_bib, "/brief": cmd_brief, "/diag": cmd_diag,
+    "/selection": cmd_selection,
 }
 
 
