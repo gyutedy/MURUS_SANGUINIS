@@ -123,6 +123,23 @@ def test_t103_un_modele_vide_ne_part_jamais():
     assert sortie.stdout.strip(), "le modele ne doit jamais etre vide"
     assert "nemotron" in sortie.stdout, "le defaut doit s'appliquer"
 
+def test_t109_le_siege_lit_la_branche_sur_laquelle_il_tourne():
+    """Le transcript doit etre pousse sur LA branche du run, pas sur main.
+
+    Cause payee : le siege lisait v2, l'ingestion poussait sur main. Le transcript
+    existait donc sur une branche que personne ne regardait, et la fregate moteur
+    recevait `None` — sans que rien ne le dise.
+    """
+    texte = (WORKFLOWS / "murus_siege.yml").read_text(encoding="utf-8")
+    pousses = [l for l in texte.splitlines()
+               if "push origin" in l and "main" in l]
+    assert not pousses, "une poussee en dur sur main : %s" % pousses[:1]
+    assert "GITHUB_REF_NAME" in texte, \
+        "la branche de destination doit venir du run lui-meme"
+    assert "-s \"$ATTENDU\"" in texte, \
+        "une transcription vide doit echouer, pas dire success"
+
+
 def _main():
     echecs = 0
     for nom, fonction in sorted(globals().items()):

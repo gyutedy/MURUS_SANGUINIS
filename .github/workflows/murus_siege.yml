@@ -136,17 +136,43 @@ jobs:
             --language en \
             --max-minutes "${{ inputs.max_minutes }}" \
             --report "/tmp/transcription_report.json"
+          ATTENDU="ARCHIVUM/montage/transcripts/v${VID}_transcript.json"
+          if [ ! -s "$ATTENDU" ]; then
+            # une transcription qui ne produit rien ne doit pas dire "success"
+            echo "::error::transcript absent apres transcription : $ATTENDU"
+            echo "transcription terminee sans produire $ATTENDU" > /tmp/etape.log
+            python FR_A_CERVEAU/SF_09_NUNTIUS/CODEBASE/notifier.py \
+              --prefixe 'SIEGE — ' --etape "transcription sans transcript" --echec /tmp/etape.log || true
+            exit 1
+          fi
+          echo "transcript present : $ATTENDU ($(wc -c < "$ATTENDU") octets)"
           cp /tmp/transcription_report.json "ARCHIVUM/montage/transcripts/v${VID}_transcription_report.json"
 
       - name: Committer le transcript dans ARCHIVUM
         if: steps.deja.outputs.skip != '1'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_OPERATEUR_ID: ${{ secrets.TELEGRAM_OPERATEUR_ID }}
         run: |
           git config user.name "MurusVox"
           git config user.email "vox@murus.sanguinis"
+          # LA BRANCHE DU RUN, pas `main` en dur : le siege lit la branche sur
+          # laquelle il tourne. Pousser ailleurs, c'est perdre le transcript en
+          # silence (cause reelle de l'echec du siege du 2026-12-01).
+          BRANCHE="${GITHUB_REF_NAME:-v2}"
           git add ARCHIVUM/montage/transcripts
-          if git diff --cached --quiet; then echo "transcript déjà présent, rien à committer"; exit 0; fi
-          git commit -m "[SIÈGE] transcript VOD réel (faster-whisper CPU, GitHub Actions)"
-          for i in 1 2 3 4 5; do git pull --rebase --autostash origin main && git push origin main && exit 0; echo "push rejete, tentative $i"; sleep 6; done; echo "::warning::push impossible apres 5 tentatives"
+          if git diff --cached --quiet; then echo "transcript deja present, rien a committer"; exit 0; fi
+          git commit -m "[SIEGE] transcript VOD reel (faster-whisper CPU, GitHub Actions)"
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin "$BRANCHE" && git push origin "HEAD:$BRANCHE" && {
+              echo "transcript pousse sur $BRANCHE"; exit 0; }
+            echo "push rejete, tentative $i"; sleep 6
+          done
+          echo "::error::transcript non pousse sur $BRANCHE apres 5 tentatives"
+          python FR_A_CERVEAU/SF_09_NUNTIUS/CODEBASE/notifier.py \
+            --prefixe 'SIEGE — ' \
+            --msg "le transcript est pret mais n'a pas pu etre pousse sur $BRANCHE" || true
+          exit 1
 
   siege:
     runs-on: ubuntu-latest
@@ -573,7 +599,12 @@ jobs:
           git add REVIEW/pack_stage.json || true
           if git diff --cached --quiet; then echo "rapport inchangé"; exit 0; fi
           git commit -m "[SIÈGE] rapport réel sur la VOD opérateur"
-          for i in 1 2 3 4 5; do git pull --rebase --autostash origin main && git push origin main && exit 0; echo "push rejete, tentative $i"; sleep 6; done; echo "::warning::push impossible apres 5 tentatives"
+          BRANCHE="${GITHUB_REF_NAME:-v2}"
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin "$BRANCHE" && git push origin "HEAD:$BRANCHE" && { echo "pousse sur $BRANCHE"; exit 0; }
+            echo "push rejete, tentative $i"; sleep 6
+          done
+          echo "::error::acte non pousse sur $BRANCHE apres 5 tentatives"
 
       - name: Publier ce que le projet a écrit à l'opérateur (question + sélection)
         if: always()
@@ -586,8 +617,12 @@ jobs:
           git add FR_A_CERVEAU/ORACLE || true
           if git diff --cached --quiet; then echo "aucune question à publier"; exit 0; fi
           git commit -m "[DEMANDE] question + sélection soumise à l'opérateur"
-          git pull --rebase --autostash origin main
-          for i in 1 2 3 4 5; do git pull --rebase --autostash origin main && git push origin main && exit 0; echo "push rejete, tentative $i"; sleep 6; done; echo "::warning::push impossible apres 5 tentatives"
+          BRANCHE="${GITHUB_REF_NAME:-v2}"
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin "$BRANCHE" && git push origin "HEAD:$BRANCHE" && { echo "pousse sur $BRANCHE"; exit 0; }
+            echo "push rejete, tentative $i"; sleep 6
+          done
+          echo "::error::acte non pousse sur $BRANCHE apres 5 tentatives"
 
       - name: Échec assumé — la porte a refusé ce qu'elle devait refuser
         if: env.SIEGE_RC != '0'
