@@ -387,399 +387,303 @@
 {"acte": "directive_prete", "campagne": "NOVA", "directive": "ARCHIVUM/campaign/directives/ee55ff66.json", "quand": "2026-11-29T06:29:54Z"}
 {"acte": "creer", "actif": true, "campagne": "PREME_202611", "desactivees": [], "meme_directive": true, "quand": "2026-11-29T06:29:54Z", "star": "Preme", "token": "70f120a8"}
 {"acte": "creer", "actif": true, "campagne": "PREME_202612", "desactivees": ["PREME_202611"], "meme_directive": true, "quand": "2026-11-29T06:29:54Z", "star": "Preme", "token": "788bf14b"}
-{"acte": "annule", "fregate": "siege", "run": 111, "campagne": "Aishah", "http": 202, "quand": "2026-11-29T07:22:37Z"}
-{"acte": "annule", "fregate": "siege", "run": 111, "campagne": "Aishah", "http": 202, "quand": "2026-11-29T07:22:43Z"}
-{"acte": "annule", "fregate": "siege", "run": 111, "campagne": "Aishah", "http": 202, "quand": "2026-11-29T07:22:56Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T07:23:01Z"}
-{"acte": "creer", "campagne": "AUTRE", "star": "Autre", "token": "abcd1234", "meme_directive": true, "actif": true, "desactivees": ["PREME"], "quand": "2026-11-29T07:23:01Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": ["AUTRE"], "quand": "2026-11-29T07:23:01Z"}
-{"acte": "activer", "campagne": "AUTRE", "token": "abcd1234", "par": "operateur", "desactivees": ["PREME"], "quand": "2026-11-29T07:23:01Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T07:23:01Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": false, "desactivees": [], "quand": "2026-11-29T07:23:01Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T07:23:01Z"}
-{"acte": "creer", "campagne": "NOVA", "star": "Nova", "token": "aa11bb22", "meme_directive": false, "actif": true, "desactivees": ["PREME"], "quand": "2026-11-29T07:23:01Z"}
-{"acte": "creer", "campagne": "PREME2", "star": "Preme2", "token": "cc33dd44", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T07:23:01Z"}
-{"acte": "creer", "campagne": "NOVA", "star": "Nova", "token": "ee55ff66", "meme_directive": false, "actif": true, "desactivees": [], "quand": "2026-11-29T07:23:01Z"}
+{"acte": "annule", "campagne": "Aishah", "fregate": "siege", "http": 202, "quand": "2026-11-29T07:22:37Z", "run": 111}
+{"acte": "annule", "campagne": "Aishah", "fregate": "siege", "http": 202, "quand": "2026-11-29T07:22:43Z", "run": 111}
+{"acte": "annule", "campagne": "Aishah", "fregate": "siege", "http": 202, "quand": "2026-11-29T07:22:56Z", "run": 111}
+{"acte": "creer", "actif": true, "campagne": "PREME", "desactivees": [], "meme_directive": true, "quand": "2026-11-29T07:23:01Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "creer", "actif": true, "campagne": "AUTRE", "desactivees": ["PREME"], "meme_directive": true, "quand": "2026-11-29T07:23:01Z", "star": "Autre", "token": "abcd1234"}
+{"acte": "activer", "campagne": "PREME", "desactivees": ["AUTRE"], "par": "operateur", "quand": "2026-11-29T07:23:01Z", "token": "70f120a8"}
+{"acte": "activer", "campagne": "AUTRE", "desactivees": ["PREME"], "par": "operateur", "quand": "2026-11-29T07:23:01Z", "token": "abcd1234"}
+{"acte": "creer", "actif": false, "campagne": "PREME", "desactivees": [], "meme_directive": true, "quand": "2026-11-29T07:23:01Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "creer", "actif": true, "campagne": "NOVA", "desactivees": ["PREME"], "meme_directive": false, "quand": "2026-11-29T07:23:01Z", "star": "Nova", "token": "aa11bb22"}
+{"acte": "creer", "actif": true, "campagne": "PREME2", "desactivees": [], "meme_directive": true, "quand": "2026-11-29T07:23:01Z", "star": "Preme2", "token": "cc33dd44"}
+{"acte": "creer", "actif": true, "campagne": "NOVA", "desactivees": [], "meme_directive": false, "quand": "2026-11-29T07:23:01Z", "star": "Nova", "token": "ee55ff66"}
 {"acte": "directive_prete", "campagne": "NOVA", "directive": "ARCHIVUM/campaign/directives/ee55ff66.json", "quand": "2026-11-29T07:23:01Z"}
-{"acte": "creer", "campagne": "PREME_202611", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T07:23:01Z"}
-{"acte": "creer", "campagne": "PREME_202612", "star": "Preme", "token": "e0fdcb17", "meme_directive": true, "actif": true, "desactivees": ["PREME_202611"], "quand": "2026-11-29T07:23:01Z"}
-{"acte": "annule", "fregate": "siege", "run": 111, "campagne": "Aishah", "http": 202, "quand": "2026-11-29T07:23:02Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T07:23:03Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-11-29T07:23:03Z"}
-{"acte": "ouvrir_fregate", "fregate": "siege", "workflow": "murus_siege.yml", "campagne": "Preme", "token": "70f120a8", "quand": "2026-11-29T07:23:03Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T07:23:03Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-11-29T07:23:03Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T07:23:03Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-11-29T07:23:03Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T07:23:03Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-11-29T07:23:03Z"}
-{"acte": "ouvrir_fregate", "fregate": "look", "workflow": "murus_preview_1.yml", "campagne": "Preme", "token": "70f120a8", "quand": "2026-11-29T07:23:03Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T07:23:03Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-11-29T07:23:03Z"}
-{"acte": "ouvrir_fregate", "fregate": "postprod", "workflow": "murus_preview_2.yml", "campagne": "Preme", "token": "70f120a8", "quand": "2026-11-29T07:23:03Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T07:23:03Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-11-29T07:23:03Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T07:23:03Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-11-29T07:23:03Z"}
-{"acte": "ouvrir_fregate", "fregate": "siege", "workflow": "murus_siege.yml", "campagne": "Preme", "token": "70f120a8", "quand": "2026-11-29T07:23:03Z"}
-{"acte": "annule", "fregate": "siege", "run": 111, "campagne": "Aishah", "http": 202, "quand": "2026-11-29T07:31:22Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T07:31:23Z"}
-{"acte": "creer", "campagne": "AUTRE", "star": "Autre", "token": "abcd1234", "meme_directive": true, "actif": true, "desactivees": ["PREME"], "quand": "2026-11-29T07:31:23Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": ["AUTRE"], "quand": "2026-11-29T07:31:23Z"}
-{"acte": "activer", "campagne": "AUTRE", "token": "abcd1234", "par": "operateur", "desactivees": ["PREME"], "quand": "2026-11-29T07:31:23Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T07:31:23Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": false, "desactivees": [], "quand": "2026-11-29T07:31:23Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T07:31:23Z"}
-{"acte": "creer", "campagne": "NOVA", "star": "Nova", "token": "aa11bb22", "meme_directive": false, "actif": true, "desactivees": ["PREME"], "quand": "2026-11-29T07:31:23Z"}
-{"acte": "creer", "campagne": "PREME2", "star": "Preme2", "token": "cc33dd44", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T07:31:23Z"}
-{"acte": "creer", "campagne": "NOVA", "star": "Nova", "token": "ee55ff66", "meme_directive": false, "actif": true, "desactivees": [], "quand": "2026-11-29T07:31:23Z"}
+{"acte": "creer", "actif": true, "campagne": "PREME_202611", "desactivees": [], "meme_directive": true, "quand": "2026-11-29T07:23:01Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "creer", "actif": true, "campagne": "PREME_202612", "desactivees": ["PREME_202611"], "meme_directive": true, "quand": "2026-11-29T07:23:01Z", "star": "Preme", "token": "e0fdcb17"}
+{"acte": "annule", "campagne": "Aishah", "fregate": "siege", "http": 202, "quand": "2026-11-29T07:23:02Z", "run": 111}
+{"acte": "creer", "actif": true, "campagne": "PREME", "desactivees": [], "meme_directive": true, "quand": "2026-11-29T07:23:03Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "activer", "campagne": "PREME", "desactivees": [], "par": "operateur", "quand": "2026-11-29T07:23:03Z", "token": "70f120a8"}
+{"acte": "ouvrir_fregate", "campagne": "Preme", "fregate": "siege", "quand": "2026-11-29T07:23:03Z", "token": "70f120a8", "workflow": "murus_siege.yml"}
+{"acte": "ouvrir_fregate", "campagne": "Preme", "fregate": "look", "quand": "2026-11-29T07:23:03Z", "token": "70f120a8", "workflow": "murus_preview_1.yml"}
+{"acte": "ouvrir_fregate", "campagne": "Preme", "fregate": "postprod", "quand": "2026-11-29T07:23:03Z", "token": "70f120a8", "workflow": "murus_preview_2.yml"}
+{"acte": "annule", "campagne": "Aishah", "fregate": "siege", "http": 202, "quand": "2026-11-29T07:31:22Z", "run": 111}
+{"acte": "creer", "actif": true, "campagne": "PREME", "desactivees": [], "meme_directive": true, "quand": "2026-11-29T07:31:23Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "creer", "actif": true, "campagne": "AUTRE", "desactivees": ["PREME"], "meme_directive": true, "quand": "2026-11-29T07:31:23Z", "star": "Autre", "token": "abcd1234"}
+{"acte": "activer", "campagne": "PREME", "desactivees": ["AUTRE"], "par": "operateur", "quand": "2026-11-29T07:31:23Z", "token": "70f120a8"}
+{"acte": "activer", "campagne": "AUTRE", "desactivees": ["PREME"], "par": "operateur", "quand": "2026-11-29T07:31:23Z", "token": "abcd1234"}
+{"acte": "creer", "actif": false, "campagne": "PREME", "desactivees": [], "meme_directive": true, "quand": "2026-11-29T07:31:23Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "creer", "actif": true, "campagne": "NOVA", "desactivees": ["PREME"], "meme_directive": false, "quand": "2026-11-29T07:31:23Z", "star": "Nova", "token": "aa11bb22"}
+{"acte": "creer", "actif": true, "campagne": "PREME2", "desactivees": [], "meme_directive": true, "quand": "2026-11-29T07:31:23Z", "star": "Preme2", "token": "cc33dd44"}
+{"acte": "creer", "actif": true, "campagne": "NOVA", "desactivees": [], "meme_directive": false, "quand": "2026-11-29T07:31:23Z", "star": "Nova", "token": "ee55ff66"}
 {"acte": "directive_prete", "campagne": "NOVA", "directive": "ARCHIVUM/campaign/directives/ee55ff66.json", "quand": "2026-11-29T07:31:23Z"}
-{"acte": "creer", "campagne": "PREME_202611", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T07:31:23Z"}
-{"acte": "creer", "campagne": "PREME_202612", "star": "Preme", "token": "d2517297", "meme_directive": true, "actif": true, "desactivees": ["PREME_202611"], "quand": "2026-11-29T07:31:23Z"}
-{"acte": "annule", "fregate": "siege", "run": 111, "campagne": "Aishah", "http": 202, "quand": "2026-11-29T07:35:22Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T07:35:22Z"}
-{"acte": "creer", "campagne": "AUTRE", "star": "Autre", "token": "abcd1234", "meme_directive": true, "actif": true, "desactivees": ["PREME"], "quand": "2026-11-29T07:35:22Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": ["AUTRE"], "quand": "2026-11-29T07:35:22Z"}
-{"acte": "activer", "campagne": "AUTRE", "token": "abcd1234", "par": "operateur", "desactivees": ["PREME"], "quand": "2026-11-29T07:35:22Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T07:35:22Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": false, "desactivees": [], "quand": "2026-11-29T07:35:22Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T07:35:22Z"}
-{"acte": "creer", "campagne": "NOVA", "star": "Nova", "token": "aa11bb22", "meme_directive": false, "actif": true, "desactivees": ["PREME"], "quand": "2026-11-29T07:35:22Z"}
-{"acte": "creer", "campagne": "PREME2", "star": "Preme2", "token": "cc33dd44", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T07:35:22Z"}
-{"acte": "creer", "campagne": "NOVA", "star": "Nova", "token": "ee55ff66", "meme_directive": false, "actif": true, "desactivees": [], "quand": "2026-11-29T07:35:22Z"}
+{"acte": "creer", "actif": true, "campagne": "PREME_202611", "desactivees": [], "meme_directive": true, "quand": "2026-11-29T07:31:23Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "creer", "actif": true, "campagne": "PREME_202612", "desactivees": ["PREME_202611"], "meme_directive": true, "quand": "2026-11-29T07:31:23Z", "star": "Preme", "token": "d2517297"}
+{"acte": "annule", "campagne": "Aishah", "fregate": "siege", "http": 202, "quand": "2026-11-29T07:35:22Z", "run": 111}
+{"acte": "creer", "actif": true, "campagne": "PREME", "desactivees": [], "meme_directive": true, "quand": "2026-11-29T07:35:22Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "creer", "actif": true, "campagne": "AUTRE", "desactivees": ["PREME"], "meme_directive": true, "quand": "2026-11-29T07:35:22Z", "star": "Autre", "token": "abcd1234"}
+{"acte": "activer", "campagne": "PREME", "desactivees": ["AUTRE"], "par": "operateur", "quand": "2026-11-29T07:35:22Z", "token": "70f120a8"}
+{"acte": "activer", "campagne": "AUTRE", "desactivees": ["PREME"], "par": "operateur", "quand": "2026-11-29T07:35:22Z", "token": "abcd1234"}
+{"acte": "creer", "actif": false, "campagne": "PREME", "desactivees": [], "meme_directive": true, "quand": "2026-11-29T07:35:22Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "creer", "actif": true, "campagne": "NOVA", "desactivees": ["PREME"], "meme_directive": false, "quand": "2026-11-29T07:35:22Z", "star": "Nova", "token": "aa11bb22"}
+{"acte": "creer", "actif": true, "campagne": "PREME2", "desactivees": [], "meme_directive": true, "quand": "2026-11-29T07:35:22Z", "star": "Preme2", "token": "cc33dd44"}
+{"acte": "creer", "actif": true, "campagne": "NOVA", "desactivees": [], "meme_directive": false, "quand": "2026-11-29T07:35:22Z", "star": "Nova", "token": "ee55ff66"}
 {"acte": "directive_prete", "campagne": "NOVA", "directive": "ARCHIVUM/campaign/directives/ee55ff66.json", "quand": "2026-11-29T07:35:22Z"}
-{"acte": "creer", "campagne": "PREME_202611", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T07:35:22Z"}
-{"acte": "creer", "campagne": "PREME_202612", "star": "Preme", "token": "ab149cd2", "meme_directive": true, "actif": true, "desactivees": ["PREME_202611"], "quand": "2026-11-29T07:35:23Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T07:37:45Z"}
-{"acte": "creer", "campagne": "AUTRE", "star": "Autre", "token": "abcd1234", "meme_directive": true, "actif": true, "desactivees": ["PREME"], "quand": "2026-11-29T07:37:45Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": ["AUTRE"], "quand": "2026-11-29T07:37:45Z"}
-{"acte": "activer", "campagne": "AUTRE", "token": "abcd1234", "par": "operateur", "desactivees": ["PREME"], "quand": "2026-11-29T07:37:45Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T07:37:45Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": false, "desactivees": [], "quand": "2026-11-29T07:37:45Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T07:37:45Z"}
-{"acte": "creer", "campagne": "NOVA", "star": "Nova", "token": "aa11bb22", "meme_directive": false, "actif": true, "desactivees": ["PREME"], "quand": "2026-11-29T07:37:45Z"}
-{"acte": "creer", "campagne": "PREME2", "star": "Preme2", "token": "cc33dd44", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T07:37:45Z"}
-{"acte": "creer", "campagne": "NOVA", "star": "Nova", "token": "ee55ff66", "meme_directive": false, "actif": true, "desactivees": [], "quand": "2026-11-29T07:37:45Z"}
+{"acte": "creer", "actif": true, "campagne": "PREME_202611", "desactivees": [], "meme_directive": true, "quand": "2026-11-29T07:35:22Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "creer", "actif": true, "campagne": "PREME_202612", "desactivees": ["PREME_202611"], "meme_directive": true, "quand": "2026-11-29T07:35:23Z", "star": "Preme", "token": "ab149cd2"}
+{"acte": "creer", "actif": true, "campagne": "PREME", "desactivees": [], "meme_directive": true, "quand": "2026-11-29T07:37:45Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "creer", "actif": true, "campagne": "AUTRE", "desactivees": ["PREME"], "meme_directive": true, "quand": "2026-11-29T07:37:45Z", "star": "Autre", "token": "abcd1234"}
+{"acte": "activer", "campagne": "PREME", "desactivees": ["AUTRE"], "par": "operateur", "quand": "2026-11-29T07:37:45Z", "token": "70f120a8"}
+{"acte": "activer", "campagne": "AUTRE", "desactivees": ["PREME"], "par": "operateur", "quand": "2026-11-29T07:37:45Z", "token": "abcd1234"}
+{"acte": "creer", "actif": false, "campagne": "PREME", "desactivees": [], "meme_directive": true, "quand": "2026-11-29T07:37:45Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "creer", "actif": true, "campagne": "NOVA", "desactivees": ["PREME"], "meme_directive": false, "quand": "2026-11-29T07:37:45Z", "star": "Nova", "token": "aa11bb22"}
+{"acte": "creer", "actif": true, "campagne": "PREME2", "desactivees": [], "meme_directive": true, "quand": "2026-11-29T07:37:45Z", "star": "Preme2", "token": "cc33dd44"}
+{"acte": "creer", "actif": true, "campagne": "NOVA", "desactivees": [], "meme_directive": false, "quand": "2026-11-29T07:37:45Z", "star": "Nova", "token": "ee55ff66"}
 {"acte": "directive_prete", "campagne": "NOVA", "directive": "ARCHIVUM/campaign/directives/ee55ff66.json", "quand": "2026-11-29T07:37:45Z"}
-{"acte": "creer", "campagne": "PREME_202611", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T07:37:45Z"}
-{"acte": "creer", "campagne": "PREME_202612", "star": "Preme", "token": "7ec54260", "meme_directive": true, "actif": true, "desactivees": ["PREME_202611"], "quand": "2026-11-29T07:37:45Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T07:37:57Z"}
-{"acte": "creer", "campagne": "AUTRE", "star": "Autre", "token": "abcd1234", "meme_directive": true, "actif": true, "desactivees": ["PREME"], "quand": "2026-11-29T07:37:57Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": ["AUTRE"], "quand": "2026-11-29T07:37:57Z"}
-{"acte": "activer", "campagne": "AUTRE", "token": "abcd1234", "par": "operateur", "desactivees": ["PREME"], "quand": "2026-11-29T07:37:57Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T07:37:57Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": false, "desactivees": [], "quand": "2026-11-29T07:37:57Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T07:37:57Z"}
-{"acte": "creer", "campagne": "NOVA", "star": "Nova", "token": "aa11bb22", "meme_directive": false, "actif": true, "desactivees": ["PREME"], "quand": "2026-11-29T07:37:57Z"}
-{"acte": "creer", "campagne": "PREME2", "star": "Preme2", "token": "cc33dd44", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T07:37:57Z"}
-{"acte": "creer", "campagne": "NOVA", "star": "Nova", "token": "ee55ff66", "meme_directive": false, "actif": true, "desactivees": [], "quand": "2026-11-29T07:37:57Z"}
+{"acte": "creer", "actif": true, "campagne": "PREME_202611", "desactivees": [], "meme_directive": true, "quand": "2026-11-29T07:37:45Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "creer", "actif": true, "campagne": "PREME_202612", "desactivees": ["PREME_202611"], "meme_directive": true, "quand": "2026-11-29T07:37:45Z", "star": "Preme", "token": "7ec54260"}
+{"acte": "creer", "actif": true, "campagne": "PREME", "desactivees": [], "meme_directive": true, "quand": "2026-11-29T07:37:57Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "creer", "actif": true, "campagne": "AUTRE", "desactivees": ["PREME"], "meme_directive": true, "quand": "2026-11-29T07:37:57Z", "star": "Autre", "token": "abcd1234"}
+{"acte": "activer", "campagne": "PREME", "desactivees": ["AUTRE"], "par": "operateur", "quand": "2026-11-29T07:37:57Z", "token": "70f120a8"}
+{"acte": "activer", "campagne": "AUTRE", "desactivees": ["PREME"], "par": "operateur", "quand": "2026-11-29T07:37:57Z", "token": "abcd1234"}
+{"acte": "creer", "actif": false, "campagne": "PREME", "desactivees": [], "meme_directive": true, "quand": "2026-11-29T07:37:57Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "creer", "actif": true, "campagne": "NOVA", "desactivees": ["PREME"], "meme_directive": false, "quand": "2026-11-29T07:37:57Z", "star": "Nova", "token": "aa11bb22"}
+{"acte": "creer", "actif": true, "campagne": "PREME2", "desactivees": [], "meme_directive": true, "quand": "2026-11-29T07:37:57Z", "star": "Preme2", "token": "cc33dd44"}
+{"acte": "creer", "actif": true, "campagne": "NOVA", "desactivees": [], "meme_directive": false, "quand": "2026-11-29T07:37:57Z", "star": "Nova", "token": "ee55ff66"}
 {"acte": "directive_prete", "campagne": "NOVA", "directive": "ARCHIVUM/campaign/directives/ee55ff66.json", "quand": "2026-11-29T07:37:57Z"}
-{"acte": "creer", "campagne": "PREME_202611", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T07:37:57Z"}
-{"acte": "creer", "campagne": "PREME_202612", "star": "Preme", "token": "af23385a", "meme_directive": true, "actif": true, "desactivees": ["PREME_202611"], "quand": "2026-11-29T07:37:57Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T07:38:01Z"}
-{"acte": "creer", "campagne": "AUTRE", "star": "Autre", "token": "abcd1234", "meme_directive": true, "actif": true, "desactivees": ["PREME"], "quand": "2026-11-29T07:38:01Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": ["AUTRE"], "quand": "2026-11-29T07:38:01Z"}
-{"acte": "activer", "campagne": "AUTRE", "token": "abcd1234", "par": "operateur", "desactivees": ["PREME"], "quand": "2026-11-29T07:38:01Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T07:38:01Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": false, "desactivees": [], "quand": "2026-11-29T07:38:01Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T07:38:01Z"}
-{"acte": "creer", "campagne": "NOVA", "star": "Nova", "token": "aa11bb22", "meme_directive": false, "actif": true, "desactivees": ["PREME"], "quand": "2026-11-29T07:38:01Z"}
-{"acte": "creer", "campagne": "PREME2", "star": "Preme2", "token": "cc33dd44", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T07:38:01Z"}
-{"acte": "creer", "campagne": "NOVA", "star": "Nova", "token": "ee55ff66", "meme_directive": false, "actif": true, "desactivees": [], "quand": "2026-11-29T07:38:01Z"}
+{"acte": "creer", "actif": true, "campagne": "PREME_202611", "desactivees": [], "meme_directive": true, "quand": "2026-11-29T07:37:57Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "creer", "actif": true, "campagne": "PREME_202612", "desactivees": ["PREME_202611"], "meme_directive": true, "quand": "2026-11-29T07:37:57Z", "star": "Preme", "token": "af23385a"}
+{"acte": "creer", "actif": true, "campagne": "PREME", "desactivees": [], "meme_directive": true, "quand": "2026-11-29T07:38:01Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "creer", "actif": true, "campagne": "AUTRE", "desactivees": ["PREME"], "meme_directive": true, "quand": "2026-11-29T07:38:01Z", "star": "Autre", "token": "abcd1234"}
+{"acte": "activer", "campagne": "PREME", "desactivees": ["AUTRE"], "par": "operateur", "quand": "2026-11-29T07:38:01Z", "token": "70f120a8"}
+{"acte": "activer", "campagne": "AUTRE", "desactivees": ["PREME"], "par": "operateur", "quand": "2026-11-29T07:38:01Z", "token": "abcd1234"}
+{"acte": "creer", "actif": false, "campagne": "PREME", "desactivees": [], "meme_directive": true, "quand": "2026-11-29T07:38:01Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "creer", "actif": true, "campagne": "NOVA", "desactivees": ["PREME"], "meme_directive": false, "quand": "2026-11-29T07:38:01Z", "star": "Nova", "token": "aa11bb22"}
+{"acte": "creer", "actif": true, "campagne": "PREME2", "desactivees": [], "meme_directive": true, "quand": "2026-11-29T07:38:01Z", "star": "Preme2", "token": "cc33dd44"}
+{"acte": "creer", "actif": true, "campagne": "NOVA", "desactivees": [], "meme_directive": false, "quand": "2026-11-29T07:38:01Z", "star": "Nova", "token": "ee55ff66"}
 {"acte": "directive_prete", "campagne": "NOVA", "directive": "ARCHIVUM/campaign/directives/ee55ff66.json", "quand": "2026-11-29T07:38:01Z"}
-{"acte": "creer", "campagne": "PREME_202611", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T07:38:01Z"}
-{"acte": "creer", "campagne": "PREME_202612", "star": "Preme", "token": "47ec456f", "meme_directive": true, "actif": true, "desactivees": ["PREME_202611"], "quand": "2026-11-29T07:38:01Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T07:38:09Z"}
-{"acte": "creer", "campagne": "AUTRE", "star": "Autre", "token": "abcd1234", "meme_directive": true, "actif": true, "desactivees": ["PREME"], "quand": "2026-11-29T07:38:09Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": ["AUTRE"], "quand": "2026-11-29T07:38:09Z"}
-{"acte": "activer", "campagne": "AUTRE", "token": "abcd1234", "par": "operateur", "desactivees": ["PREME"], "quand": "2026-11-29T07:38:09Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T07:38:09Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": false, "desactivees": [], "quand": "2026-11-29T07:38:09Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T07:38:09Z"}
-{"acte": "creer", "campagne": "NOVA", "star": "Nova", "token": "aa11bb22", "meme_directive": false, "actif": true, "desactivees": ["PREME"], "quand": "2026-11-29T07:38:09Z"}
-{"acte": "creer", "campagne": "PREME2", "star": "Preme2", "token": "cc33dd44", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T07:38:09Z"}
-{"acte": "creer", "campagne": "NOVA", "star": "Nova", "token": "ee55ff66", "meme_directive": false, "actif": true, "desactivees": [], "quand": "2026-11-29T07:38:09Z"}
+{"acte": "creer", "actif": true, "campagne": "PREME_202611", "desactivees": [], "meme_directive": true, "quand": "2026-11-29T07:38:01Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "creer", "actif": true, "campagne": "PREME_202612", "desactivees": ["PREME_202611"], "meme_directive": true, "quand": "2026-11-29T07:38:01Z", "star": "Preme", "token": "47ec456f"}
+{"acte": "creer", "actif": true, "campagne": "PREME", "desactivees": [], "meme_directive": true, "quand": "2026-11-29T07:38:09Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "creer", "actif": true, "campagne": "AUTRE", "desactivees": ["PREME"], "meme_directive": true, "quand": "2026-11-29T07:38:09Z", "star": "Autre", "token": "abcd1234"}
+{"acte": "activer", "campagne": "PREME", "desactivees": ["AUTRE"], "par": "operateur", "quand": "2026-11-29T07:38:09Z", "token": "70f120a8"}
+{"acte": "activer", "campagne": "AUTRE", "desactivees": ["PREME"], "par": "operateur", "quand": "2026-11-29T07:38:09Z", "token": "abcd1234"}
+{"acte": "creer", "actif": false, "campagne": "PREME", "desactivees": [], "meme_directive": true, "quand": "2026-11-29T07:38:09Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "creer", "actif": true, "campagne": "NOVA", "desactivees": ["PREME"], "meme_directive": false, "quand": "2026-11-29T07:38:09Z", "star": "Nova", "token": "aa11bb22"}
+{"acte": "creer", "actif": true, "campagne": "PREME2", "desactivees": [], "meme_directive": true, "quand": "2026-11-29T07:38:09Z", "star": "Preme2", "token": "cc33dd44"}
+{"acte": "creer", "actif": true, "campagne": "NOVA", "desactivees": [], "meme_directive": false, "quand": "2026-11-29T07:38:09Z", "star": "Nova", "token": "ee55ff66"}
 {"acte": "directive_prete", "campagne": "NOVA", "directive": "ARCHIVUM/campaign/directives/ee55ff66.json", "quand": "2026-11-29T07:38:09Z"}
-{"acte": "creer", "campagne": "PREME_202611", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T07:38:09Z"}
-{"acte": "creer", "campagne": "PREME_202612", "star": "Preme", "token": "4030f41d", "meme_directive": true, "actif": true, "desactivees": ["PREME_202611"], "quand": "2026-11-29T07:38:09Z"}
-{"acte": "annule", "fregate": "siege", "run": 111, "campagne": "Aishah", "http": 202, "quand": "2026-11-29T07:38:17Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T07:38:18Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-11-29T07:38:18Z"}
-{"acte": "ouvrir_fregate", "fregate": "siege", "workflow": "murus_siege.yml", "campagne": "Preme", "token": "70f120a8", "quand": "2026-11-29T07:38:18Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T07:38:18Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-11-29T07:38:18Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T07:38:18Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-11-29T07:38:18Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T07:38:18Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-11-29T07:38:18Z"}
-{"acte": "ouvrir_fregate", "fregate": "look", "workflow": "murus_preview_1.yml", "campagne": "Preme", "token": "70f120a8", "quand": "2026-11-29T07:38:18Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T07:38:18Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-11-29T07:38:18Z"}
-{"acte": "ouvrir_fregate", "fregate": "postprod", "workflow": "murus_preview_2.yml", "campagne": "Preme", "token": "70f120a8", "quand": "2026-11-29T07:38:18Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T07:38:18Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-11-29T07:38:18Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T07:38:18Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-11-29T07:38:18Z"}
-{"acte": "ouvrir_fregate", "fregate": "siege", "workflow": "murus_siege.yml", "campagne": "Preme", "token": "70f120a8", "quand": "2026-11-29T07:38:18Z"}
-{"acte": "annule", "fregate": "siege", "run": 111, "campagne": "Aishah", "http": 202, "quand": "2026-11-29T07:52:01Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T07:52:02Z"}
-{"acte": "creer", "campagne": "AUTRE", "star": "Autre", "token": "abcd1234", "meme_directive": true, "actif": true, "desactivees": ["PREME"], "quand": "2026-11-29T07:52:02Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": ["AUTRE"], "quand": "2026-11-29T07:52:02Z"}
-{"acte": "activer", "campagne": "AUTRE", "token": "abcd1234", "par": "operateur", "desactivees": ["PREME"], "quand": "2026-11-29T07:52:02Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T07:52:02Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": false, "desactivees": [], "quand": "2026-11-29T07:52:02Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T07:52:02Z"}
-{"acte": "creer", "campagne": "NOVA", "star": "Nova", "token": "aa11bb22", "meme_directive": false, "actif": true, "desactivees": ["PREME"], "quand": "2026-11-29T07:52:02Z"}
-{"acte": "creer", "campagne": "PREME2", "star": "Preme2", "token": "cc33dd44", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T07:52:02Z"}
-{"acte": "creer", "campagne": "NOVA", "star": "Nova", "token": "ee55ff66", "meme_directive": false, "actif": true, "desactivees": [], "quand": "2026-11-29T07:52:02Z"}
+{"acte": "creer", "actif": true, "campagne": "PREME_202611", "desactivees": [], "meme_directive": true, "quand": "2026-11-29T07:38:09Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "creer", "actif": true, "campagne": "PREME_202612", "desactivees": ["PREME_202611"], "meme_directive": true, "quand": "2026-11-29T07:38:09Z", "star": "Preme", "token": "4030f41d"}
+{"acte": "annule", "campagne": "Aishah", "fregate": "siege", "http": 202, "quand": "2026-11-29T07:38:17Z", "run": 111}
+{"acte": "creer", "actif": true, "campagne": "PREME", "desactivees": [], "meme_directive": true, "quand": "2026-11-29T07:38:18Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "activer", "campagne": "PREME", "desactivees": [], "par": "operateur", "quand": "2026-11-29T07:38:18Z", "token": "70f120a8"}
+{"acte": "ouvrir_fregate", "campagne": "Preme", "fregate": "siege", "quand": "2026-11-29T07:38:18Z", "token": "70f120a8", "workflow": "murus_siege.yml"}
+{"acte": "ouvrir_fregate", "campagne": "Preme", "fregate": "look", "quand": "2026-11-29T07:38:18Z", "token": "70f120a8", "workflow": "murus_preview_1.yml"}
+{"acte": "ouvrir_fregate", "campagne": "Preme", "fregate": "postprod", "quand": "2026-11-29T07:38:18Z", "token": "70f120a8", "workflow": "murus_preview_2.yml"}
+{"acte": "annule", "campagne": "Aishah", "fregate": "siege", "http": 202, "quand": "2026-11-29T07:52:01Z", "run": 111}
+{"acte": "creer", "actif": true, "campagne": "PREME", "desactivees": [], "meme_directive": true, "quand": "2026-11-29T07:52:02Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "creer", "actif": true, "campagne": "AUTRE", "desactivees": ["PREME"], "meme_directive": true, "quand": "2026-11-29T07:52:02Z", "star": "Autre", "token": "abcd1234"}
+{"acte": "activer", "campagne": "PREME", "desactivees": ["AUTRE"], "par": "operateur", "quand": "2026-11-29T07:52:02Z", "token": "70f120a8"}
+{"acte": "activer", "campagne": "AUTRE", "desactivees": ["PREME"], "par": "operateur", "quand": "2026-11-29T07:52:02Z", "token": "abcd1234"}
+{"acte": "creer", "actif": false, "campagne": "PREME", "desactivees": [], "meme_directive": true, "quand": "2026-11-29T07:52:02Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "creer", "actif": true, "campagne": "NOVA", "desactivees": ["PREME"], "meme_directive": false, "quand": "2026-11-29T07:52:02Z", "star": "Nova", "token": "aa11bb22"}
+{"acte": "creer", "actif": true, "campagne": "PREME2", "desactivees": [], "meme_directive": true, "quand": "2026-11-29T07:52:02Z", "star": "Preme2", "token": "cc33dd44"}
+{"acte": "creer", "actif": true, "campagne": "NOVA", "desactivees": [], "meme_directive": false, "quand": "2026-11-29T07:52:02Z", "star": "Nova", "token": "ee55ff66"}
 {"acte": "directive_prete", "campagne": "NOVA", "directive": "ARCHIVUM/campaign/directives/ee55ff66.json", "quand": "2026-11-29T07:52:02Z"}
-{"acte": "creer", "campagne": "PREME_202611", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T07:52:02Z"}
-{"acte": "creer", "campagne": "PREME_202612", "star": "Preme", "token": "af017d3a", "meme_directive": true, "actif": true, "desactivees": ["PREME_202611"], "quand": "2026-11-29T07:52:02Z"}
-{"acte": "annule", "fregate": "siege", "run": 111, "campagne": "Aishah", "http": 202, "quand": "2026-11-29T08:01:25Z"}
-{"acte": "annule", "fregate": "siege", "run": 111, "campagne": "Aishah", "http": 202, "quand": "2026-11-29T08:01:31Z"}
-{"acte": "annule", "fregate": "siege", "run": 111, "campagne": "Aishah", "http": 202, "quand": "2026-11-29T08:01:45Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T08:02:19Z"}
-{"acte": "creer", "campagne": "AUTRE", "star": "Autre", "token": "abcd1234", "meme_directive": true, "actif": true, "desactivees": ["PREME"], "quand": "2026-11-29T08:02:19Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": ["AUTRE"], "quand": "2026-11-29T08:02:19Z"}
-{"acte": "activer", "campagne": "AUTRE", "token": "abcd1234", "par": "operateur", "desactivees": ["PREME"], "quand": "2026-11-29T08:02:19Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T08:02:19Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": false, "desactivees": [], "quand": "2026-11-29T08:02:19Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T08:02:19Z"}
-{"acte": "creer", "campagne": "NOVA", "star": "Nova", "token": "aa11bb22", "meme_directive": false, "actif": true, "desactivees": ["PREME"], "quand": "2026-11-29T08:02:19Z"}
-{"acte": "creer", "campagne": "PREME2", "star": "Preme2", "token": "cc33dd44", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T08:02:19Z"}
-{"acte": "creer", "campagne": "NOVA", "star": "Nova", "token": "ee55ff66", "meme_directive": false, "actif": true, "desactivees": [], "quand": "2026-11-29T08:02:19Z"}
+{"acte": "creer", "actif": true, "campagne": "PREME_202611", "desactivees": [], "meme_directive": true, "quand": "2026-11-29T07:52:02Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "creer", "actif": true, "campagne": "PREME_202612", "desactivees": ["PREME_202611"], "meme_directive": true, "quand": "2026-11-29T07:52:02Z", "star": "Preme", "token": "af017d3a"}
+{"acte": "annule", "campagne": "Aishah", "fregate": "siege", "http": 202, "quand": "2026-11-29T08:01:25Z", "run": 111}
+{"acte": "annule", "campagne": "Aishah", "fregate": "siege", "http": 202, "quand": "2026-11-29T08:01:31Z", "run": 111}
+{"acte": "annule", "campagne": "Aishah", "fregate": "siege", "http": 202, "quand": "2026-11-29T08:01:45Z", "run": 111}
+{"acte": "creer", "actif": true, "campagne": "PREME", "desactivees": [], "meme_directive": true, "quand": "2026-11-29T08:02:19Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "creer", "actif": true, "campagne": "AUTRE", "desactivees": ["PREME"], "meme_directive": true, "quand": "2026-11-29T08:02:19Z", "star": "Autre", "token": "abcd1234"}
+{"acte": "activer", "campagne": "PREME", "desactivees": ["AUTRE"], "par": "operateur", "quand": "2026-11-29T08:02:19Z", "token": "70f120a8"}
+{"acte": "activer", "campagne": "AUTRE", "desactivees": ["PREME"], "par": "operateur", "quand": "2026-11-29T08:02:19Z", "token": "abcd1234"}
+{"acte": "creer", "actif": false, "campagne": "PREME", "desactivees": [], "meme_directive": true, "quand": "2026-11-29T08:02:19Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "creer", "actif": true, "campagne": "NOVA", "desactivees": ["PREME"], "meme_directive": false, "quand": "2026-11-29T08:02:19Z", "star": "Nova", "token": "aa11bb22"}
+{"acte": "creer", "actif": true, "campagne": "PREME2", "desactivees": [], "meme_directive": true, "quand": "2026-11-29T08:02:19Z", "star": "Preme2", "token": "cc33dd44"}
+{"acte": "creer", "actif": true, "campagne": "NOVA", "desactivees": [], "meme_directive": false, "quand": "2026-11-29T08:02:19Z", "star": "Nova", "token": "ee55ff66"}
 {"acte": "directive_prete", "campagne": "NOVA", "directive": "ARCHIVUM/campaign/directives/ee55ff66.json", "quand": "2026-11-29T08:02:19Z"}
-{"acte": "creer", "campagne": "PREME_202611", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-11-29T08:02:19Z"}
-{"acte": "creer", "campagne": "PREME_202612", "star": "Preme", "token": "63436ee5", "meme_directive": true, "actif": true, "desactivees": ["PREME_202611"], "quand": "2026-11-29T08:02:19Z"}
-{"acte": "annule", "fregate": "siege", "run": 111, "campagne": "Aishah", "http": 202, "quand": "2026-11-29T08:02:20Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T14:48:10Z"}
-{"acte": "creer", "campagne": "AUTRE", "star": "Autre", "token": "abcd1234", "meme_directive": true, "actif": true, "desactivees": ["PREME"], "quand": "2026-12-01T14:48:10Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": ["AUTRE"], "quand": "2026-12-01T14:48:10Z"}
-{"acte": "activer", "campagne": "AUTRE", "token": "abcd1234", "par": "operateur", "desactivees": ["PREME"], "quand": "2026-12-01T14:48:10Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T14:48:10Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": false, "desactivees": [], "quand": "2026-12-01T14:48:10Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T14:48:10Z"}
-{"acte": "creer", "campagne": "NOVA", "star": "Nova", "token": "aa11bb22", "meme_directive": false, "actif": true, "desactivees": ["PREME"], "quand": "2026-12-01T14:48:10Z"}
-{"acte": "creer", "campagne": "PREME2", "star": "Preme2", "token": "cc33dd44", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T14:48:10Z"}
-{"acte": "creer", "campagne": "NOVA", "star": "Nova", "token": "ee55ff66", "meme_directive": false, "actif": true, "desactivees": [], "quand": "2026-12-01T14:48:10Z"}
+{"acte": "creer", "actif": true, "campagne": "PREME_202611", "desactivees": [], "meme_directive": true, "quand": "2026-11-29T08:02:19Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "creer", "actif": true, "campagne": "PREME_202612", "desactivees": ["PREME_202611"], "meme_directive": true, "quand": "2026-11-29T08:02:19Z", "star": "Preme", "token": "63436ee5"}
+{"acte": "annule", "campagne": "Aishah", "fregate": "siege", "http": 202, "quand": "2026-11-29T08:02:20Z", "run": 111}
+{"acte": "creer", "actif": true, "campagne": "PREME", "desactivees": [], "meme_directive": true, "quand": "2026-12-01T14:48:10Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "creer", "actif": true, "campagne": "AUTRE", "desactivees": ["PREME"], "meme_directive": true, "quand": "2026-12-01T14:48:10Z", "star": "Autre", "token": "abcd1234"}
+{"acte": "activer", "campagne": "PREME", "desactivees": ["AUTRE"], "par": "operateur", "quand": "2026-12-01T14:48:10Z", "token": "70f120a8"}
+{"acte": "activer", "campagne": "AUTRE", "desactivees": ["PREME"], "par": "operateur", "quand": "2026-12-01T14:48:10Z", "token": "abcd1234"}
+{"acte": "creer", "actif": false, "campagne": "PREME", "desactivees": [], "meme_directive": true, "quand": "2026-12-01T14:48:10Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "creer", "actif": true, "campagne": "NOVA", "desactivees": ["PREME"], "meme_directive": false, "quand": "2026-12-01T14:48:10Z", "star": "Nova", "token": "aa11bb22"}
+{"acte": "creer", "actif": true, "campagne": "PREME2", "desactivees": [], "meme_directive": true, "quand": "2026-12-01T14:48:10Z", "star": "Preme2", "token": "cc33dd44"}
+{"acte": "creer", "actif": true, "campagne": "NOVA", "desactivees": [], "meme_directive": false, "quand": "2026-12-01T14:48:10Z", "star": "Nova", "token": "ee55ff66"}
 {"acte": "directive_prete", "campagne": "NOVA", "directive": "ARCHIVUM/campaign/directives/ee55ff66.json", "quand": "2026-12-01T14:48:10Z"}
-{"acte": "creer", "campagne": "PREME_202611", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T14:48:11Z"}
-{"acte": "creer", "campagne": "PREME_202612", "star": "Preme", "token": "6230d787", "meme_directive": true, "actif": true, "desactivees": ["PREME_202611"], "quand": "2026-12-01T14:48:11Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T14:48:18Z"}
-{"acte": "creer", "campagne": "AUTRE", "star": "Autre", "token": "abcd1234", "meme_directive": true, "actif": true, "desactivees": ["PREME"], "quand": "2026-12-01T14:48:18Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": ["AUTRE"], "quand": "2026-12-01T14:48:18Z"}
-{"acte": "activer", "campagne": "AUTRE", "token": "abcd1234", "par": "operateur", "desactivees": ["PREME"], "quand": "2026-12-01T14:48:18Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T14:48:18Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": false, "desactivees": [], "quand": "2026-12-01T14:48:18Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T14:48:18Z"}
-{"acte": "creer", "campagne": "NOVA", "star": "Nova", "token": "aa11bb22", "meme_directive": false, "actif": true, "desactivees": ["PREME"], "quand": "2026-12-01T14:48:18Z"}
-{"acte": "creer", "campagne": "PREME2", "star": "Preme2", "token": "cc33dd44", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T14:48:18Z"}
-{"acte": "creer", "campagne": "NOVA", "star": "Nova", "token": "ee55ff66", "meme_directive": false, "actif": true, "desactivees": [], "quand": "2026-12-01T14:48:18Z"}
+{"acte": "creer", "actif": true, "campagne": "PREME_202611", "desactivees": [], "meme_directive": true, "quand": "2026-12-01T14:48:11Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "creer", "actif": true, "campagne": "PREME_202612", "desactivees": ["PREME_202611"], "meme_directive": true, "quand": "2026-12-01T14:48:11Z", "star": "Preme", "token": "6230d787"}
+{"acte": "creer", "actif": true, "campagne": "PREME", "desactivees": [], "meme_directive": true, "quand": "2026-12-01T14:48:18Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "creer", "actif": true, "campagne": "AUTRE", "desactivees": ["PREME"], "meme_directive": true, "quand": "2026-12-01T14:48:18Z", "star": "Autre", "token": "abcd1234"}
+{"acte": "activer", "campagne": "PREME", "desactivees": ["AUTRE"], "par": "operateur", "quand": "2026-12-01T14:48:18Z", "token": "70f120a8"}
+{"acte": "activer", "campagne": "AUTRE", "desactivees": ["PREME"], "par": "operateur", "quand": "2026-12-01T14:48:18Z", "token": "abcd1234"}
+{"acte": "creer", "actif": false, "campagne": "PREME", "desactivees": [], "meme_directive": true, "quand": "2026-12-01T14:48:18Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "creer", "actif": true, "campagne": "NOVA", "desactivees": ["PREME"], "meme_directive": false, "quand": "2026-12-01T14:48:18Z", "star": "Nova", "token": "aa11bb22"}
+{"acte": "creer", "actif": true, "campagne": "PREME2", "desactivees": [], "meme_directive": true, "quand": "2026-12-01T14:48:18Z", "star": "Preme2", "token": "cc33dd44"}
+{"acte": "creer", "actif": true, "campagne": "NOVA", "desactivees": [], "meme_directive": false, "quand": "2026-12-01T14:48:18Z", "star": "Nova", "token": "ee55ff66"}
 {"acte": "directive_prete", "campagne": "NOVA", "directive": "ARCHIVUM/campaign/directives/ee55ff66.json", "quand": "2026-12-01T14:48:18Z"}
-{"acte": "creer", "campagne": "PREME_202611", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T14:48:18Z"}
-{"acte": "creer", "campagne": "PREME_202612", "star": "Preme", "token": "b1900a43", "meme_directive": true, "actif": true, "desactivees": ["PREME_202611"], "quand": "2026-12-01T14:48:18Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T14:48:29Z"}
-{"acte": "creer", "campagne": "AUTRE", "star": "Autre", "token": "abcd1234", "meme_directive": true, "actif": true, "desactivees": ["PREME"], "quand": "2026-12-01T14:48:29Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": ["AUTRE"], "quand": "2026-12-01T14:48:29Z"}
-{"acte": "activer", "campagne": "AUTRE", "token": "abcd1234", "par": "operateur", "desactivees": ["PREME"], "quand": "2026-12-01T14:48:29Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T14:48:29Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": false, "desactivees": [], "quand": "2026-12-01T14:48:29Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T14:48:29Z"}
-{"acte": "creer", "campagne": "NOVA", "star": "Nova", "token": "aa11bb22", "meme_directive": false, "actif": true, "desactivees": ["PREME"], "quand": "2026-12-01T14:48:29Z"}
-{"acte": "creer", "campagne": "PREME2", "star": "Preme2", "token": "cc33dd44", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T14:48:29Z"}
-{"acte": "creer", "campagne": "NOVA", "star": "Nova", "token": "ee55ff66", "meme_directive": false, "actif": true, "desactivees": [], "quand": "2026-12-01T14:48:29Z"}
+{"acte": "creer", "actif": true, "campagne": "PREME_202611", "desactivees": [], "meme_directive": true, "quand": "2026-12-01T14:48:18Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "creer", "actif": true, "campagne": "PREME_202612", "desactivees": ["PREME_202611"], "meme_directive": true, "quand": "2026-12-01T14:48:18Z", "star": "Preme", "token": "b1900a43"}
+{"acte": "creer", "actif": true, "campagne": "PREME", "desactivees": [], "meme_directive": true, "quand": "2026-12-01T14:48:29Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "creer", "actif": true, "campagne": "AUTRE", "desactivees": ["PREME"], "meme_directive": true, "quand": "2026-12-01T14:48:29Z", "star": "Autre", "token": "abcd1234"}
+{"acte": "activer", "campagne": "PREME", "desactivees": ["AUTRE"], "par": "operateur", "quand": "2026-12-01T14:48:29Z", "token": "70f120a8"}
+{"acte": "activer", "campagne": "AUTRE", "desactivees": ["PREME"], "par": "operateur", "quand": "2026-12-01T14:48:29Z", "token": "abcd1234"}
+{"acte": "creer", "actif": false, "campagne": "PREME", "desactivees": [], "meme_directive": true, "quand": "2026-12-01T14:48:29Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "creer", "actif": true, "campagne": "NOVA", "desactivees": ["PREME"], "meme_directive": false, "quand": "2026-12-01T14:48:29Z", "star": "Nova", "token": "aa11bb22"}
+{"acte": "creer", "actif": true, "campagne": "PREME2", "desactivees": [], "meme_directive": true, "quand": "2026-12-01T14:48:29Z", "star": "Preme2", "token": "cc33dd44"}
+{"acte": "creer", "actif": true, "campagne": "NOVA", "desactivees": [], "meme_directive": false, "quand": "2026-12-01T14:48:29Z", "star": "Nova", "token": "ee55ff66"}
 {"acte": "directive_prete", "campagne": "NOVA", "directive": "ARCHIVUM/campaign/directives/ee55ff66.json", "quand": "2026-12-01T14:48:29Z"}
-{"acte": "creer", "campagne": "PREME_202611", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T14:48:29Z"}
-{"acte": "creer", "campagne": "PREME_202612", "star": "Preme", "token": "9cfd278c", "meme_directive": true, "actif": true, "desactivees": ["PREME_202611"], "quand": "2026-12-01T14:48:29Z"}
-{"acte": "annule", "fregate": "siege", "run": 111, "campagne": "Aishah", "http": 202, "quand": "2026-12-01T14:48:30Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T14:48:32Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-12-01T14:48:32Z"}
-{"acte": "ouvrir_fregate", "fregate": "siege", "workflow": "murus_siege.yml", "campagne": "Preme", "token": "70f120a8", "quand": "2026-12-01T14:48:32Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T14:48:32Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-12-01T14:48:32Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T14:48:32Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-12-01T14:48:32Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T14:48:32Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-12-01T14:48:32Z"}
-{"acte": "ouvrir_fregate", "fregate": "look", "workflow": "murus_preview_1.yml", "campagne": "Preme", "token": "70f120a8", "quand": "2026-12-01T14:48:32Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T14:48:32Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-12-01T14:48:32Z"}
-{"acte": "ouvrir_fregate", "fregate": "postprod", "workflow": "murus_preview_2.yml", "campagne": "Preme", "token": "70f120a8", "quand": "2026-12-01T14:48:32Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T14:48:32Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-12-01T14:48:32Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T14:48:32Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-12-01T14:48:32Z"}
-{"acte": "ouvrir_fregate", "fregate": "siege", "workflow": "murus_siege.yml", "campagne": "Preme", "token": "70f120a8", "quand": "2026-12-01T14:48:32Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T14:48:43Z"}
-{"acte": "creer", "campagne": "AUTRE", "star": "Autre", "token": "abcd1234", "meme_directive": true, "actif": true, "desactivees": ["PREME"], "quand": "2026-12-01T14:48:43Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": ["AUTRE"], "quand": "2026-12-01T14:48:43Z"}
-{"acte": "activer", "campagne": "AUTRE", "token": "abcd1234", "par": "operateur", "desactivees": ["PREME"], "quand": "2026-12-01T14:48:43Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T14:48:43Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": false, "desactivees": [], "quand": "2026-12-01T14:48:43Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T14:48:43Z"}
-{"acte": "creer", "campagne": "NOVA", "star": "Nova", "token": "aa11bb22", "meme_directive": false, "actif": true, "desactivees": ["PREME"], "quand": "2026-12-01T14:48:43Z"}
-{"acte": "creer", "campagne": "PREME2", "star": "Preme2", "token": "cc33dd44", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T14:48:43Z"}
-{"acte": "creer", "campagne": "NOVA", "star": "Nova", "token": "ee55ff66", "meme_directive": false, "actif": true, "desactivees": [], "quand": "2026-12-01T14:48:43Z"}
+{"acte": "creer", "actif": true, "campagne": "PREME_202611", "desactivees": [], "meme_directive": true, "quand": "2026-12-01T14:48:29Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "creer", "actif": true, "campagne": "PREME_202612", "desactivees": ["PREME_202611"], "meme_directive": true, "quand": "2026-12-01T14:48:29Z", "star": "Preme", "token": "9cfd278c"}
+{"acte": "annule", "campagne": "Aishah", "fregate": "siege", "http": 202, "quand": "2026-12-01T14:48:30Z", "run": 111}
+{"acte": "creer", "actif": true, "campagne": "PREME", "desactivees": [], "meme_directive": true, "quand": "2026-12-01T14:48:32Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "activer", "campagne": "PREME", "desactivees": [], "par": "operateur", "quand": "2026-12-01T14:48:32Z", "token": "70f120a8"}
+{"acte": "ouvrir_fregate", "campagne": "Preme", "fregate": "siege", "quand": "2026-12-01T14:48:32Z", "token": "70f120a8", "workflow": "murus_siege.yml"}
+{"acte": "ouvrir_fregate", "campagne": "Preme", "fregate": "look", "quand": "2026-12-01T14:48:32Z", "token": "70f120a8", "workflow": "murus_preview_1.yml"}
+{"acte": "ouvrir_fregate", "campagne": "Preme", "fregate": "postprod", "quand": "2026-12-01T14:48:32Z", "token": "70f120a8", "workflow": "murus_preview_2.yml"}
+{"acte": "creer", "actif": true, "campagne": "PREME", "desactivees": [], "meme_directive": true, "quand": "2026-12-01T14:48:43Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "creer", "actif": true, "campagne": "AUTRE", "desactivees": ["PREME"], "meme_directive": true, "quand": "2026-12-01T14:48:43Z", "star": "Autre", "token": "abcd1234"}
+{"acte": "activer", "campagne": "PREME", "desactivees": ["AUTRE"], "par": "operateur", "quand": "2026-12-01T14:48:43Z", "token": "70f120a8"}
+{"acte": "activer", "campagne": "AUTRE", "desactivees": ["PREME"], "par": "operateur", "quand": "2026-12-01T14:48:43Z", "token": "abcd1234"}
+{"acte": "creer", "actif": false, "campagne": "PREME", "desactivees": [], "meme_directive": true, "quand": "2026-12-01T14:48:43Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "creer", "actif": true, "campagne": "NOVA", "desactivees": ["PREME"], "meme_directive": false, "quand": "2026-12-01T14:48:43Z", "star": "Nova", "token": "aa11bb22"}
+{"acte": "creer", "actif": true, "campagne": "PREME2", "desactivees": [], "meme_directive": true, "quand": "2026-12-01T14:48:43Z", "star": "Preme2", "token": "cc33dd44"}
+{"acte": "creer", "actif": true, "campagne": "NOVA", "desactivees": [], "meme_directive": false, "quand": "2026-12-01T14:48:43Z", "star": "Nova", "token": "ee55ff66"}
 {"acte": "directive_prete", "campagne": "NOVA", "directive": "ARCHIVUM/campaign/directives/ee55ff66.json", "quand": "2026-12-01T14:48:43Z"}
-{"acte": "creer", "campagne": "PREME_202611", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T14:48:43Z"}
-{"acte": "creer", "campagne": "PREME_202612", "star": "Preme", "token": "e232a97d", "meme_directive": true, "actif": true, "desactivees": ["PREME_202611"], "quand": "2026-12-01T14:48:43Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T14:50:03Z"}
-{"acte": "creer", "campagne": "AUTRE", "star": "Autre", "token": "abcd1234", "meme_directive": true, "actif": true, "desactivees": ["PREME"], "quand": "2026-12-01T14:50:03Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": ["AUTRE"], "quand": "2026-12-01T14:50:03Z"}
-{"acte": "activer", "campagne": "AUTRE", "token": "abcd1234", "par": "operateur", "desactivees": ["PREME"], "quand": "2026-12-01T14:50:03Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T14:50:03Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": false, "desactivees": [], "quand": "2026-12-01T14:50:03Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T14:50:03Z"}
-{"acte": "creer", "campagne": "NOVA", "star": "Nova", "token": "aa11bb22", "meme_directive": false, "actif": true, "desactivees": ["PREME"], "quand": "2026-12-01T14:50:03Z"}
-{"acte": "creer", "campagne": "PREME2", "star": "Preme2", "token": "cc33dd44", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T14:50:03Z"}
-{"acte": "creer", "campagne": "NOVA", "star": "Nova", "token": "ee55ff66", "meme_directive": false, "actif": true, "desactivees": [], "quand": "2026-12-01T14:50:03Z"}
+{"acte": "creer", "actif": true, "campagne": "PREME_202611", "desactivees": [], "meme_directive": true, "quand": "2026-12-01T14:48:43Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "creer", "actif": true, "campagne": "PREME_202612", "desactivees": ["PREME_202611"], "meme_directive": true, "quand": "2026-12-01T14:48:43Z", "star": "Preme", "token": "e232a97d"}
+{"acte": "creer", "actif": true, "campagne": "PREME", "desactivees": [], "meme_directive": true, "quand": "2026-12-01T14:50:03Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "creer", "actif": true, "campagne": "AUTRE", "desactivees": ["PREME"], "meme_directive": true, "quand": "2026-12-01T14:50:03Z", "star": "Autre", "token": "abcd1234"}
+{"acte": "activer", "campagne": "PREME", "desactivees": ["AUTRE"], "par": "operateur", "quand": "2026-12-01T14:50:03Z", "token": "70f120a8"}
+{"acte": "activer", "campagne": "AUTRE", "desactivees": ["PREME"], "par": "operateur", "quand": "2026-12-01T14:50:03Z", "token": "abcd1234"}
+{"acte": "creer", "actif": false, "campagne": "PREME", "desactivees": [], "meme_directive": true, "quand": "2026-12-01T14:50:03Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "creer", "actif": true, "campagne": "NOVA", "desactivees": ["PREME"], "meme_directive": false, "quand": "2026-12-01T14:50:03Z", "star": "Nova", "token": "aa11bb22"}
+{"acte": "creer", "actif": true, "campagne": "PREME2", "desactivees": [], "meme_directive": true, "quand": "2026-12-01T14:50:03Z", "star": "Preme2", "token": "cc33dd44"}
+{"acte": "creer", "actif": true, "campagne": "NOVA", "desactivees": [], "meme_directive": false, "quand": "2026-12-01T14:50:03Z", "star": "Nova", "token": "ee55ff66"}
 {"acte": "directive_prete", "campagne": "NOVA", "directive": "ARCHIVUM/campaign/directives/ee55ff66.json", "quand": "2026-12-01T14:50:03Z"}
-{"acte": "creer", "campagne": "PREME_202611", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T14:50:03Z"}
-{"acte": "creer", "campagne": "PREME_202612", "star": "Preme", "token": "fde65169", "meme_directive": true, "actif": true, "desactivees": ["PREME_202611"], "quand": "2026-12-01T14:50:04Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T14:50:22Z"}
-{"acte": "creer", "campagne": "AUTRE", "star": "Autre", "token": "abcd1234", "meme_directive": true, "actif": true, "desactivees": ["PREME"], "quand": "2026-12-01T14:50:22Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": ["AUTRE"], "quand": "2026-12-01T14:50:22Z"}
-{"acte": "activer", "campagne": "AUTRE", "token": "abcd1234", "par": "operateur", "desactivees": ["PREME"], "quand": "2026-12-01T14:50:22Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T14:50:22Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": false, "desactivees": [], "quand": "2026-12-01T14:50:22Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T14:50:22Z"}
-{"acte": "creer", "campagne": "NOVA", "star": "Nova", "token": "aa11bb22", "meme_directive": false, "actif": true, "desactivees": ["PREME"], "quand": "2026-12-01T14:50:22Z"}
-{"acte": "creer", "campagne": "PREME2", "star": "Preme2", "token": "cc33dd44", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T14:50:22Z"}
-{"acte": "creer", "campagne": "NOVA", "star": "Nova", "token": "ee55ff66", "meme_directive": false, "actif": true, "desactivees": [], "quand": "2026-12-01T14:50:22Z"}
+{"acte": "creer", "actif": true, "campagne": "PREME_202611", "desactivees": [], "meme_directive": true, "quand": "2026-12-01T14:50:03Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "creer", "actif": true, "campagne": "PREME_202612", "desactivees": ["PREME_202611"], "meme_directive": true, "quand": "2026-12-01T14:50:04Z", "star": "Preme", "token": "fde65169"}
+{"acte": "creer", "actif": true, "campagne": "PREME", "desactivees": [], "meme_directive": true, "quand": "2026-12-01T14:50:22Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "creer", "actif": true, "campagne": "AUTRE", "desactivees": ["PREME"], "meme_directive": true, "quand": "2026-12-01T14:50:22Z", "star": "Autre", "token": "abcd1234"}
+{"acte": "activer", "campagne": "PREME", "desactivees": ["AUTRE"], "par": "operateur", "quand": "2026-12-01T14:50:22Z", "token": "70f120a8"}
+{"acte": "activer", "campagne": "AUTRE", "desactivees": ["PREME"], "par": "operateur", "quand": "2026-12-01T14:50:22Z", "token": "abcd1234"}
+{"acte": "creer", "actif": false, "campagne": "PREME", "desactivees": [], "meme_directive": true, "quand": "2026-12-01T14:50:22Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "creer", "actif": true, "campagne": "NOVA", "desactivees": ["PREME"], "meme_directive": false, "quand": "2026-12-01T14:50:22Z", "star": "Nova", "token": "aa11bb22"}
+{"acte": "creer", "actif": true, "campagne": "PREME2", "desactivees": [], "meme_directive": true, "quand": "2026-12-01T14:50:22Z", "star": "Preme2", "token": "cc33dd44"}
+{"acte": "creer", "actif": true, "campagne": "NOVA", "desactivees": [], "meme_directive": false, "quand": "2026-12-01T14:50:22Z", "star": "Nova", "token": "ee55ff66"}
 {"acte": "directive_prete", "campagne": "NOVA", "directive": "ARCHIVUM/campaign/directives/ee55ff66.json", "quand": "2026-12-01T14:50:22Z"}
-{"acte": "creer", "campagne": "PREME_202611", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T14:50:22Z"}
-{"acte": "creer", "campagne": "PREME_202612", "star": "Preme", "token": "afe52558", "meme_directive": true, "actif": true, "desactivees": ["PREME_202611"], "quand": "2026-12-01T14:50:22Z"}
-{"acte": "annule", "fregate": "siege", "run": 111, "campagne": "Aishah", "http": 202, "quand": "2026-12-01T14:50:22Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T14:50:24Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-12-01T14:50:24Z"}
-{"acte": "ouvrir_fregate", "fregate": "siege", "workflow": "murus_siege.yml", "campagne": "Preme", "token": "70f120a8", "quand": "2026-12-01T14:50:24Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T14:50:24Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-12-01T14:50:24Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T14:50:24Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-12-01T14:50:24Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T14:50:24Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-12-01T14:50:24Z"}
-{"acte": "ouvrir_fregate", "fregate": "look", "workflow": "murus_preview_1.yml", "campagne": "Preme", "token": "70f120a8", "quand": "2026-12-01T14:50:24Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T14:50:24Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-12-01T14:50:24Z"}
-{"acte": "ouvrir_fregate", "fregate": "postprod", "workflow": "murus_preview_2.yml", "campagne": "Preme", "token": "70f120a8", "quand": "2026-12-01T14:50:24Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T14:50:24Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-12-01T14:50:24Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T14:50:24Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-12-01T14:50:24Z"}
-{"acte": "ouvrir_fregate", "fregate": "siege", "workflow": "murus_siege.yml", "campagne": "Preme", "token": "70f120a8", "quand": "2026-12-01T14:50:24Z"}
-{"acte": "annule", "fregate": "siege", "run": 111, "campagne": "Aishah", "http": 202, "quand": "2026-12-01T14:53:53Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T14:54:00Z"}
-{"acte": "creer", "campagne": "AUTRE", "star": "Autre", "token": "abcd1234", "meme_directive": true, "actif": true, "desactivees": ["PREME"], "quand": "2026-12-01T14:54:00Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": ["AUTRE"], "quand": "2026-12-01T14:54:00Z"}
-{"acte": "activer", "campagne": "AUTRE", "token": "abcd1234", "par": "operateur", "desactivees": ["PREME"], "quand": "2026-12-01T14:54:00Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T14:54:00Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": false, "desactivees": [], "quand": "2026-12-01T14:54:00Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T14:54:00Z"}
-{"acte": "creer", "campagne": "NOVA", "star": "Nova", "token": "aa11bb22", "meme_directive": false, "actif": true, "desactivees": ["PREME"], "quand": "2026-12-01T14:54:00Z"}
-{"acte": "creer", "campagne": "PREME2", "star": "Preme2", "token": "cc33dd44", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T14:54:00Z"}
-{"acte": "creer", "campagne": "NOVA", "star": "Nova", "token": "ee55ff66", "meme_directive": false, "actif": true, "desactivees": [], "quand": "2026-12-01T14:54:00Z"}
+{"acte": "creer", "actif": true, "campagne": "PREME_202611", "desactivees": [], "meme_directive": true, "quand": "2026-12-01T14:50:22Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "creer", "actif": true, "campagne": "PREME_202612", "desactivees": ["PREME_202611"], "meme_directive": true, "quand": "2026-12-01T14:50:22Z", "star": "Preme", "token": "afe52558"}
+{"acte": "annule", "campagne": "Aishah", "fregate": "siege", "http": 202, "quand": "2026-12-01T14:50:22Z", "run": 111}
+{"acte": "creer", "actif": true, "campagne": "PREME", "desactivees": [], "meme_directive": true, "quand": "2026-12-01T14:50:24Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "activer", "campagne": "PREME", "desactivees": [], "par": "operateur", "quand": "2026-12-01T14:50:24Z", "token": "70f120a8"}
+{"acte": "ouvrir_fregate", "campagne": "Preme", "fregate": "siege", "quand": "2026-12-01T14:50:24Z", "token": "70f120a8", "workflow": "murus_siege.yml"}
+{"acte": "ouvrir_fregate", "campagne": "Preme", "fregate": "look", "quand": "2026-12-01T14:50:24Z", "token": "70f120a8", "workflow": "murus_preview_1.yml"}
+{"acte": "ouvrir_fregate", "campagne": "Preme", "fregate": "postprod", "quand": "2026-12-01T14:50:24Z", "token": "70f120a8", "workflow": "murus_preview_2.yml"}
+{"acte": "annule", "campagne": "Aishah", "fregate": "siege", "http": 202, "quand": "2026-12-01T14:53:53Z", "run": 111}
+{"acte": "creer", "actif": true, "campagne": "PREME", "desactivees": [], "meme_directive": true, "quand": "2026-12-01T14:54:00Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "creer", "actif": true, "campagne": "AUTRE", "desactivees": ["PREME"], "meme_directive": true, "quand": "2026-12-01T14:54:00Z", "star": "Autre", "token": "abcd1234"}
+{"acte": "activer", "campagne": "PREME", "desactivees": ["AUTRE"], "par": "operateur", "quand": "2026-12-01T14:54:00Z", "token": "70f120a8"}
+{"acte": "activer", "campagne": "AUTRE", "desactivees": ["PREME"], "par": "operateur", "quand": "2026-12-01T14:54:00Z", "token": "abcd1234"}
+{"acte": "creer", "actif": false, "campagne": "PREME", "desactivees": [], "meme_directive": true, "quand": "2026-12-01T14:54:00Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "creer", "actif": true, "campagne": "NOVA", "desactivees": ["PREME"], "meme_directive": false, "quand": "2026-12-01T14:54:00Z", "star": "Nova", "token": "aa11bb22"}
+{"acte": "creer", "actif": true, "campagne": "PREME2", "desactivees": [], "meme_directive": true, "quand": "2026-12-01T14:54:00Z", "star": "Preme2", "token": "cc33dd44"}
+{"acte": "creer", "actif": true, "campagne": "NOVA", "desactivees": [], "meme_directive": false, "quand": "2026-12-01T14:54:00Z", "star": "Nova", "token": "ee55ff66"}
 {"acte": "directive_prete", "campagne": "NOVA", "directive": "ARCHIVUM/campaign/directives/ee55ff66.json", "quand": "2026-12-01T14:54:00Z"}
-{"acte": "creer", "campagne": "PREME_202611", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T14:54:00Z"}
-{"acte": "creer", "campagne": "PREME_202612", "star": "Preme", "token": "062b820d", "meme_directive": true, "actif": true, "desactivees": ["PREME_202611"], "quand": "2026-12-01T14:54:00Z"}
-{"acte": "annule", "fregate": "siege", "run": 111, "campagne": "Aishah", "http": 202, "quand": "2026-12-01T14:54:01Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T14:54:02Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-12-01T14:54:02Z"}
-{"acte": "ouvrir_fregate", "fregate": "siege", "workflow": "murus_siege.yml", "campagne": "Preme", "token": "70f120a8", "quand": "2026-12-01T14:54:02Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T14:54:02Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-12-01T14:54:02Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T14:54:02Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-12-01T14:54:02Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T14:54:02Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-12-01T14:54:02Z"}
-{"acte": "ouvrir_fregate", "fregate": "look", "workflow": "murus_preview_1.yml", "campagne": "Preme", "token": "70f120a8", "quand": "2026-12-01T14:54:02Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T14:54:02Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-12-01T14:54:02Z"}
-{"acte": "ouvrir_fregate", "fregate": "postprod", "workflow": "murus_preview_2.yml", "campagne": "Preme", "token": "70f120a8", "quand": "2026-12-01T14:54:02Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T14:54:02Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-12-01T14:54:02Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T14:54:02Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-12-01T14:54:02Z"}
-{"acte": "ouvrir_fregate", "fregate": "siege", "workflow": "murus_siege.yml", "campagne": "Preme", "token": "70f120a8", "quand": "2026-12-01T14:54:02Z"}
+{"acte": "creer", "actif": true, "campagne": "PREME_202611", "desactivees": [], "meme_directive": true, "quand": "2026-12-01T14:54:00Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "creer", "actif": true, "campagne": "PREME_202612", "desactivees": ["PREME_202611"], "meme_directive": true, "quand": "2026-12-01T14:54:00Z", "star": "Preme", "token": "062b820d"}
+{"acte": "annule", "campagne": "Aishah", "fregate": "siege", "http": 202, "quand": "2026-12-01T14:54:01Z", "run": 111}
+{"acte": "creer", "actif": true, "campagne": "PREME", "desactivees": [], "meme_directive": true, "quand": "2026-12-01T14:54:02Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "activer", "campagne": "PREME", "desactivees": [], "par": "operateur", "quand": "2026-12-01T14:54:02Z", "token": "70f120a8"}
+{"acte": "ouvrir_fregate", "campagne": "Preme", "fregate": "siege", "quand": "2026-12-01T14:54:02Z", "token": "70f120a8", "workflow": "murus_siege.yml"}
+{"acte": "ouvrir_fregate", "campagne": "Preme", "fregate": "look", "quand": "2026-12-01T14:54:02Z", "token": "70f120a8", "workflow": "murus_preview_1.yml"}
+{"acte": "ouvrir_fregate", "campagne": "Preme", "fregate": "postprod", "quand": "2026-12-01T14:54:02Z", "token": "70f120a8", "workflow": "murus_preview_2.yml"}
 {"acte": "directive_prete", "campagne": "AISHAH_202611", "directive": "ARCHIVUM/campaign/directives/d3957c6b.json", "quand": "2026-12-01T14:58:13Z"}
-{"acte": "supprime", "campagne": "AISHAH_202611", "token": "d3957c6b", "par": "operateur", "emporte": ["directive d3957c6b.json", "verdicts de AISHAH_202611"], "quand": "2026-12-01T15:29:54Z"}
-{"acte": "creer", "campagne": "AISHA_02", "star": "aisha", "token": "5d07344f", "meme_directive": false, "actif": true, "desactivees": [], "quand": "2026-12-01T15:31:56Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T15:41:37Z"}
-{"acte": "creer", "campagne": "AUTRE", "star": "Autre", "token": "abcd1234", "meme_directive": true, "actif": true, "desactivees": ["PREME"], "quand": "2026-12-01T15:41:37Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": ["AUTRE"], "quand": "2026-12-01T15:41:37Z"}
-{"acte": "activer", "campagne": "AUTRE", "token": "abcd1234", "par": "operateur", "desactivees": ["PREME"], "quand": "2026-12-01T15:41:37Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T15:41:37Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": false, "desactivees": [], "quand": "2026-12-01T15:41:37Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T15:41:37Z"}
-{"acte": "creer", "campagne": "NOVA", "star": "Nova", "token": "aa11bb22", "meme_directive": false, "actif": true, "desactivees": ["PREME"], "quand": "2026-12-01T15:41:37Z"}
-{"acte": "creer", "campagne": "PREME2", "star": "Preme2", "token": "cc33dd44", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T15:41:37Z"}
-{"acte": "creer", "campagne": "NOVA", "star": "Nova", "token": "ee55ff66", "meme_directive": false, "actif": true, "desactivees": [], "quand": "2026-12-01T15:41:37Z"}
+{"acte": "supprime", "campagne": "AISHAH_202611", "emporte": ["directive d3957c6b.json", "verdicts de AISHAH_202611"], "par": "operateur", "quand": "2026-12-01T15:29:54Z", "token": "d3957c6b"}
+{"acte": "creer", "actif": true, "campagne": "AISHA_02", "desactivees": [], "meme_directive": false, "quand": "2026-12-01T15:31:56Z", "star": "aisha", "token": "5d07344f"}
+{"acte": "creer", "actif": true, "campagne": "PREME", "desactivees": [], "meme_directive": true, "quand": "2026-12-01T15:41:37Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "creer", "actif": true, "campagne": "AUTRE", "desactivees": ["PREME"], "meme_directive": true, "quand": "2026-12-01T15:41:37Z", "star": "Autre", "token": "abcd1234"}
+{"acte": "activer", "campagne": "PREME", "desactivees": ["AUTRE"], "par": "operateur", "quand": "2026-12-01T15:41:37Z", "token": "70f120a8"}
+{"acte": "activer", "campagne": "AUTRE", "desactivees": ["PREME"], "par": "operateur", "quand": "2026-12-01T15:41:37Z", "token": "abcd1234"}
+{"acte": "creer", "actif": false, "campagne": "PREME", "desactivees": [], "meme_directive": true, "quand": "2026-12-01T15:41:37Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "creer", "actif": true, "campagne": "NOVA", "desactivees": ["PREME"], "meme_directive": false, "quand": "2026-12-01T15:41:37Z", "star": "Nova", "token": "aa11bb22"}
+{"acte": "creer", "actif": true, "campagne": "PREME2", "desactivees": [], "meme_directive": true, "quand": "2026-12-01T15:41:37Z", "star": "Preme2", "token": "cc33dd44"}
+{"acte": "creer", "actif": true, "campagne": "NOVA", "desactivees": [], "meme_directive": false, "quand": "2026-12-01T15:41:37Z", "star": "Nova", "token": "ee55ff66"}
 {"acte": "directive_prete", "campagne": "NOVA", "directive": "ARCHIVUM/campaign/directives/ee55ff66.json", "quand": "2026-12-01T15:41:37Z"}
-{"acte": "creer", "campagne": "PREME_202611", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T15:41:37Z"}
-{"acte": "creer", "campagne": "PREME_202612", "star": "Preme", "token": "a71831ab", "meme_directive": true, "actif": true, "desactivees": ["PREME_202611"], "quand": "2026-12-01T15:41:37Z"}
+{"acte": "creer", "actif": true, "campagne": "PREME_202611", "desactivees": [], "meme_directive": true, "quand": "2026-12-01T15:41:37Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "creer", "actif": true, "campagne": "PREME_202612", "desactivees": ["PREME_202611"], "meme_directive": true, "quand": "2026-12-01T15:41:37Z", "star": "Preme", "token": "a71831ab"}
 {"acte": "directive_prete", "campagne": "AISHA_02", "directive": "ARCHIVUM/campaign/directives/5d07344f.json", "quand": "2026-12-01T15:41:43Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T15:41:44Z"}
-{"acte": "creer", "campagne": "AUTRE", "star": "Autre", "token": "abcd1234", "meme_directive": true, "actif": true, "desactivees": ["PREME"], "quand": "2026-12-01T15:41:44Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": ["AUTRE"], "quand": "2026-12-01T15:41:44Z"}
-{"acte": "activer", "campagne": "AUTRE", "token": "abcd1234", "par": "operateur", "desactivees": ["PREME"], "quand": "2026-12-01T15:41:44Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T15:41:44Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": false, "desactivees": [], "quand": "2026-12-01T15:41:44Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T15:41:44Z"}
-{"acte": "creer", "campagne": "NOVA", "star": "Nova", "token": "aa11bb22", "meme_directive": false, "actif": true, "desactivees": ["PREME"], "quand": "2026-12-01T15:41:44Z"}
-{"acte": "creer", "campagne": "PREME2", "star": "Preme2", "token": "cc33dd44", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T15:41:44Z"}
-{"acte": "creer", "campagne": "NOVA", "star": "Nova", "token": "ee55ff66", "meme_directive": false, "actif": true, "desactivees": [], "quand": "2026-12-01T15:41:44Z"}
+{"acte": "creer", "actif": true, "campagne": "PREME", "desactivees": [], "meme_directive": true, "quand": "2026-12-01T15:41:44Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "creer", "actif": true, "campagne": "AUTRE", "desactivees": ["PREME"], "meme_directive": true, "quand": "2026-12-01T15:41:44Z", "star": "Autre", "token": "abcd1234"}
+{"acte": "activer", "campagne": "PREME", "desactivees": ["AUTRE"], "par": "operateur", "quand": "2026-12-01T15:41:44Z", "token": "70f120a8"}
+{"acte": "activer", "campagne": "AUTRE", "desactivees": ["PREME"], "par": "operateur", "quand": "2026-12-01T15:41:44Z", "token": "abcd1234"}
+{"acte": "creer", "actif": false, "campagne": "PREME", "desactivees": [], "meme_directive": true, "quand": "2026-12-01T15:41:44Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "creer", "actif": true, "campagne": "NOVA", "desactivees": ["PREME"], "meme_directive": false, "quand": "2026-12-01T15:41:44Z", "star": "Nova", "token": "aa11bb22"}
+{"acte": "creer", "actif": true, "campagne": "PREME2", "desactivees": [], "meme_directive": true, "quand": "2026-12-01T15:41:44Z", "star": "Preme2", "token": "cc33dd44"}
+{"acte": "creer", "actif": true, "campagne": "NOVA", "desactivees": [], "meme_directive": false, "quand": "2026-12-01T15:41:44Z", "star": "Nova", "token": "ee55ff66"}
 {"acte": "directive_prete", "campagne": "NOVA", "directive": "ARCHIVUM/campaign/directives/ee55ff66.json", "quand": "2026-12-01T15:41:44Z"}
-{"acte": "creer", "campagne": "PREME_202611", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T15:41:44Z"}
-{"acte": "creer", "campagne": "PREME_202612", "star": "Preme", "token": "35a12488", "meme_directive": true, "actif": true, "desactivees": ["PREME_202611"], "quand": "2026-12-01T15:41:44Z"}
-{"acte": "annule", "fregate": "siege", "run": 111, "campagne": "aisha", "http": 202, "quand": "2026-12-01T15:41:45Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T15:41:46Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-12-01T15:41:46Z"}
-{"acte": "ouvrir_fregate", "fregate": "siege", "workflow": "murus_siege.yml", "campagne": "Preme", "token": "70f120a8", "quand": "2026-12-01T15:41:46Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T15:41:46Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-12-01T15:41:46Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T15:41:46Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-12-01T15:41:46Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T15:41:46Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-12-01T15:41:46Z"}
-{"acte": "ouvrir_fregate", "fregate": "look", "workflow": "murus_preview_1.yml", "campagne": "Preme", "token": "70f120a8", "quand": "2026-12-01T15:41:46Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T15:41:46Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-12-01T15:41:46Z"}
-{"acte": "ouvrir_fregate", "fregate": "postprod", "workflow": "murus_preview_2.yml", "campagne": "Preme", "token": "70f120a8", "quand": "2026-12-01T15:41:46Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T15:41:46Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-12-01T15:41:46Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T15:41:46Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-12-01T15:41:46Z"}
-{"acte": "ouvrir_fregate", "fregate": "siege", "workflow": "murus_siege.yml", "campagne": "Preme", "token": "70f120a8", "quand": "2026-12-01T15:41:47Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T15:42:01Z"}
-{"acte": "creer", "campagne": "AUTRE", "star": "Autre", "token": "abcd1234", "meme_directive": true, "actif": true, "desactivees": ["PREME"], "quand": "2026-12-01T15:42:01Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": ["AUTRE"], "quand": "2026-12-01T15:42:01Z"}
-{"acte": "activer", "campagne": "AUTRE", "token": "abcd1234", "par": "operateur", "desactivees": ["PREME"], "quand": "2026-12-01T15:42:01Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T15:42:01Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": false, "desactivees": [], "quand": "2026-12-01T15:42:01Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T15:42:01Z"}
-{"acte": "creer", "campagne": "NOVA", "star": "Nova", "token": "aa11bb22", "meme_directive": false, "actif": true, "desactivees": ["PREME"], "quand": "2026-12-01T15:42:01Z"}
-{"acte": "creer", "campagne": "PREME2", "star": "Preme2", "token": "cc33dd44", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T15:42:02Z"}
-{"acte": "creer", "campagne": "NOVA", "star": "Nova", "token": "ee55ff66", "meme_directive": false, "actif": true, "desactivees": [], "quand": "2026-12-01T15:42:02Z"}
+{"acte": "creer", "actif": true, "campagne": "PREME_202611", "desactivees": [], "meme_directive": true, "quand": "2026-12-01T15:41:44Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "creer", "actif": true, "campagne": "PREME_202612", "desactivees": ["PREME_202611"], "meme_directive": true, "quand": "2026-12-01T15:41:44Z", "star": "Preme", "token": "35a12488"}
+{"acte": "annule", "campagne": "aisha", "fregate": "siege", "http": 202, "quand": "2026-12-01T15:41:45Z", "run": 111}
+{"acte": "creer", "actif": true, "campagne": "PREME", "desactivees": [], "meme_directive": true, "quand": "2026-12-01T15:41:46Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "activer", "campagne": "PREME", "desactivees": [], "par": "operateur", "quand": "2026-12-01T15:41:46Z", "token": "70f120a8"}
+{"acte": "ouvrir_fregate", "campagne": "Preme", "fregate": "siege", "quand": "2026-12-01T15:41:46Z", "token": "70f120a8", "workflow": "murus_siege.yml"}
+{"acte": "ouvrir_fregate", "campagne": "Preme", "fregate": "look", "quand": "2026-12-01T15:41:46Z", "token": "70f120a8", "workflow": "murus_preview_1.yml"}
+{"acte": "ouvrir_fregate", "campagne": "Preme", "fregate": "postprod", "quand": "2026-12-01T15:41:46Z", "token": "70f120a8", "workflow": "murus_preview_2.yml"}
+{"acte": "ouvrir_fregate", "campagne": "Preme", "fregate": "siege", "quand": "2026-12-01T15:41:47Z", "token": "70f120a8", "workflow": "murus_siege.yml"}
+{"acte": "creer", "actif": true, "campagne": "PREME", "desactivees": [], "meme_directive": true, "quand": "2026-12-01T15:42:01Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "creer", "actif": true, "campagne": "AUTRE", "desactivees": ["PREME"], "meme_directive": true, "quand": "2026-12-01T15:42:01Z", "star": "Autre", "token": "abcd1234"}
+{"acte": "activer", "campagne": "PREME", "desactivees": ["AUTRE"], "par": "operateur", "quand": "2026-12-01T15:42:01Z", "token": "70f120a8"}
+{"acte": "activer", "campagne": "AUTRE", "desactivees": ["PREME"], "par": "operateur", "quand": "2026-12-01T15:42:01Z", "token": "abcd1234"}
+{"acte": "creer", "actif": false, "campagne": "PREME", "desactivees": [], "meme_directive": true, "quand": "2026-12-01T15:42:01Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "creer", "actif": true, "campagne": "NOVA", "desactivees": ["PREME"], "meme_directive": false, "quand": "2026-12-01T15:42:01Z", "star": "Nova", "token": "aa11bb22"}
+{"acte": "creer", "actif": true, "campagne": "PREME2", "desactivees": [], "meme_directive": true, "quand": "2026-12-01T15:42:02Z", "star": "Preme2", "token": "cc33dd44"}
+{"acte": "creer", "actif": true, "campagne": "NOVA", "desactivees": [], "meme_directive": false, "quand": "2026-12-01T15:42:02Z", "star": "Nova", "token": "ee55ff66"}
 {"acte": "directive_prete", "campagne": "NOVA", "directive": "ARCHIVUM/campaign/directives/ee55ff66.json", "quand": "2026-12-01T15:42:02Z"}
-{"acte": "creer", "campagne": "PREME_202611", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T15:42:02Z"}
-{"acte": "creer", "campagne": "PREME_202612", "star": "Preme", "token": "527426f4", "meme_directive": true, "actif": true, "desactivees": ["PREME_202611"], "quand": "2026-12-01T15:42:02Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T15:42:02Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-12-01T15:42:02Z"}
-{"acte": "ouvrir_fregate", "fregate": "siege", "workflow": "murus_siege.yml", "campagne": "Preme", "token": "70f120a8", "quand": "2026-12-01T15:42:02Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T15:42:02Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-12-01T15:42:02Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T15:42:02Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-12-01T15:42:02Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T15:42:02Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-12-01T15:42:02Z"}
-{"acte": "ouvrir_fregate", "fregate": "look", "workflow": "murus_preview_1.yml", "campagne": "Preme", "token": "70f120a8", "quand": "2026-12-01T15:42:02Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T15:42:02Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-12-01T15:42:02Z"}
-{"acte": "ouvrir_fregate", "fregate": "postprod", "workflow": "murus_preview_2.yml", "campagne": "Preme", "token": "70f120a8", "quand": "2026-12-01T15:42:02Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T15:42:02Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-12-01T15:42:02Z"}
-{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T15:42:02Z"}
-{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-12-01T15:42:02Z"}
-{"acte": "ouvrir_fregate", "fregate": "siege", "workflow": "murus_siege.yml", "campagne": "Preme", "token": "70f120a8", "quand": "2026-12-01T15:42:02Z"}
-{"acte": "annule", "fregate": "siege", "run": 111, "campagne": "aisha", "http": 202, "quand": "2026-12-01T15:42:02Z"}
-{"acte": "ouvrir_fregate", "fregate": "siege", "workflow": "murus_siege.yml", "campagne": "aisha", "token": "5d07344f", "quand": "2026-12-01T15:56:06Z"}
+{"acte": "creer", "actif": true, "campagne": "PREME_202611", "desactivees": [], "meme_directive": true, "quand": "2026-12-01T15:42:02Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "creer", "actif": true, "campagne": "PREME_202612", "desactivees": ["PREME_202611"], "meme_directive": true, "quand": "2026-12-01T15:42:02Z", "star": "Preme", "token": "527426f4"}
+{"acte": "creer", "actif": true, "campagne": "PREME", "desactivees": [], "meme_directive": true, "quand": "2026-12-01T15:42:02Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "activer", "campagne": "PREME", "desactivees": [], "par": "operateur", "quand": "2026-12-01T15:42:02Z", "token": "70f120a8"}
+{"acte": "ouvrir_fregate", "campagne": "Preme", "fregate": "siege", "quand": "2026-12-01T15:42:02Z", "token": "70f120a8", "workflow": "murus_siege.yml"}
+{"acte": "ouvrir_fregate", "campagne": "Preme", "fregate": "look", "quand": "2026-12-01T15:42:02Z", "token": "70f120a8", "workflow": "murus_preview_1.yml"}
+{"acte": "ouvrir_fregate", "campagne": "Preme", "fregate": "postprod", "quand": "2026-12-01T15:42:02Z", "token": "70f120a8", "workflow": "murus_preview_2.yml"}
+{"acte": "annule", "campagne": "aisha", "fregate": "siege", "http": 202, "quand": "2026-12-01T15:42:02Z", "run": 111}
+{"acte": "ouvrir_fregate", "campagne": "aisha", "fregate": "siege", "quand": "2026-12-01T15:56:06Z", "token": "5d07344f", "workflow": "murus_siege.yml"}
+{"acte": "creer", "actif": true, "campagne": "PREME", "desactivees": [], "meme_directive": true, "quand": "2026-12-01T14:57:00Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "creer", "actif": true, "campagne": "AUTRE", "desactivees": ["PREME"], "meme_directive": true, "quand": "2026-12-01T14:57:00Z", "star": "Autre", "token": "abcd1234"}
+{"acte": "activer", "campagne": "PREME", "desactivees": ["AUTRE"], "par": "operateur", "quand": "2026-12-01T14:57:00Z", "token": "70f120a8"}
+{"acte": "activer", "campagne": "AUTRE", "desactivees": ["PREME"], "par": "operateur", "quand": "2026-12-01T14:57:00Z", "token": "abcd1234"}
+{"acte": "creer", "actif": false, "campagne": "PREME", "desactivees": [], "meme_directive": true, "quand": "2026-12-01T14:57:00Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "creer", "actif": true, "campagne": "NOVA", "desactivees": ["PREME"], "meme_directive": false, "quand": "2026-12-01T14:57:00Z", "star": "Nova", "token": "aa11bb22"}
+{"acte": "creer", "actif": true, "campagne": "PREME2", "desactivees": [], "meme_directive": true, "quand": "2026-12-01T14:57:00Z", "star": "Preme2", "token": "cc33dd44"}
+{"acte": "creer", "actif": true, "campagne": "NOVA", "desactivees": [], "meme_directive": false, "quand": "2026-12-01T14:57:00Z", "star": "Nova", "token": "ee55ff66"}
+{"acte": "directive_prete", "campagne": "NOVA", "directive": "ARCHIVUM/campaign/directives/ee55ff66.json", "quand": "2026-12-01T14:57:00Z"}
+{"acte": "creer", "actif": true, "campagne": "PREME_202611", "desactivees": [], "meme_directive": true, "quand": "2026-12-01T14:57:00Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "creer", "actif": true, "campagne": "PREME_202612", "desactivees": ["PREME_202611"], "meme_directive": true, "quand": "2026-12-01T14:57:00Z", "star": "Preme", "token": "f6a7985a"}
+{"acte": "creer", "actif": true, "campagne": "PREME", "desactivees": [], "meme_directive": true, "quand": "2026-12-01T14:57:19Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "creer", "actif": true, "campagne": "AUTRE", "desactivees": ["PREME"], "meme_directive": true, "quand": "2026-12-01T14:57:19Z", "star": "Autre", "token": "abcd1234"}
+{"acte": "activer", "campagne": "PREME", "desactivees": ["AUTRE"], "par": "operateur", "quand": "2026-12-01T14:57:19Z", "token": "70f120a8"}
+{"acte": "activer", "campagne": "AUTRE", "desactivees": ["PREME"], "par": "operateur", "quand": "2026-12-01T14:57:19Z", "token": "abcd1234"}
+{"acte": "creer", "actif": false, "campagne": "PREME", "desactivees": [], "meme_directive": true, "quand": "2026-12-01T14:57:19Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "creer", "actif": true, "campagne": "NOVA", "desactivees": ["PREME"], "meme_directive": false, "quand": "2026-12-01T14:57:19Z", "star": "Nova", "token": "aa11bb22"}
+{"acte": "creer", "actif": true, "campagne": "PREME2", "desactivees": [], "meme_directive": true, "quand": "2026-12-01T14:57:19Z", "star": "Preme2", "token": "cc33dd44"}
+{"acte": "creer", "actif": true, "campagne": "NOVA", "desactivees": [], "meme_directive": false, "quand": "2026-12-01T14:57:19Z", "star": "Nova", "token": "ee55ff66"}
+{"acte": "directive_prete", "campagne": "NOVA", "directive": "ARCHIVUM/campaign/directives/ee55ff66.json", "quand": "2026-12-01T14:57:19Z"}
+{"acte": "creer", "actif": true, "campagne": "PREME_202611", "desactivees": [], "meme_directive": true, "quand": "2026-12-01T14:57:19Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "creer", "actif": true, "campagne": "PREME_202612", "desactivees": ["PREME_202611"], "meme_directive": true, "quand": "2026-12-01T14:57:19Z", "star": "Preme", "token": "73d469a9"}
+{"acte": "annule", "campagne": "Aishah", "fregate": "siege", "http": 202, "quand": "2026-12-01T14:57:20Z", "run": 111}
+{"acte": "creer", "actif": true, "campagne": "PREME", "desactivees": [], "meme_directive": true, "quand": "2026-12-01T14:57:21Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "activer", "campagne": "PREME", "desactivees": [], "par": "operateur", "quand": "2026-12-01T14:57:21Z", "token": "70f120a8"}
+{"acte": "ouvrir_fregate", "campagne": "Preme", "fregate": "siege", "quand": "2026-12-01T14:57:21Z", "token": "70f120a8", "workflow": "murus_siege.yml"}
+{"acte": "ouvrir_fregate", "campagne": "Preme", "fregate": "look", "quand": "2026-12-01T14:57:22Z", "token": "70f120a8", "workflow": "murus_preview_1.yml"}
+{"acte": "creer", "actif": true, "campagne": "PREME", "desactivees": [], "meme_directive": true, "quand": "2026-12-01T14:57:22Z", "star": "Preme", "token": "70f120a8"}
+{"acte": "activer", "campagne": "PREME", "desactivees": [], "par": "operateur", "quand": "2026-12-01T14:57:22Z", "token": "70f120a8"}
+{"acte": "ouvrir_fregate", "campagne": "Preme", "fregate": "postprod", "quand": "2026-12-01T14:57:22Z", "token": "70f120a8", "workflow": "murus_preview_2.yml"}
+{"acte": "ouvrir_fregate", "campagne": "Preme", "fregate": "siege", "quand": "2026-12-01T14:57:22Z", "token": "70f120a8", "workflow": "murus_siege.yml"}
+{"acte": "directive_prete", "campagne": "AISHAH_202611", "directive": "ARCHIVUM/campaign/directives/d3957c6b.json", "quand": "2026-12-01T14:57:36Z"}
