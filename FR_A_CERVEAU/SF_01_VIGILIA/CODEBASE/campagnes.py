@@ -311,6 +311,14 @@ def supprimer(reference, token, phrase, par="operateur", etat=None, supprimer_fi
             chemin_v.write_text("".join(l + chr(10) for l in gardees), encoding="utf-8")
             emporte.append("verdicts de %s" % nom)
 
+    # le brouillon d'une campagne supprimee n'a plus de sens : il validerait une
+    # campagne qui n'existe plus
+    if supprimer_fichiers and c.get("token"):
+        b = RACINE / "ARCHIVUM" / "campaign" / ("brouillon_%s.json" % c["token"])
+        if b.exists():
+            b.unlink()
+            emporte.append("brouillon de lecture")
+
     del d["campagnes"][nom]
     if d.get("actif") == nom:
         d["actif"] = None
