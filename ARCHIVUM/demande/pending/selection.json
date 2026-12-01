@@ -1,10 +1,10 @@
 {
   "cle": "selection",
-  "question": "Tu as demande 15 clips, la VOD n'en fournit que 9 qui remplissent les conditions. Valides-tu ces 9, sans remplissage ?",
+  "question": "Tu as demande 15 clips, la VOD n'en fournit que 8 qui remplissent les conditions. Valides-tu ces 8, sans remplissage ?",
   "pourquoi": "M1 propose, l'operateur decide : rien n'est rendu avant validation. Aucun clip de remplissage n'est ajoute pour atteindre le chiffre demande.",
   "attendu": "{\"selection_approved\": true} (ou false + \"selection_note\")",
   "plafond": null,
-  "posee_le": "2026-11-22T06:37:53Z",
+  "posee_le": "2026-12-01T20:20:43Z",
   "reponse_dans": "ARCHIVUM/demande/answers.json",
   "forme": {
     "answers": {
@@ -12,82 +12,74 @@
     }
   },
   "payload": {
-    "vod": "https://www.twitch.tv/videos/2909800627",
+    "vod": "https://twitch.tv/videos/2938920024",
     "nb_demande": 15,
-    "nb_retenu": 9,
-    "manque": 6,
+    "nb_retenu": 8,
+    "manque": 7,
     "clips": [
       {
         "id": "A01",
-        "start": 1376.2,
-        "end": 1406.2,
-        "force": 8,
-        "text": "Probably, like, I don't know, 30, 45 minutes. Anybody from New York? Yeah. That's deep in Brooklyn. How are we? See, I have to find it. That's why I never make it. It's hard. It's hard. You're from? I used to live in Brownsville. Yeah. I'm from Toronto. Where are you from? From Harlem. From Harlem. Morning race. Nice. Are you coming with us today, too, for this? Yeah. Amazing. Growing up over here",
-        "overlay_propose": "us today too"
+        "start": 699.6,
+        "end": 729.6,
+        "force": 16,
+        "text": "15 yeah when what i was sleeping probably like 18 17 18 between 17 to 19 hours now so that's a lot of fucking hours that they could have went far or just hit it in a garage dta style like i really don't know and i really am curious is was it the same person that yeah um i wonder if that's connected in any way or it has to be",
+        "overlay_propose": "really am curious"
       },
       {
         "id": "A02",
-        "start": 709.1,
-        "end": 739.1,
-        "force": 7,
-        "text": "his family is the biggest art collector in the world. So they got like $500 million art piece all throughout the house. She decided to turn the phone off. Right? Right. So y'all ain't the police. That would be good. Ha, ha, ha. Yeah. It's cracking. Suck with them guys, man. It's like they're like, just keep yourself in front of you. Yeah. Exactly what they got to look like. Yeah, bro, pleasure. Ye",
-        "overlay_propose": "500 million art piece"
+        "start": 3003.5,
+        "end": 3033.5,
+        "force": 16,
+        "text": "5 ,000 now and then I'll tell you the location. 5 ,000 now in Bitcoin, by the way. Are you fucking serious? I learned after the SU scam never to send money in Bitcoin. What's the reward? Where did that go? It does suck to please her her, no help. help Big amount of bounty what I was offering was $10 ,000 if",
+        "overlay_propose": "su scam never"
       },
       {
         "id": "A03",
-        "start": 1727.5,
-        "end": 1757.5,
-        "force": 5,
-        "text": "and we gave a truck load in 16-year-olds before you do that. When you do that? When you do that? I'll do it all year. We'd love to get ready for a whole big truck of drugs. Hey, here. Yeah. It's about the big truck of crazy. That crystallism. That crystallism. Yeah. Shit. Yeah, well I do want them in Memphis every year. Got me in the door there. Pop out, man. Yeah, I'm there. Pop out. That's what ",
-        "overlay_propose": "16 year olds before"
+        "start": 3617.8,
+        "end": 3647.8,
+        "force": 13,
+        "text": "to 55 minutes after I left like an hour 15 to 20 minutes y 'all can get your times right was it was it 15 minutes or an hour? It was an hour, okay Yeah, help me out anyone with big brains in the chat Did it look like they were were? giving, stealing it for a Joyride fun? Or, I don't know, I feel like the intention is important for finding out who, like you know whenever you watch crime shows and t",
+        "overlay_propose": "55 minutes after"
       },
       {
         "id": "A04",
-        "start": 1296.0,
-        "end": 1326.0,
-        "force": 4,
-        "text": "You said that was my great 7-8. Love. Love. Love. Love. Love. Yeah, yeah, yeah. This is flicking on that shit go crazy. What's up, y'all? What's up, y'all? What's up, y'all? What's up, y'all? What's up, y'all? What's up, y'all? Introduce y'all, man. What's up, y'all? What's up, y'all? Oh, man, shout out Pathfinder. What's up, man? Let's get the subs going. Shout out, Pathfinder, man. Joe Mike in h",
-        "overlay_propose": "give back today"
+        "start": 3033.9,
+        "end": 3063.9,
+        "force": 10,
+        "text": "you help me find my card $10 ,000. No questions asked I don't care. Just tell me where the fuck it is Can people stop saying they spotted it? Yeah, can you know when you actually? Haven't because people just say spotted and then they don't are not saying anything after like what's the point of that? No, bro Is that entertaining for you guys? Is it like actually fun to just type that and ridicule m",
+        "overlay_propose": "actually haven't because people"
       },
       {
         "id": "A05",
-        "start": 1587.5,
-        "end": 1617.5,
-        "force": 4,
-        "text": "Next 24 hours we challenge everybody to one random act of kindness. We're gonna do some right now. Let's hopefully get inspired. Dr. I'm using the chat. I'm ready to rock. Come on, man. Yeah, see, I like this, man. They fucking with it. They fucking with it, man. We can get on stream and do funny shit all day long. Show some ass shaking all day long. But this is different. This is different. This ",
-        "overlay_propose": "day long show some"
+        "start": 4461.8,
+        "end": 4491.8,
+        "force": 8,
+        "text": "17 18 hours It's realistic you're saying okay, but like for everyone's saying because I've had so many will say it's in different states Why am I getting multiple messages that they've seen it? I've had multiple messages of people saying they've seen it in the same area So, what do you think we should do my cosmetic plate says I issue Sophie, it's like",
+        "overlay_propose": "everyone's saying because i've"
       },
       {
         "id": "A06",
-        "start": 1623.7,
-        "end": 1653.7,
-        "force": 4,
-        "text": "Marcus Brown 23. Twizzy Tezo. Cup of Perp. Chat with the word, man. Fuck, you look good, Tristan. This is the type of listening. Tristan's great. It's been my homeboy. He was a kid before he made it to the league. I'll tell you a story about Tristan. We were in the club one time. You made me so happy. Hold it up to get your club. Oh, man. He was like, yeah. I'm going to 2021. And I was like, are y",
-        "overlay_propose": "nba i'm never forget"
+        "start": 300.5,
+        "end": 330.5,
+        "force": 2,
+        "text": "is on that specific car I would hope with how expensive it is it would be good but nothing's showing up I see cops everywhere I know but like but honestly even my citizen app has been going crazy there's been so much crime these past few days it's because of GTA I genuinely not even trolling I do feel like it is because of GTA and everyone is here because old vice city GTA but like",
+        "overlay_propose": "few days it's because"
       },
       {
         "id": "A07",
-        "start": 294.0,
-        "end": 324.0,
-        "force": 1,
-        "text": "How's your day going? Something so small that I could change someone's day, life Because you don't know what we're going through, right? So whenever I walk by a stranger I always feel like How's it going? Even though you're like Hey, what's up? Like you said You'll see and feel heard Those small things matter Like, you know, in the sports reference Like a game of inches, right? Those little things",
-        "overlay_propose": "change someone's day life"
+        "start": 346.5,
+        "end": 376.5,
+        "force": 2,
+        "text": "showing off your never ends well I just feel like I oh I'm very like precautious and safe and I locked everything I maybe the garage door lock was like I don't know I wish they would send me the footage but maybe it wasn't like a hard one to break into it was one of those like pin pad electric ones so I don't know how that works as far as breaking in but we locked both the garage door and the fron",
+        "overlay_propose": "never ends well"
       },
       {
         "id": "A08",
-        "start": 381.0,
-        "end": 411.0,
-        "force": 1,
-        "text": "Nothing else matters Hard What's your mom's name? Andrea Brooks Andrea Andrea Andrea What's the biggest lesson you learned from Andrea? Oh If she was listening right now, what do you think she was? She always told me Manors takes you all the way, right? You know, should you make it so she had like broken English Yeah But she's like, if you have manners Yeah People will take their last shirt off th",
-        "overlay_propose": "nothing else matters hard"
-      },
-      {
-        "id": "A09",
-        "start": 422.1,
-        "end": 452.1,
-        "force": 1,
-        "text": "Do you like going to work with this person every day? Yes That's beautiful, man. Thank you for sharing that, too. I really appreciate it. Very good. Yeah I thought that was me. What's up, Ben? He's alive. What's up, big dog? How are you? I don't know. What's up, Bryce? You made me too fucking weird. Get to see me.",
-        "overlay_propose": "day yes that's beautiful"
+        "start": 1762.5,
+        "end": 1792.5,
+        "force": 2,
+        "text": "really were not giving a fuck yesterday. Last night. My eyes are twitching. Is the light too bright? I can turn it off. No I'm twitching because I'm thinking about the fucking cops. Dealing with them. They're just useless. Miss Mommy K called the cops again. I've called them a few times today to ask for any updates and they're like oh we don't have any updates right now. We haven't found anything.",
+        "overlay_propose": "fuck yesterday last night"
       }
     ]
   }
