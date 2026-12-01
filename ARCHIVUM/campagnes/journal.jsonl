@@ -687,3 +687,16 @@
 {"acte": "ouvrir_fregate", "campagne": "Preme", "fregate": "postprod", "quand": "2026-12-01T14:57:22Z", "token": "70f120a8", "workflow": "murus_preview_2.yml"}
 {"acte": "ouvrir_fregate", "campagne": "Preme", "fregate": "siege", "quand": "2026-12-01T14:57:22Z", "token": "70f120a8", "workflow": "murus_siege.yml"}
 {"acte": "directive_prete", "campagne": "AISHAH_202611", "directive": "ARCHIVUM/campaign/directives/d3957c6b.json", "quand": "2026-12-01T14:57:36Z"}
+{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T17:27:51Z"}
+{"acte": "creer", "campagne": "AUTRE", "star": "Autre", "token": "abcd1234", "meme_directive": true, "actif": true, "desactivees": ["PREME"], "quand": "2026-12-01T17:27:51Z"}
+{"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": ["AUTRE"], "quand": "2026-12-01T17:27:51Z"}
+{"acte": "activer", "campagne": "AUTRE", "token": "abcd1234", "par": "operateur", "desactivees": ["PREME"], "quand": "2026-12-01T17:27:51Z"}
+{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T17:27:51Z"}
+{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": false, "desactivees": [], "quand": "2026-12-01T17:27:51Z"}
+{"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T17:27:52Z"}
+{"acte": "creer", "campagne": "NOVA", "star": "Nova", "token": "aa11bb22", "meme_directive": false, "actif": true, "desactivees": ["PREME"], "quand": "2026-12-01T17:27:52Z"}
+{"acte": "creer", "campagne": "PREME2", "star": "Preme2", "token": "cc33dd44", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T17:27:52Z"}
+{"acte": "creer", "campagne": "NOVA", "star": "Nova", "token": "ee55ff66", "meme_directive": false, "actif": true, "desactivees": [], "quand": "2026-12-01T17:27:52Z"}
+{"acte": "directive_prete", "campagne": "NOVA", "directive": "ARCHIVUM/campaign/directives/ee55ff66.json", "quand": "2026-12-01T17:27:52Z"}
+{"acte": "creer", "campagne": "PREME_202611", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T17:27:52Z"}
+{"acte": "creer", "campagne": "PREME_202612", "star": "Preme", "token": "4bb27057", "meme_directive": true, "actif": true, "desactivees": ["PREME_202611"], "quand": "2026-12-01T17:27:52Z"}
