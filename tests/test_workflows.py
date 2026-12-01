@@ -140,6 +140,41 @@ def test_t109_le_siege_lit_la_branche_sur_laquelle_il_tourne():
         "une transcription vide doit echouer, pas dire success"
 
 
+def test_t115_tout_fichier_appele_par_un_workflow_existe():
+    """Un workflow qui appelle un fichier absent echoue en silence, et fait echouer
+    le travail qu'il devait annoncer.
+
+    Cause payee : `notifier.py` etait appele par le siege mais n'existait ni dans le
+    depot ni sur la branche (« can't open file », code 2). Les deux etapes de
+    notification tombaient donc, et le bot se taisait — exactement ce qu'il devait
+    empecher.
+    """
+    import re
+    manquants = []
+    for f in sorted(WORKFLOWS.glob("*.yml")):
+        texte = f.read_text(encoding="utf-8")
+        for trouve in re.finditer(r"python3?\s+([A-Za-z0-9_./-]+\.py)", texte):
+            chemin = trouve.group(1)
+            if (RACINE / chemin).exists():
+                continue
+            # un script peut etre appele depuis un autre dossier : on cherche le nom
+            if list(RACINE.rglob(Path(chemin).name)):
+                continue
+            manquants.append("%s <- %s" % (chemin, f.name))
+    assert not manquants, "fichier(s) appele(s) mais absent(s) :\n  " + "\n  ".join(manquants)
+
+
+def test_t116_les_notifications_ne_peuvent_pas_faire_echouer_un_run():
+    """notifier.py doit rendre 0 meme sans jeton : il annonce, il ne bloque pas."""
+    import subprocess
+    fichier = RACINE / "FR_A_CERVEAU/SF_09_NUNTIUS/CODEBASE/notifier.py"
+    environnement = {"PATH": "/usr/bin:/bin", "PYTHONIOENCODING": "utf-8"}
+    r = subprocess.run([sys.executable, str(fichier), "--msg", "test sans jeton"],
+                       capture_output=True, text=True, env=environnement, timeout=90)
+    assert r.returncode == 0, "un avertissement qui echoue est pire que le silence"
+    assert "Telegram non configure" in (r.stderr + r.stdout)
+
+
 def _main():
     echecs = 0
     for nom, fonction in sorted(globals().items()):
