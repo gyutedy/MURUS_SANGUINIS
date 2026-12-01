@@ -1,4 +1,4 @@
-# SIÈGE RÉEL / REAL SIEGE — 2026-12-01 20:20 UTC
+# SIÈGE RÉEL / REAL SIEGE — 2026-12-01 20:33 UTC
 
 Document bilingue (EXC-M8, `TRACKING/DOCTRINE_BILINGUE.md`) : EN = source de
 vérité machine, FR = traduction de compréhension.
@@ -19,7 +19,7 @@ vérité machine, FR = traduction de compréhension.
 [FAIL] M2B_COMPLIANCE : A02: negative PR : scam
 ```
 
-Traces : `2026-12-01T202044_nopack.json`
+Traces : `2026-12-01T203315_nopack.json`
 
 ## EN — M1 on real data
 
@@ -58,7 +58,7 @@ Filling this file = answering the gates. The code never invents a value.
 [FAIL] M2B_COMPLIANCE : A02: negative PR : scam
 ```
 
-Traces : `2026-12-01T202044_nopack.json`
+Traces : `2026-12-01T203315_nopack.json`
 
 ## FR — M1 sur données réelles
 
