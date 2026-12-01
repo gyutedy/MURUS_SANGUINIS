@@ -120,13 +120,44 @@ def dernier_runs(n=5):
 
 
 def cmd_etat(arguments, chat_id):
+    """L'etat doit parler du siege ACTUEL, jamais d'un reste du precedent.
+
+    Cause payee : `/etat` annoncait "Pack <token> — 9 assets signes" en lisant
+    REVIEW/pack_stage.json, sans dire de quelle campagne ni de quelle VOD. C'etait
+    le pack de PREME_202611 presente comme l'etat courant.
+    """
     lignes, mal = dernier_runs()
     if mal:
         return "Etat impossible : %s" % mal
-    pack = json.loads(PACK.read_text(encoding="utf-8")) if PACK.exists() else {}
-    entete = "Pack %s — %d assets signes" % (
-        pack.get("pack_token") or "?", len(pack.get("assets") or []))
-    return entete + "\n\n" + "\n".join(lignes)
+
+    import campagnes
+    import prochaine
+    active = campagnes.actif()
+    nom = campagnes.nom_de(active) if active else None
+    entete = []
+    if active:
+        entete.append("Campagne active : %s (token %s)" % (nom, active.get("token")))
+    else:
+        entete.append("Campagne active : AUCUNE")
+
+    if PACK.exists():
+        try:
+            pack = json.loads(PACK.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            pack = {}
+        etat_pack = prochaine.pack_de(active)
+        provenance = pack.get("campagne") or "sans campagne declaree"
+        vod = pack.get("vod") or "VOD inconnue"
+        if etat_pack == "present":
+            entete.append("Pack du siege ACTUEL : %d assets (token %s, %s)" % (
+                len(pack.get("assets") or []), pack.get("pack_token") or "?", vod))
+        else:
+            entete.append("Pack present : %d assets — mais il appartient a %s : "
+                          "il n'est PAS le siege actuel" % (
+                              len(pack.get("assets") or []), provenance))
+    else:
+        entete.append("Aucun pack de siege : le siege n'a pas encore abouti")
+    return "\n".join(entete) + "\n\n" + "\n".join(lignes)
 
 
 def cmd_clips(arguments, chat_id):

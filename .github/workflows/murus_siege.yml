@@ -10,7 +10,7 @@ name: MURUS — SIÈGE RÉEL (VOD opérateur)
 #   2. siege      — le moteur MARK1 est exécuté sur ce transcript. Les portes qui réclament
 #                   une déclaration d'opérateur lisent ARCHIVUM/campaign/operator_declarations.json.
 #                   Ce qui n'est pas déclaré n'est PAS inventé : la porte refuse, et le refus
-#                   est écrit dans TRACKING/SIEGE_PREME.md.
+#                   est écrit dans TRACKING/SIEGE_<CAMPAGNE>.md.
 #
 # Aucun secret requis pour l'instant (pas de Modal déployé : transcription CPU locale au runner).
 
@@ -567,7 +567,20 @@ jobs:
               "**non déclaré → porte refusée**",
               "toutes les déclarations sont fournies (valeurs d'exemple, EXC-M7)",
               "Compléter ce fichier = répondre aux portes. Aucune valeur n'est inventée par le code.")
-          Path("TRACKING/SIEGE_PREME.md").write_text("\n".join(out) + "\n", encoding="utf-8")
+          # le rapport porte le nom de la campagne ACTIVE : un fichier nomme
+          # PREME pour un siege AISHA_02, c'est l'ancien siege qui parle a ta place
+          reg = Path("REVIEW/campagnes.json")
+          nom_campagne = "SANS_CAMPAGNE"
+          if reg.exists():
+              try:
+                  registre = json.loads(reg.read_text(encoding="utf-8"))
+                  nom_campagne = registre.get("actif") or nom_campagne
+              except json.JSONDecodeError:
+                  pass
+          rapport = Path("TRACKING") / ("SIEGE_%s.md" % nom_campagne)
+          rapport.parent.mkdir(parents=True, exist_ok=True)
+          rapport.write_text("\n".join(out) + "\n", encoding="utf-8")
+          print("rapport de siege : %s" % rapport)
           print("\n".join(out))
           PYEOF
 
@@ -607,7 +620,7 @@ jobs:
         run: |
           git config user.name "MurusSiege"
           git config user.email "siege@murus.sanguinis"
-          git add TRACKING/SIEGE_PREME.md
+          git add TRACKING/SIEGE_*.md 2>/dev/null || true
           git add REVIEW/pack_stage.json || true
           if git diff --cached --quiet; then echo "rapport inchangé"; exit 0; fi
           git commit -m "[SIÈGE] rapport réel sur la VOD opérateur"
@@ -640,4 +653,4 @@ jobs:
         if: env.SIEGE_RC != '0'
         run: |
           echo "::warning::le moteur a refusé le siège (rc=$SIEGE_RC) — c'est une porte, pas un bug."
-          echo "Voir TRACKING/SIEGE_PREME.md pour le détail et les déclarations manquantes."
+          echo "Voir TRACKING/SIEGE_<CAMPAGNE>.md pour le détail et les déclarations manquantes."

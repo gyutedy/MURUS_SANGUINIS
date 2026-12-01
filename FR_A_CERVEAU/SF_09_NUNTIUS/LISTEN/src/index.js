@@ -148,7 +148,7 @@ export function analyser(update, autorises) {
     return {
       action: "repondre", chat_id: chatId, raison: "phrase_absente",
       texte: "Publication non declenchee. Ecris la phrase complete, tapee a la main :\n" +
-             "VALIDER PUBLICATION PREME A01",
+             "VALIDER PUBLICATION <CAMPAGNE> A01",
     };
   }
   return {

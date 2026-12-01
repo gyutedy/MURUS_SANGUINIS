@@ -184,7 +184,7 @@ def analyser(update, autorises):
         if nom == "publier" and not PHRASE_PUBLICATION.match(arguments.strip()):
             return {"action": "repondre", "chat_id": chat_id, "raison": "phrase_absente",
                     "texte": ("Publication non declenchee. Ecris la phrase complete, "
-                              "tapée a la main : VALIDER PUBLICATION PREME A01")}
+                              "tapée a la main : VALIDER PUBLICATION <CAMPAGNE> A01")}
 
     return {
         "action": "dispatch",

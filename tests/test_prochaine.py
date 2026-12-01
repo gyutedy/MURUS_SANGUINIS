@@ -16,6 +16,7 @@ sys.path.insert(0, str(RACINE / "FR_A_CERVEAU/SF_09_NUNTIUS/CODEBASE"))
 
 import campagnes  # noqa: E402
 import prochaine  # noqa: E402
+import nuntius  # noqa: E402
 import verdicts  # noqa: E402
 import watermark  # noqa: E402
 
@@ -287,6 +288,63 @@ def test_t110_un_pack_etranger_n_est_jamais_propose(tmp_path):
             chemin.unlink(missing_ok=True)
         else:
             chemin.write_text(sauvegarde, encoding="utf-8")
+
+
+def test_t111_l_etat_parle_du_siege_actuel_pas_du_precedent(tmp_path=None):
+    """`/etat` ne doit jamais presenter le pack d'une autre campagne comme l'etat.
+
+    Cause payee : il annoncait "Pack <token> — 9 assets signes" en lisant
+    REVIEW/pack_stage.json, sans campagne ni VOD. C'etait le pack de PREME_202611.
+    """
+    import json as _json
+    import nuntius
+    chemin = prochaine.RACINE / "REVIEW" / "pack_stage.json"
+    sauvegarde = chemin.read_text(encoding="utf-8") if chemin.exists() else None
+    ancien_runs = nuntius.dernier_runs
+    nuntius.dernier_runs = lambda n=5: (["(runs simules)"], None)
+    actif = campagnes.actif()
+    try:
+        chemin.parent.mkdir(parents=True, exist_ok=True)
+        # un pack SANS campagne : il ne doit pas etre presente comme l'etat
+        chemin.write_text(_json.dumps({"assets": [1, 2, 3], "pack_token": "70f120a8"}),
+                          encoding="utf-8")
+        texte = nuntius.cmd_etat("", 1)
+        assert "Campagne active" in texte, "l'etat doit nommer la campagne active"
+        assert "PAS le siege actuel" in texte, \
+            "un pack d'une autre campagne doit etre DESIGNE comme tel : %s" % texte[:200]
+        # le pack de la campagne active, lui, est annonce comme l'etat
+        if actif:
+            chemin.write_text(_json.dumps({"assets": [1], "campagne": "ACTIVE",
+                                           "token": actif.get("token"),
+                                           "vod": "https://twitch.tv/videos/1"}),
+                              encoding="utf-8")
+            texte = nuntius.cmd_etat("", 1)
+            assert "Pack du siege ACTUEL" in texte, texte[:200]
+            assert "videos/1" in texte, "l'etat doit citer la VOD du siege"
+    finally:
+        nuntius.dernier_runs = ancien_runs
+        if sauvegarde is None:
+            chemin.unlink(missing_ok=True)
+        else:
+            chemin.write_text(sauvegarde, encoding="utf-8")
+
+
+def test_t112_aucune_campagne_en_dur_dans_le_siege(tmp_path=None):
+    """Le rapport de siege et la phrase de publication ne nomment aucune campagne.
+
+    Un fichier SIEGE_PREME.md ecrit par un siege AISHA_02, c'est l'ancien siege qui
+    parle a la place du nouveau.
+    """
+    siege = (RACINE / ".github" / "workflows" / "murus_siege.yml").read_text(
+        encoding="utf-8")
+    assert "SIEGE_PREME" not in siege, "le rapport de siege nomme une campagne en dur"
+    assert "SIEGE_%s.md" in siege or "SIEGE_*" in siege, \
+        "le rapport doit porter le nom de la campagne active"
+    for f in (RACINE / "FR_A_CERVEAU/SF_09_NUNTIUS/LISTEN/parse.py",
+              RACINE / "FR_A_CERVEAU/SF_09_NUNTIUS/LISTEN/src/index.js"):
+        texte = f.read_text(encoding="utf-8")
+        assert "PUBLICATION PREME" not in texte, \
+            "%s nomme une campagne reelle dans la phrase de publication" % f.name
 
 
 if __name__ == "__main__":
