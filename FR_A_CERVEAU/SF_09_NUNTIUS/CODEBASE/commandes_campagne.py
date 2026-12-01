@@ -116,6 +116,22 @@ def repondre_campagne(arguments, source="telegram"):
                c.get("campaign_id") or "?", ", ".join(c.get("platforms") or []) or "-"))
 
 
+def _directive_courante():
+    """Le fichier de directive de la campagne ACTIVE.
+
+    Defaut corrige : tout bloc s'ecrivait dans la directive PARTAGEE
+    (`ARCHIVUM/campaign/campaign_directive.json`), celle de PREME_202611. Appliquer
+    le brief d'AISHAH_202611 aurait donc ecrase les regles de Preme. Une campagne
+    creee sans `dir` a SA directive (`meme_directive: false`) ; c'est elle qu'on ecrit.
+    """
+    c = campagnes.actif()
+    if not c:
+        return None
+    if c.get("meme_directive") is False and c.get("directive"):
+        return campagnes.RACINE / str(c["directive"])
+    return None
+
+
 def _chemin_brouillon():
     c = campagnes.actif()
     if not c:
@@ -153,7 +169,7 @@ def repondre_directive(arguments, source="telegram"):
         if brouillon:
             return ("Brouillon en attente (lecture de ton brief)." + NL +
                     lecteur_brief.resume_lisible(brouillon))
-        texte, manques = directives.resume()
+        texte, manques = directives.resume(directe=_directive_courante())
         return texte + NL + NL + "Rien n'est applique : envoie /directive suivi d'un bloc, "                "ou colle ton brief entier."
 
     # 0. raccourcis de lecture. `/brief` et `/bib` existent comme commandes, mais le
@@ -183,14 +199,15 @@ def repondre_directive(arguments, source="telegram"):
         if not brouillon:
             return "Aucun brouillon a appliquer. Colle ton brief, je le lirai d'abord."
         try:
-            jour = directives.appliquer(brouillon["bloc"], source=source)
+            jour = directives.appliquer(brouillon["bloc"], source=source,
+                                        directe=_directive_courante())
         except directives.Refus as e:
             return "REFUS : %s. Rien n'a ete applique." % e
         _chemin_brouillon().unlink()
         lignes = ["%d information(s) posee(s) depuis ton brief :" % len(jour)]
         for ligne in jour:
             lignes.append("  %s -> %s" % (ligne["cle"], ligne["valeur"]))
-        texte, manques = directives.resume()
+        texte, manques = directives.resume(directe=_directive_courante())
         lignes.extend(["", texte])
         return NL.join(lignes)
 
@@ -217,7 +234,8 @@ def repondre_directive(arguments, source="telegram"):
 
     # 2. un bloc cle: valeur s'applique directement
     try:
-        jour = directives.appliquer(bloc, source=source)
+        jour = directives.appliquer(bloc, source=source,
+                                    directe=_directive_courante())
     except directives.Refus as e:
         # 3. ca ressemble a un brief colle : on le LIT au lieu de refuser
         if len(bloc) > 150 or "#" in bloc or "- " in bloc:
@@ -226,6 +244,6 @@ def repondre_directive(arguments, source="telegram"):
     lignes = ["%d information(s) posee(s) :" % len(jour)]
     for ligne in jour:
         lignes.append("  %s -> %s" % (ligne["cle"], ligne["valeur"]))
-    texte, manques = directives.resume()
+    texte, manques = directives.resume(directe=_directive_courante())
     lignes.extend(["", texte])
     return NL.join(lignes)

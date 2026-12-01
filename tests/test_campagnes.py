@@ -365,6 +365,11 @@ def test_t96_lecture_illisible_refuse_sans_rien_ecrire(tmp_path):
         assert "aucun champ" in str(e)
 
 
+def _jeton_test():
+    import uuid
+    return "t" + uuid.uuid4().hex[:9]
+
+
 def test_t97_brouillon_puis_OK_puis_rien(tmp_path):
     """Colle le brief -> brouillon ; OK -> pose ; le brouillon disparait.
 
@@ -386,17 +391,20 @@ def test_t97_brouillon_puis_OK_puis_rien(tmp_path):
     vrai_lire = brief.lire
     brief.lire = lambda texte, **kw: vrai_lire(texte, reponses=str(rep))
     try:
-        campagnes.creer("AISHAH_202611", star="Aishah", token="b1b2b3b4",
+        jeton = _jeton_test()
+        campagnes.creer("AISHAH_202611", star="Aishah", token=jeton,
                         meme_directive=False, etat=reg)
         reponse = cc.repondre_directive(BRIEF_AISHAH)
         assert "J'ai lu ton brief" in reponse
         assert "Tape OK" in reponse
-        lu = json.loads(d_directe.read_text(encoding="utf-8"))
+        # une campagne sans `dir` ecrit dans SA directive (t105), pas dans la partagee
+        propre = campagnes.RACINE / str(campagnes.actif()["directive"])
+        lu = json.loads(propre.read_text(encoding="utf-8"))
         assert lu.get("language") in (None, ""), "rien ne doit etre pose avant OK"
 
         reponse = cc.repondre_directive("OK")
         assert "posee(s) depuis ton brief" in reponse
-        lu = json.loads(d_directe.read_text(encoding="utf-8"))
+        lu = json.loads(propre.read_text(encoding="utf-8"))
         assert lu["language"] == "English"
         assert lu["platforms"] == ["tiktok", "twitter_x", "instagram_reels", "youtube_shorts"]
         assert not cc._chemin_brouillon().exists(), "le brouillon doit disparaitre apres OK"
@@ -406,6 +414,14 @@ def test_t97_brouillon_puis_OK_puis_rien(tmp_path):
         brief.lire = vrai_lire
         (campagnes.ETAT, campagnes.JOURNAL, directives.DIRECTIVE,
          directives.DECLARATIONS) = ancien
+        # on ne laisse rien derriere : un fichier de test relu par un autre test
+        # ferait echouer une porte pour une mauvaise raison
+        for reste in (campagnes.RACINE / "ARCHIVUM" / "campaign" / "directives").glob(
+                "%s.json" % jeton):
+            reste.unlink()
+        for reste in (campagnes.RACINE / "ARCHIVUM" / "campaign").glob(
+                "brouillon_%s.json" % jeton):
+            reste.unlink()
 
 
 def test_t98_un_court_bloc_faux_reste_un_refus():
@@ -436,6 +452,43 @@ def test_t104_deux_objets_json_ne_cassent_plus_la_lecture():
         raise AssertionError("un texte sans objet doit refuser")
     except ValueError as e:
         assert "JSON" in str(e)
+
+
+def test_t105_chaque_campagne_ecrit_dans_sa_propre_directive(tmp_path):
+    """Appliquer le brief d'une campagne ne doit JAMAIS ecraser celui d'une autre.
+
+    Defaut corrige : tout bloc partait dans la directive PARTAGEE
+    (ARCHIVUM/campaign/campaign_directive.json), celle de PREME_202611. Le brief
+    d'AISHAH_202611 aurait donc remplace les regles de Preme en silence.
+    """
+    reg, jour = tmp_path / "campagnes.json", tmp_path / "cj.jsonl"
+    partagee = tmp_path / "campaign_directive.json"
+    declaree = tmp_path / "operator_declarations.json"
+    partagee.write_text('{"platforms": ["tiktok"], "requirements": ["regle de PREME"]}',
+                        encoding="utf-8")
+    declaree.write_text('{"campaign": {}, "account": {}}', encoding="utf-8")
+    ancien = (campagnes.ETAT, campagnes.JOURNAL, directives.DIRECTIVE,
+              directives.DECLARATIONS)
+    campagnes.ETAT, campagnes.JOURNAL = reg, jour
+    directives.DIRECTIVE, directives.DECLARATIONS = partagee, declaree
+    try:
+        c = campagnes.creer("AISHAH_202611", star="Aishah", token=_jeton_test(),
+                            meme_directive=False, etat=reg)
+        propre = campagnes.RACINE / str(c["directive"])
+        assert propre.exists(), "une campagne sans `dir` doit avoir sa directive"
+
+        reponse = cc.repondre_directive("requirements: Aishah Sofey point focal")
+        assert "posee" in reponse, reponse[:120]
+        import json as _json
+        contenu = _json.loads(propre.read_text(encoding="utf-8"))
+        assert contenu.get("requirements") == ["Aishah Sofey point focal"], \
+            "la regle doit atterrir dans la directive DE LA CAMPAGNE"
+        intacte = _json.loads(partagee.read_text(encoding="utf-8"))
+        assert intacte.get("requirements") == ["regle de PREME"], \
+            "la directive partagee de Preme ne doit pas bouger"
+    finally:
+        (campagnes.ETAT, campagnes.JOURNAL, directives.DIRECTIVE,
+         directives.DECLARATIONS) = ancien
 
 
 if __name__ == "__main__":

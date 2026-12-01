@@ -383,7 +383,8 @@ def bloc_de(lus):
         lignes.append("plateformes: %s" % ", ".join(c["plateformes"]["valeur"]))
     regles = [r["valeur"] for r in (c.get("requirements") or [])]
     wm = _phrase_watermark((c.get("watermark") or {}).get("valeur") or {})
-    if wm:
+    # si une regle du brief parle deja du watermark, on ne l'ajoute pas une 2e fois
+    if wm and not any("watermark" in normaliser(r) for r in regles):
         regles.append(wm)
     for plateforme, tag in ((c.get("tags") or {}).get("valeur") or {}).items():
         regles.append("%s: tag %s" % (plateforme, tag))
