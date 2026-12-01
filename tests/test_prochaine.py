@@ -36,6 +36,10 @@ class Bac:
         ancien = prochaine.sortie_presente
         prochaine.sortie_presente = lambda f: f in self.sorties
         self._ancienne_sortie = ancien
+        # le pack appartient a la campagne du bac (t110 verifie le cas etranger)
+        ancien_pack = prochaine.pack_de
+        prochaine.pack_de = lambda active: "present" if "siege" in self.sorties else "absent"
+        self._ancien_pack = ancien_pack
 
     def campagne(self, nom="TEST", star="Test", token="abc12345", active=True,
                  directive_prete=True):
@@ -66,6 +70,7 @@ class Bac:
         (campagnes.ETAT, campagnes.JOURNAL, verdicts.REGISTRE,
          watermark.DIRECTIVE, watermark.DOSSIER, _) = self.anciens
         prochaine.sortie_presente = self._ancienne_sortie
+        prochaine.pack_de = self._ancien_pack
 
 
 def test_t86_aucune_campagne(tmp_path):
@@ -240,6 +245,48 @@ def test_t93_pas_de_radot_sur_la_meme_etape(tmp_path):
     # un fichier casse ne doit pas empecher de repondre
     etat.write_text("pas du json", encoding="utf-8")
     assert prochaine.deja_dite("lancer_siege", etat=etat) is False
+
+
+def test_t110_un_pack_etranger_n_est_jamais_propose(tmp_path):
+    """Un pack de siege appartient a UNE campagne.
+
+    Cause payee : la boussole a propose `/verdict siege valide` en lisant le pack de
+    PREME_202611 alors que AISHA_02 etait active. Valider aurait fait entrer la
+    sortie d'une autre campagne dans celle-ci. Un pack sans identite est traite
+    comme etranger : on ne valide jamais a l'aveugle.
+    """
+    import json as _json
+    chemin = prochaine.RACINE / "REVIEW" / "pack_stage.json"
+    sauvegarde = chemin.read_text(encoding="utf-8") if chemin.exists() else None
+    actif = campagnes.actif()
+    if not actif:
+        return  # rien a comparer : la porte ne peut pas se prononcer
+    try:
+        # 1. un pack SANS identite (l'ancien) est etranger
+        chemin.parent.mkdir(parents=True, exist_ok=True)
+        chemin.write_text(_json.dumps({"assets": []}), encoding="utf-8")
+        assert prochaine.pack_de(actif) == "etranger", \
+            "un pack sans campagne declaree ne doit jamais etre attribue"
+        # 2. le pack d'une AUTRE campagne est etranger
+        chemin.write_text(_json.dumps({"assets": [], "campagne": "UNE_AUTRE",
+                                       "token": "00000000"}), encoding="utf-8")
+        assert prochaine.pack_de(actif) == "etranger"
+        d = prochaine.calculer()
+        assert d["cle"] != "verdict_siege", \
+            "un pack etranger ne doit jamais mener a un verdict"
+        # 3. le pack de la campagne active est le sien
+        chemin.write_text(_json.dumps({"assets": [], "campagne": "ACTIVE",
+                                       "token": actif.get("token")}), encoding="utf-8")
+        assert prochaine.pack_de(actif) == "present", \
+            "le pack de la campagne active doit etre reconnu"
+        # 4. fichier illisible = etranger, jamais une exception
+        chemin.write_text("pas du json", encoding="utf-8")
+        assert prochaine.pack_de(actif) == "etranger"
+    finally:
+        if sauvegarde is None:
+            chemin.unlink(missing_ok=True)
+        else:
+            chemin.write_text(sauvegarde, encoding="utf-8")
 
 
 if __name__ == "__main__":

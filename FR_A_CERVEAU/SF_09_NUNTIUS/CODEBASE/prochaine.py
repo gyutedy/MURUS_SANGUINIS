@@ -93,6 +93,34 @@ SORTIES = {
 }
 
 
+def pack_de(active):
+    """Le pack de siege appartient-il a la campagne active ?
+
+    Rend "absent" (pas de pack), "etranger" (pack d'une autre campagne) ou "present".
+    Cause payee : la boussole proposait `/verdict siege valide` en lisant le pack de
+    PREME_202611 alors que la campagne active etait AISHA_02 — valider ce verdict
+    aurait fait entrer la sortie d'une autre campagne dans celle-ci.
+    """
+    import json
+    chemin = RACINE / "REVIEW" / "pack_stage.json"
+    if not chemin.exists():
+        return "absent"
+    try:
+        d = json.loads(chemin.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError):
+        return "etranger"      # illisible = on ne s'en sert pas
+    if not active:
+        return "etranger"
+    campagne_pack = str(d.get("campagne") or "").strip()
+    jeton_pack = str(d.get("token") or d.get("campagne_token") or "").strip()
+    attendu = str(active.get("token") or "").strip()
+    if not campagne_pack and not jeton_pack:
+        return "etranger"      # pack sans identite : on ne valide pas a l'aveugle
+    if jeton_pack and attendu:
+        return "present" if jeton_pack == attendu else "etranger"
+    return "present" if campagne_pack == str(active.get("nom") or "").strip() else "etranger"
+
+
 def _pack_present():
     return (RACINE / "REVIEW" / "pack_stage.json").exists()
 
@@ -161,6 +189,17 @@ def calculer(mode="non-live", runs=None):
                     "commande": LANCEMENT[fregate].replace("<url de la VOD>", "<url>"),
                     "raison": "%s a ete REFUSE (%s) : corrige puis relance"
                                % (fregate, v.get("motif") or "sans motif")}
+        if fregate in ("siege",) and sortie_presente(fregate):
+            etat_pack = pack_de(active)
+            if etat_pack == "etranger":
+                return {"cle": "pack_etranger",
+                        "commande": LANCEMENT[fregate],
+                        "raison": "le pack present appartient a une AUTRE campagne : "
+                                  "relance le siege pour %s" % nom}
+            if etat_pack == "absent":
+                return {"cle": "lancer_%s" % fregate,
+                        "commande": LANCEMENT[fregate],
+                        "raison": "aucun pack de siege pour %s" % nom}
         if not sortie_presente(fregate):
             return {"cle": "lancer_%s" % fregate,
                     "commande": LANCEMENT[fregate],

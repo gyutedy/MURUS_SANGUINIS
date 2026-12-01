@@ -573,9 +573,11 @@ jobs:
 
       - name: Stager le pack exporte pour la review (REVIEW/pack_stage.json)
         if: always()
+        env:
+          VOD_URL: ${{ inputs.vod_url }}
         run: |
           python - << 'PYEOF'
-          import glob, json, shutil
+          import glob, json, os, shutil
           from pathlib import Path
           packs = sorted(glob.glob("EXPORT/production_pack_mark1_*.json"))
           if not packs:
@@ -583,6 +585,16 @@ jobs:
               raise SystemExit(0)
           src = Path(packs[-1])
           d = json.loads(src.read_text(encoding="utf-8"))
+          # Un pack sans identite est un pack que personne ne peut attribuer : la
+          # boussole proposait de valider le pack de PREME_202611 pour AISHA_02.
+          reg = Path("REVIEW/campagnes.json")
+          if reg.exists():
+              registre = json.loads(reg.read_text(encoding="utf-8"))
+              nom = registre.get("actif")
+              if nom and nom in registre.get("campagnes", {}):
+                  d["campagne"] = nom
+                  d["token"] = registre["campagnes"][nom].get("token")
+                  d["vod"] = os.environ.get("VOD_URL") or d.get("vod")
           Path("REVIEW").mkdir(exist_ok=True)
           Path("REVIEW/pack_stage.json").write_text(
               json.dumps(d, indent=2, ensure_ascii=False), encoding="utf-8")

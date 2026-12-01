@@ -28,5 +28,14 @@
     "Bait / misinformation clips",
     "Negative PR clips",
     "Other logos or promotions"
-  ]
+  ],
+  "watermark": {
+    "file": "aisha-watermark.jpg",
+    "format": "jpeg",
+    "position": "center",
+    "opacity": 0.8,
+    "size_pct": 15,
+    "required": true,
+    "declared_by": "operateur (photo telegram du 2026-12-01)"
+  }
 }
