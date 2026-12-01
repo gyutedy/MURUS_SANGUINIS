@@ -43,6 +43,22 @@ def _slug(texte, defaut="sans-vod"):
     return (t or defaut)[:60]
 
 
+def _par_token(pack):
+    """Identifie un pack par son token, en le comparant au registre des campagnes."""
+    jeton = str(pack.get("token") or pack.get("campagne_token")
+                or pack.get("pack_token") or "").strip()
+    if not jeton or not REGISTRE.exists():
+        return None
+    try:
+        d = json.loads(REGISTRE.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return None
+    for nom, c in (d.get("campagnes") or {}).items():
+        if str(c.get("token") or "").strip() == jeton:
+            return nom
+    return None
+
+
 def _campagne_active():
     if not REGISTRE.exists():
         return None, None
@@ -75,7 +91,9 @@ def ranger(vod=None, quand=None):
     # On n'attribue JAMAIS un pack a la campagne active par defaut : un pack sans
     # identite est un pack dont on ne sait pas a qui il appartient. L'actif est
     # une hypothese, et une hypothese rangee dans les archives devient un mensonge.
-    nom = pack.get("campagne") or "SANS_IDENTITE"
+    # En revanche on SAIT lire un token : s'il correspond a une campagne du
+    # registre, le pack est identifie par preuve, pas par supposition.
+    nom = pack.get("campagne") or _par_token(pack) or "SANS_IDENTITE"
     vod = vod or pack.get("vod") or "sans-vod"
     # le nom de campagne reste lisible : PREME_202611, pas preme-202611
     dossier = ARCHIVES / re.sub(r"[^A-Za-z0-9_.-]+", "-", str(nom))

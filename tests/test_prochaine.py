@@ -400,5 +400,35 @@ def test_t113_un_siege_se_range_il_ne_s_efface_pas(tmp_path):
             pack.write_text(sauvegarde, encoding="utf-8")
 
 
+def test_t114_un_pack_est_identifie_par_son_token(tmp_path=None):
+    """Un pack dont le token est celui d'une campagne du registre est identifie.
+
+    Sans ca, un siege termine partait sous SANS_IDENTITE alors que son token disait
+    exactement a qui il appartenait : une preuve vaut mieux qu'une supposition, et
+    mieux qu'un abandon.
+    """
+    import json as _json
+    import ranger
+    pack = ranger.PACK
+    sauvegarde = pack.read_text(encoding="utf-8") if pack.exists() else None
+    ancien = ranger.ARCHIVES
+    ranger.ARCHIVES = tmp_path / "sieges"
+    actif = campagnes.actif()
+    if not actif:
+        return
+    try:
+        pack.parent.mkdir(parents=True, exist_ok=True)
+        pack.write_text(_json.dumps({"assets": [1], "pack_token": actif.get("token")}),
+                        encoding="utf-8")
+        chemin = ranger.ranger(quand="2026-12-01T21:00:00Z")
+        attendu = campagnes.nom_de(actif)
+        assert chemin.parent.name == attendu, \
+            "le token doit identifier la campagne (%s != %s)" % (chemin.parent.name, attendu)
+    finally:
+        ranger.ARCHIVES = ancien
+        if sauvegarde is not None:
+            pack.write_text(sauvegarde, encoding="utf-8")
+
+
 if __name__ == "__main__":
     sys.exit(_main())

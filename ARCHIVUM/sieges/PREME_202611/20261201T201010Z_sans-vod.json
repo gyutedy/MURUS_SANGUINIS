@@ -324,8 +324,8 @@
   "exported_at": "2026-11-22T06:37:53",
   "generated_at": "2026-11-22T06:37:53Z",
   "archive": {
-    "range_le": "2026-12-01T20:01:44Z",
-    "campagne": "SANS_IDENTITE",
+    "range_le": "2026-12-01T20:10:10Z",
+    "campagne": "PREME_202611",
     "vod": "sans-vod",
     "source": "REVIEW/pack_stage.json"
   }
