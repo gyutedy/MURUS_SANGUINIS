@@ -1,0 +1,15 @@
+{
+  "schema": "murus.transcription_report.v1",
+  "source": "/tmp/vod/audio.wav",
+  "audio_sec": 4845.74,
+  "chunks": 8,
+  "moteur": "modal-fanout",
+  "vm_demandees": 8,
+  "vm_utilisees": 8,
+  "secondes_transcription": 704.2,
+  "secondes_totales": 728.7,
+  "mots": 9480,
+  "segments": 1081,
+  "repli": null,
+  "transcript": "ARCHIVUM/montage/transcripts/v2938920024_transcript.json"
+}
