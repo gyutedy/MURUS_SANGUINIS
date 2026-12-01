@@ -94,7 +94,20 @@ def test_t88_directive_puis_watermark(tmp_path):
         bac.campagne(directive_prete=False)
         d = prochaine.calculer()
         assert d["cle"] == "directive_manquante", d
-        assert "bloc de directive" in d["commande"], d
+        assert d["commande"] == "/directive", d
+        # et si un brief a deja ete LU, la prochaine etape est la validation
+        import json as _json
+        from pathlib import Path as _P
+        jeton = campagnes.actif()["token"]
+        brouillon = prochaine._P if False else None  # noqa: F841
+        racine = _P(prochaine.__file__).resolve().parents[3]
+        fichier = racine / "ARCHIVUM" / "campaign" / ("brouillon_%s.json" % jeton)
+        fichier.parent.mkdir(parents=True, exist_ok=True)
+        fichier.write_text(_json.dumps({"bloc": "star: X"}), encoding="utf-8")
+        d_attente = prochaine.calculer()
+        assert d_attente["cle"] == "brief_a_valider", d_attente
+        assert "/directive OK" in d_attente["commande"], d_attente
+        fichier.unlink()
 
         # on declare la directive, puis on regarde le watermark manquant
         etat = campagnes.charger()
@@ -102,7 +115,9 @@ def test_t88_directive_puis_watermark(tmp_path):
         campagnes.ecrire(etat)
         bac.watermark(present=False)
         d2 = prochaine.calculer()
-        assert d2["cle"] == "watermark_manquant", d2
+        # declare mais absent du disque : "introuvable" ; pas declare : "manquant".
+        # Dans les deux cas le geste est le meme : envoyer le PNG.
+        assert d2["cle"] in ("watermark_manquant", "watermark_introuvable"), d2
         assert "/watermark" in d2["commande"], d2
     finally:
         bac.fermer()

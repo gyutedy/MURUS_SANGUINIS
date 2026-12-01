@@ -40,6 +40,39 @@ LANCEMENT = {
 }
 
 
+def _brouillon_en_attente(token):
+    """Un brief a-t-il ete lu sans etre valide ? Alors la prochaine tape est OK."""
+    if not token:
+        return False
+    from pathlib import Path as _P
+    racine = _P(__file__).resolve().parents[3]
+    return (racine / "ARCHIVUM" / "campaign" / ("brouillon_%s.json" % token)).exists()
+
+
+def _watermark_de(active):
+    """Le watermark de CETTE campagne : absent, fichier_absent, ou present.
+
+    Une campagne qui partage la directive lit la partagee (celle de PREME_202611) ;
+    une campagne neuve lit la sienne. On ne demande donc jamais a Aishah de fournir
+    le PNG de Preme, ni l'inverse.
+    """
+    import json
+    if active.get("meme_directive") is False and active.get("directive"):
+        fichier = watermark.RACINE / str(active["directive"])
+    else:
+        fichier = watermark.DIRECTIVE
+    if not Path(fichier).exists():
+        return "absent"
+    try:
+        d = json.loads(Path(fichier).read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return "absent"
+    nom = ((d.get("watermark") or {}).get("file") or "").strip()
+    if not nom:
+        return "absent"
+    return "present" if (Path(watermark.DOSSIER) / nom).exists() else "fichier_absent"
+
+
 def _nom_et_token(active):
     for nom, c in campagnes.charger()["campagnes"].items():
         if c.get("token") == active.get("token"):
@@ -88,15 +121,25 @@ def calculer(mode="non-live", runs=None):
 
     # 2. sa directive
     if not active.get("directive_prete", True):
+        # un brief deja LU attend une validation : c'est ca, la prochaine etape
+        if _brouillon_en_attente(token):
+            return {"cle": "brief_a_valider",
+                    "commande": "/directive OK",
+                    "raison": "j'ai lu ton brief pour %s, il attend ta validation" % nom}
         return {"cle": "directive_manquante",
-                "commande": "colle ton bloc de directive (plateformes, taux, budget...)",
-                "raison": "la campagne %s n'a pas encore de directive" % nom}
+                "commande": "/directive",
+                "raison": "colle ton brief entier a la suite de /directive"}
 
-    # 3. son watermark
-    if watermark.chemin_declare() is None:
+    # 3. SON watermark — pas celui d'une autre campagne
+    etat_wm = _watermark_de(active)
+    if etat_wm == "absent":
         return {"cle": "watermark_manquant",
                 "commande": "envoie l'image avec la legende /watermark",
                 "raison": "aucun watermark declare pour %s" % nom}
+    if etat_wm == "fichier_absent":
+        return {"cle": "watermark_introuvable",
+                "commande": "envoie l'image avec la legende /watermark",
+                "raison": "le watermark declare pour %s n'est pas dans le depot" % nom}
 
     # 4. ce qui tourne deja : on ne propose pas de doubler
     if runs:

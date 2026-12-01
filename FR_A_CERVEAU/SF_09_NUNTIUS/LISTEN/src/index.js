@@ -116,6 +116,15 @@ export function analyser(update, autorises) {
 
   const { nom, arguments: args } = decouper(texte);
   if (!nom) {
+    // Repondre « ok » a une question du projet est normal : on ne force pas
+    // l'operateur a taper /directive OK. Sans brouillon en attente, le projet
+    // repondra lui-meme qu'il n'y a rien a valider.
+    const nu = String(texte || "").trim().toLowerCase();
+    if (["ok", "oui", "valide", "c est bon", "c'est bon"].includes(nu)) {
+      return { action: "dispatch", chat_id: chatId, commande: "/directive",
+               arguments: "OK", update_id: update.update_id,
+               message_id: msg.message_id, fichier_id: "" };
+    }
     if (estBlocDirective(texte)) {
       return { action: "dispatch", chat_id: chatId, commande: "/directive",
                arguments: String(texte).trim(), update_id: update.update_id,

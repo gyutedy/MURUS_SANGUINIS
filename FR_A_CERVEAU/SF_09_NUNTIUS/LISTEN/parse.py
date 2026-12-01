@@ -148,6 +148,12 @@ def analyser(update, autorises):
 
     nom, arguments = decouper(texte)
     if not nom:
+        if str(texte or "").strip().lower() in ("ok", "oui", "valide", "c est bon",
+                                                "c'est bon"):
+            return {"action": "dispatch", "chat_id": chat_id, "commande": "/directive",
+                    "arguments": "OK", "fichier_id": "",
+                    "update_id": (update or {}).get("update_id"),
+                    "message_id": msg.get("message_id")}
         # bloc colle sans commande : c'est une directive, on le prend tel quel
         if est_bloc_directive(texte):
             return {"action": "dispatch", "chat_id": chat_id, "commande": "/directive",
