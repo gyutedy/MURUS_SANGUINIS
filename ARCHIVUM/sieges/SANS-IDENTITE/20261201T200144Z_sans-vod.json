@@ -322,5 +322,11 @@
   ],
   "pack_token": "70f120a8",
   "exported_at": "2026-11-22T06:37:53",
-  "generated_at": "2026-11-22T06:37:53Z"
+  "generated_at": "2026-11-22T06:37:53Z",
+  "archive": {
+    "range_le": "2026-12-01T20:01:44Z",
+    "campagne": "SANS_IDENTITE",
+    "vod": "sans-vod",
+    "source": "REVIEW/pack_stage.json"
+  }
 }

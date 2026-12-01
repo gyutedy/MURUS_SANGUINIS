@@ -18,6 +18,7 @@ import threading
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+RACINE = ROOT
 RUNNER = ROOT / "FR_B_CREATION/SF_12_FABRICA/vive/vive_runner.py"
 VENDOR = ROOT / "FR_B_CREATION/SF_12_FABRICA/vive/vendor/neonclipping"
 PLAN = ROOT / "TRACKING/PLAN_V2.md"
@@ -39,6 +40,20 @@ def _codex(tmp, nom, signe=True):
         "validated_by_magos": signe, "pack_token": "70f120a8",
     }), encoding="utf-8")
     return str(p)
+
+
+def _pack_du_depot():
+    """Le pack a utiliser : le courant s'il existe, sinon le dernier siege RANGE.
+
+    Un siege termine est archive (ARCHIVUM/sieges/) : la place du courant est vide,
+    et une porte qui exigerait un pack courant testerait un etat qui n'existe pas.
+    """
+    courant = RACINE / "REVIEW" / "pack_stage.json"
+    if courant.exists():
+        return str(courant)
+    archives = sorted((RACINE / "ARCHIVUM" / "sieges").rglob("*.json"))
+    archives = [a for a in archives if a.name != "journal.jsonl"]
+    return str(archives[-1]) if archives else str(courant)
 
 
 def _pack(tmp, assets=None):
@@ -229,7 +244,7 @@ def test_t22_purgue_identique():
 
 def _elocution(args):
     cli = ROOT / "FR_A_CERVEAU/SF_06_LIBELLUS/CODEBASE/elocution.py"
-    r = subprocess.run([PY, str(cli), "--pack", "REVIEW/pack_stage.json", *args],
+    r = subprocess.run([PY, str(cli), "--pack", _pack_du_depot(), *args],
                        capture_output=True, text=True, timeout=180, cwd=str(ROOT))
     return r.returncode, (r.stdout or "") + (r.stderr or "")
 
@@ -324,7 +339,7 @@ def test_t25_calendrier_bornes():
     with tempfile.TemporaryDirectory() as tmp:
         out = Path(tmp) / "schedule.json"
         prov = Path(tmp) / "prov.json"
-        rc, sortie = _programma(["--mode", "plan", "--pack", "REVIEW/pack_stage.json",
+        rc, sortie = _programma(["--mode", "plan", "--pack", _pack_du_depot(),
                                  "--livrables", _livrables(tmp), "--out", str(out),
                                  "--provenance", str(prov), "--seed", "20261123",
                                  "--start", "2026-11-24T00:00:00Z"])
@@ -356,7 +371,7 @@ def test_t26_calendrier_deterministe():
         liv = _livrables(tmp)
         a, b, c = Path(tmp) / "a.json", Path(tmp) / "b.json", Path(tmp) / "c.json"
         for cible, seed in ((a, "777"), (b, "777"), (c, "778")):
-            rc, sortie = _programma(["--mode", "plan", "--pack", "REVIEW/pack_stage.json",
+            rc, sortie = _programma(["--mode", "plan", "--pack", _pack_du_depot(),
                                      "--livrables", liv, "--out", str(cible),
                                      "--seed", seed, "--start", "2026-11-24T00:00:00Z"])
             assert rc == 0, sortie
@@ -375,7 +390,7 @@ def test_t27_publication_dry_run():
     with tempfile.TemporaryDirectory() as tmp:
         liv = _livrables(tmp)
         cal = Path(tmp) / "schedule.json"
-        rc, sortie = _programma(["--mode", "plan", "--pack", "REVIEW/pack_stage.json",
+        rc, sortie = _programma(["--mode", "plan", "--pack", _pack_du_depot(),
                                  "--livrables", liv, "--out", str(cal), "--seed", "42",
                                  "--start", "2026-11-24T00:00:00Z"])
         assert rc == 0, sortie

@@ -16,6 +16,7 @@ sys.path.insert(0, str(RACINE / "FR_A_CERVEAU/SF_09_NUNTIUS/CODEBASE"))
 
 import campagnes  # noqa: E402
 import prochaine  # noqa: E402
+import ranger  # noqa: E402
 import nuntius  # noqa: E402
 import verdicts  # noqa: E402
 import watermark  # noqa: E402
@@ -345,6 +346,58 @@ def test_t112_aucune_campagne_en_dur_dans_le_siege(tmp_path=None):
         texte = f.read_text(encoding="utf-8")
         assert "PUBLICATION PREME" not in texte, \
             "%s nomme une campagne reelle dans la phrase de publication" % f.name
+
+
+def test_t113_un_siege_se_range_il_ne_s_efface_pas(tmp_path):
+    """Chaque siege est conserve, mais range avec SA campagne et SA VOD.
+
+    Un siege precedent ne doit ni disparaitre ni rester a la place du courant :
+    il part dans ARCHIVUM/sieges/. Un pack sans identite va sous SANS_IDENTITE —
+    on ne l'attribue jamais a la campagne active par commodite.
+    """
+    import json as _json
+    import ranger
+    pack = ranger.PACK
+    archives = ranger.ARCHIVES
+    sauvegarde = pack.read_text(encoding="utf-8") if pack.exists() else None
+    ancien_archives = archives
+    ranger.ARCHIVES = tmp_path / "sieges"
+    try:
+        pack.parent.mkdir(parents=True, exist_ok=True)
+        # 1. un pack identifie : range sous SA campagne, pas sous l'active
+        pack.write_text(_json.dumps({"assets": [1, 2], "campagne": "PREME_202611",
+                                     "vod": "https://twitch.tv/videos/111"}),
+                        encoding="utf-8")
+        chemin = ranger.ranger(quand="2026-12-01T20:00:00Z")
+        assert chemin and chemin.exists(), "le siege doit etre archive"
+        assert chemin.parent.name == "PREME_202611", \
+            "l'archive doit porter la campagne du pack (%s)" % chemin.parent.name
+        assert not pack.exists(), "le pack courant doit etre retire apres rangement"
+        contenu = _json.loads(chemin.read_text(encoding="utf-8"))
+        assert contenu["archive"]["vod"].endswith("111")
+        assert contenu["archive"]["range_le"]
+
+        # 2. un pack SANS identite : jamais attribue a la campagne active
+        pack.write_text(_json.dumps({"assets": [3]}), encoding="utf-8")
+        chemin2 = ranger.ranger(quand="2026-12-01T20:05:00Z")
+        assert chemin2.parent.name == "SANS_IDENTITE", \
+            "un pack sans campagne ne doit pas etre attribue par defaut"
+
+        # 3. deux rangements ne s'ecrasent jamais
+        pack.write_text(_json.dumps({"assets": [4], "campagne": "X", "vod": "v"}),
+                        encoding="utf-8")
+        a = ranger.ranger(quand="2026-12-01T20:10:00Z")
+        pack.write_text(_json.dumps({"assets": [5], "campagne": "X", "vod": "v"}),
+                        encoding="utf-8")
+        b = ranger.ranger(quand="2026-12-01T20:10:00Z")
+        assert a != b and a.exists() and b.exists(), "aucune archive ne doit ecraser une autre"
+
+        # 4. rien a ranger : on ne cree rien
+        assert ranger.ranger() is None
+    finally:
+        ranger.ARCHIVES = ancien_archives
+        if sauvegarde is not None:
+            pack.write_text(sauvegarde, encoding="utf-8")
 
 
 if __name__ == "__main__":

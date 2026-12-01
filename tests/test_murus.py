@@ -400,6 +400,20 @@ def test_t21_watermark_png_et_panneau_titre():
         assert champ in src, "reglage manquant dans le panneau titre : %s" % champ
 
 
+def _pack_du_depot():
+    """Le pack courant s'il existe, sinon le dernier siege RANGE.
+
+    Un siege termine est archive : exiger un pack courant reviendrait a tester un
+    etat qui n'existe pas.
+    """
+    courant = ROOT / "REVIEW/pack_stage.json"
+    if courant.exists():
+        return courant
+    archives = [a for a in sorted((ROOT / "ARCHIVUM/sieges").rglob("*.json"))
+                if a.name != "journal.jsonl"]
+    return archives[-1] if archives else courant
+
+
 def test_t22_codex_render_signe():
     """Le codex LOOK signe est valide, coherent avec le pack, et sa provenance est en sidecar."""
     import hashlib
@@ -417,7 +431,7 @@ def test_t22_codex_render_signe():
     assert errs == [], "le codex signe ne passe pas le schema : %s" % errs
     assert codex.get("validated_by_magos") is True, "le codex n'est pas signe"
 
-    pack = json.loads((ROOT / "REVIEW/pack_stage.json").read_text(encoding="utf-8"))
+    pack = json.loads(_pack_du_depot().read_text(encoding="utf-8"))
     assert codex.get("pack_token") == pack.get("pack_token"),         "le codex ne porte pas le pack_token du pack exporte"
 
     prov = ROOT / "REVIEW/codex_render.provenance.json"
@@ -499,7 +513,7 @@ def test_t26_codex_postprod_signe():
     assert codex.get("validated_by_magos") is True, "le codex postprod n'est pas signe"
     assert codex.get("order") == ["glow", "caption", "lut", "fade"], "l'ordre PP2 est altere"
 
-    pack = json.loads((ROOT / "REVIEW/pack_stage.json").read_text(encoding="utf-8"))
+    pack = json.loads(_pack_du_depot().read_text(encoding="utf-8"))
     assert codex.get("pack_token") == pack.get("pack_token"), "pack_token different du pack exporte"
 
     g = codex["glow"]

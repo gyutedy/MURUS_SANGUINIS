@@ -186,6 +186,25 @@ jobs:
         with:
           python-version: '3.11'
 
+      # 1. Un siege ne s'efface pas : il se RANGE. L'ancien pack part aux archives
+      #    (avec sa campagne et sa VOD), sinon /etat presente l'ancien comme actuel.
+      - name: Ranger le siege precedent (jamais l'effacer)
+        env:
+          VOD_URL: ${{ inputs.vod_url }}
+        run: |
+          python FR_A_CERVEAU/SF_01_VIGILIA/CODEBASE/ranger.py --avant-siege || \
+            echo "::warning::le siege precedent n'a pas pu etre range (le courant continue)"
+
+      # 2. Le bot parle des le depart : plus jamais de silence de vingt minutes.
+      - name: Annoncer le lancement (le bot parle des le debut)
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_OPERATEUR_ID: ${{ secrets.TELEGRAM_OPERATEUR_ID }}
+        run: |
+          python FR_A_CERVEAU/SF_09_NUNTIUS/CODEBASE/notifier.py \
+            --prefixe 'SIEGE — ' \
+            --msg "lance sur ${{ inputs.vod_url }}. Tu seras prevenu a chaque etape qui casse."
+
       # Le job d'ingestion vient de committer le transcript sur main. Le checkout de ce job
       # est fige sur le SHA du run : sans ce fetch, le transcript paraissait absent.
       - name: Récupérer le transcript committé par l'ingestion
@@ -622,6 +641,7 @@ jobs:
           git config user.email "siege@murus.sanguinis"
           git add TRACKING/SIEGE_*.md 2>/dev/null || true
           git add REVIEW/pack_stage.json || true
+          git add ARCHIVUM/sieges || true
           if git diff --cached --quiet; then echo "rapport inchangé"; exit 0; fi
           git commit -m "[SIÈGE] rapport réel sur la VOD opérateur"
           BRANCHE="${GITHUB_REF_NAME:-v2}"
@@ -648,6 +668,21 @@ jobs:
             echo "push rejete, tentative $i"; sleep 6
           done
           echo "::error::acte non pousse sur $BRANCHE apres 5 tentatives"
+
+      - name: Dire l'etat final — jamais de silence
+        if: always()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_OPERATEUR_ID: ${{ secrets.TELEGRAM_OPERATEUR_ID }}
+          ETAT_JOB: ${{ job.status }}
+        run: |
+          if [ "$ETAT_JOB" = "success" ]; then
+            python FR_A_CERVEAU/SF_09_NUNTIUS/CODEBASE/notifier.py \
+              --prefixe 'SIEGE — ' --msg 'termine. Le pack est pret : tape /parcours pour la sortie exacte.'
+          else
+            python FR_A_CERVEAU/SF_09_NUNTIUS/CODEBASE/notifier.py \
+              --prefixe 'SIEGE — ' --msg "N A PAS ABOUTI (etat : $ETAT_JOB). Le message d'etape au-dessus porte l'erreur reelle."
+          fi
 
       - name: Échec assumé — la porte a refusé ce qu'elle devait refuser
         if: env.SIEGE_RC != '0'
