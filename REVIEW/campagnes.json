@@ -1,5 +1,5 @@
 {
-  "actif": null,
+  "actif": "AISHA_02",
   "campagnes": {
     "PREME_202611": {
       "star": "Preme",
@@ -11,6 +11,18 @@
       "directive": "ARCHIVUM/campaign/campaign_directive.json",
       "directive_prete": true,
       "meme_directive": true
+    },
+    "AISHA_02": {
+      "star": "aisha",
+      "token": "5d07344f",
+      "campaign_id": "AISHA_02_CLIPIFY_OPEN",
+      "statut": "actif",
+      "cree": "2026-12-01T15:31:56Z",
+      "platforms": [],
+      "directive": "ARCHIVUM/campaign/directives/5d07344f.json",
+      "directive_prete": false,
+      "meme_directive": false,
+      "active_le": "2026-12-01T15:31:56Z"
     }
   }
 }
