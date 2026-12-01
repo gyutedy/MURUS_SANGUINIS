@@ -701,3 +701,4 @@
 {"acte": "creer", "campagne": "PREME", "star": "Preme", "token": "70f120a8", "meme_directive": true, "actif": true, "desactivees": [], "quand": "2026-12-01T14:54:02Z"}
 {"acte": "activer", "campagne": "PREME", "token": "70f120a8", "par": "operateur", "desactivees": [], "quand": "2026-12-01T14:54:02Z"}
 {"acte": "ouvrir_fregate", "fregate": "siege", "workflow": "murus_siege.yml", "campagne": "Preme", "token": "70f120a8", "quand": "2026-12-01T14:54:02Z"}
+{"acte": "directive_prete", "campagne": "AISHAH_202611", "directive": "ARCHIVUM/campaign/directives/d3957c6b.json", "quand": "2026-12-01T14:58:13Z"}

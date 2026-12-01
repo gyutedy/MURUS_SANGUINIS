@@ -20,9 +20,10 @@
       "cree": "2026-11-28T19:24:28Z",
       "platforms": [],
       "directive": "ARCHIVUM/campaign/directives/d3957c6b.json",
-      "directive_prete": false,
+      "directive_prete": true,
       "meme_directive": false,
-      "active_le": "2026-11-28T19:24:28Z"
+      "active_le": "2026-11-28T19:24:28Z",
+      "directive_le": "2026-12-01T14:58:13Z"
     }
   }
 }
