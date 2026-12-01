@@ -200,6 +200,7 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_OPERATEUR_ID: ${{ secrets.TELEGRAM_OPERATEUR_ID }}
+        continue-on-error: true
         run: |
           python FR_A_CERVEAU/SF_09_NUNTIUS/CODEBASE/notifier.py \
             --prefixe 'SIEGE — ' \
@@ -675,6 +676,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_OPERATEUR_ID: ${{ secrets.TELEGRAM_OPERATEUR_ID }}
           ETAT_JOB: ${{ job.status }}
+        continue-on-error: true
         run: |
           if [ "$ETAT_JOB" = "success" ]; then
             python FR_A_CERVEAU/SF_09_NUNTIUS/CODEBASE/notifier.py \

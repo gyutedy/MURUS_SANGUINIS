@@ -175,6 +175,26 @@ def test_t116_les_notifications_ne_peuvent_pas_faire_echouer_un_run():
     assert "Telegram non configure" in (r.stderr + r.stdout)
 
 
+def test_t117_une_annonce_ne_peut_jamais_arreter_le_travail():
+    """Une etape de notification qui echoue saute toutes les suivantes.
+
+    Cause payee : `Annoncer le lancement` a echoue (notifier.py absent) et GitHub a
+    saute le transcript, M1 et l'export. Le bot a tue le siege qu'il devait annoncer.
+    Toute etape qui ne fait qu'annoncer doit donc porter continue-on-error.
+    """
+    d = _charger(WORKFLOWS / "murus_siege.yml")
+    etapes = [e for j in d["jobs"].values() for e in (j.get("steps") or [])]
+    fautives = []
+    for e in etapes:
+        nom = str(e.get("name") or "")
+        if not ("Annoncer" in nom or "etat final" in nom or "dire si" in nom.lower()):
+            continue
+        run = str(e.get("run") or "")
+        if "notifier.py" in run and e.get("continue-on-error") is not True:
+            fautives.append(nom)
+    assert not fautives, "une annonce peut arreter le siege : %s" % fautives
+
+
 def _main():
     echecs = 0
     for nom, fonction in sorted(globals().items()):
