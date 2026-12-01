@@ -93,7 +93,9 @@
     "platforms_optional": [
       "twitter_x"
     ],
-    "source": "watermark.png fourni par l'operateur le 2026-11-20 (RGBA 419x330, texte @Preme + icones X/Instagram/YouTube)"
+    "source": "watermark.png fourni par l'operateur le 2026-11-20 (RGBA 419x330, texte @Preme + icones X/Instagram/YouTube)",
+    "format": "jpeg",
+    "declared_by": "telegram"
   },
   "content_source": {
     "provided_content_only": true,
