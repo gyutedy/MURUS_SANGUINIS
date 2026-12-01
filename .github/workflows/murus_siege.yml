@@ -275,6 +275,17 @@ jobs:
           PYEOF
           echo "NB=$(cat /tmp/nb_clips.txt)" >> "$GITHUB_ENV"
 
+      - name: Montrer la selection a l'operateur (EN + FR) — on ne valide pas a l'aveugle
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_OPERATEUR_ID: ${{ secrets.TELEGRAM_OPERATEUR_ID }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+        run: |
+          python FR_A_CERVEAU/SF_09_NUNTIUS/CODEBASE/notifier.py \
+            --prefixe 'SIEGE — ' \
+            --msg "$(python FR_A_CERVEAU/SF_09_NUNTIUS/CODEBASE/selection_vue.py | head -c 3500)" || true
+
       - name: Construire le pack d'entrée depuis les déclarations de l'opérateur
         env:
           VOD_URL: ${{ inputs.vod_url }}

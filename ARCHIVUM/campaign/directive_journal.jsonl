@@ -70,3 +70,10 @@
 {"quand": "2026-12-01", "cle": "plateformes", "fichier": "campaign_directive.json", "valeur": ["tiktok", "twitter_x", "instagram_reels", "youtube_shorts"], "source": "telegram"}
 {"quand": "2026-12-01", "cle": "requirements", "fichier": "campaign_directive.json", "valeur": ["Aishah Sofey point focal", "watermark obligatoire, opacite >= 75%, centre", "tiktok: tag @aishah #aishahsofey"], "source": "telegram"}
 {"quand": "2026-12-01", "cle": "banned", "fichier": "campaign_directive.json", "valeur": ["botting", "bait"], "source": "telegram"}
+{"quand": "2026-12-01", "cle": "requirements", "fichier": "campaign_directive.json", "valeur": ["Aishah Sofey point focal"], "source": "telegram"}
+{"quand": "2026-12-01", "cle": "star", "fichier": "operator_declarations.json", "valeur": "Titi", "source": "telegram"}
+{"quand": "2026-12-01", "cle": "star", "fichier": "operator_declarations.json", "valeur": "Aishah Sofey", "source": "telegram"}
+{"quand": "2026-12-01", "cle": "langue", "fichier": "campaign_directive.json", "valeur": "English", "source": "telegram"}
+{"quand": "2026-12-01", "cle": "plateformes", "fichier": "campaign_directive.json", "valeur": ["tiktok", "twitter_x", "instagram_reels", "youtube_shorts"], "source": "telegram"}
+{"quand": "2026-12-01", "cle": "requirements", "fichier": "campaign_directive.json", "valeur": ["Aishah Sofey point focal", "watermark obligatoire, opacite >= 75%, centre", "tiktok: tag @aishah #aishahsofey"], "source": "telegram"}
+{"quand": "2026-12-01", "cle": "banned", "fichier": "campaign_directive.json", "valeur": ["botting", "bait"], "source": "telegram"}

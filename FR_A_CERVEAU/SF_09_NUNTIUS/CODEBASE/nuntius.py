@@ -237,8 +237,12 @@ def cmd_selection(arguments, chat_id):
     """
     reponse = (arguments or "").strip().lower()
     if reponse not in ("oui", "non", "ok", "refus"):
-        return ("Forme : /selection oui  ou  /selection non" + NL +
-                "La question en attente est dans ARCHIVUM/demande/pending/selection.json")
+        # sans reponse : on MONTRE la selection. On ne peut pas valider ce qu'on ne voit pas.
+        import selection_vue
+        vue = selection_vue.vue()
+        if vue:
+            return vue
+        return ("Aucune selection en attente. Forme : /selection oui  ou  /selection non")
     oui = reponse in ("oui", "ok")
     chemin = RACINE / "ARCHIVUM" / "demande" / "pending" / "selection.json"
     vod = None

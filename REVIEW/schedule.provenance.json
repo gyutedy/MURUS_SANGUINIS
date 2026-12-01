@@ -13,7 +13,7 @@
     16277.8,
     23513.4
   ],
-  "sha256_calendrier": "a01b6b682e8f689e78faaa243abbc3491a883e729b40f71fafd574ceefe0446e",
+  "sha256_calendrier": "34ad57aa5167ec328e6a0b8aa5cd9775008ed33cf9ace674a2dde262df630400",
   "signature_requise": true,
   "note": "sans validated_by_magos: true, la publication refuse (code 3)"
 }

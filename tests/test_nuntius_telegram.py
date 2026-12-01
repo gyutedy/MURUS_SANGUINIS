@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -20,6 +21,7 @@ def _up(texte, chat=OPERATEUR, uid=1):
 
 
 import tempfile
+import selection_vue
 
 def test_t40_chat_etranger_ignore():
     d = parse.analyser(_up("/rendu", chat="999999999"), [OPERATEUR])
@@ -279,6 +281,32 @@ def test_t118_la_question_du_projet_trouve_sa_reponse():
     guide = (RACINE / "FR_A_CERVEAU/SF_09_NUNTIUS/CODEBASE/guide.py").read_text(
         encoding="utf-8")
     assert "/selection" in guide, "commande non documentee dans le guide"
+
+
+def test_t119_la_selection_est_montree_pas_seulement_posee():
+    """On ne valide pas ce qu'on ne voit pas.
+
+    La question etait posee avec une selection que l'operateur ne pouvait voir que
+    dans le depot, et sans les deux versions (EN source, FR comprehension). La vue
+    doit exister, etre branchee sur /selection sans argument, et ne jamais casser
+    sans cle de modele.
+    """
+    import selection_vue
+    source = (RACINE / "FR_A_CERVEAU/SF_09_NUNTIUS/CODEBASE/nuntius.py").read_text(
+        encoding="utf-8")
+    assert "selection_vue" in source, "/selection sans argument doit montrer la selection"
+    assert "def vue" in Path(selection_vue.__file__).read_text(encoding="utf-8")
+    # sans cle, la traduction rend None au lieu de lever : la vue reste lisible
+    ancien = os.environ.pop("NVIDIA_API_KEY", None)
+    try:
+        assert selection_vue.traduire("un titre de test", {}) is None
+    finally:
+        if ancien is not None:
+            os.environ["NVIDIA_API_KEY"] = ancien
+    # le siege doit envoyer la liste a l'operateur
+    siege = (RACINE / ".github/workflows/murus_siege.yml").read_text(encoding="utf-8")
+    assert "selection_vue.py" in siege, \
+        "le siege doit montrer la selection sur Telegram, pas seulement dans le depot"
 
 
 if __name__ == "__main__":
