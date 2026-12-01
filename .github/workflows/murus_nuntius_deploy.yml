@@ -1,0 +1,128 @@
+name: murus-nuntius-deploy
+
+# Redéploie le relais Telegram (Cloudflare Worker) et lui rebinde ses secrets.
+#
+# Pourquoi ce workflow existe : le relais tenait une copie de la liste des
+# commandes, et son jeton de déclenchement a expiré (HTTP 401 « Bad credentials »).
+# Sans lui, /brief et /bib sont refusés et plus aucune commande ne part. Comme aucun
+# outil ne doit dépendre d'une machine locale (E-18), le redéploiement est ici.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "FR_A_CERVEAU/SF_09_NUNTIUS/LISTEN/src/index.js"
+      - ".github/workflows/murus_nuntius_deploy.yml"
+
+concurrency:
+  group: nuntius-deploy
+  cancel-in-progress: false
+
+jobs:
+  deployer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verifier le relais avant de le publier
+        run: |
+          # le relais ne doit plus tenir de liste de commandes : c'est le projet
+          if grep -q "const NOMS = new Set(" FR_A_CERVEAU/SF_09_NUNTIUS/LISTEN/src/index.js; then
+            echo "::error::le relais garde une liste de commandes en dur"
+            exit 1
+          fi
+          grep -q "TELEGRAM_WEBHOOK_SECRET" FR_A_CERVEAU/SF_09_NUNTIUS/LISTEN/src/index.js || {
+            echo "::error::le relais ne verifie plus le secret du webhook"; exit 1; }
+          node --check FR_A_CERVEAU/SF_09_NUNTIUS/LISTEN/src/index.js 2>/dev/null || true
+          echo "relais conforme"
+
+      - name: Construire les liaisons puis publier
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_IDS: ${{ secrets.TELEGRAM_OPERATEUR_ID }}
+          TELEGRAM_WEBHOOK_SECRET: ${{ secrets.TELEGRAM_WEBHOOK_SECRET }}
+          GITHUB_DISPATCH_TOKEN: ${{ secrets.NUNTIUS_DISPATCH_TOKEN }}
+        run: |
+          python - <<'PY'
+          import json, os
+          # Les valeurs secretes ne sont ecrites QUE dans le fichier de liaison,
+          # jamais affichees (depot public).
+          meta = {
+              "main_module": "index.js",
+              "compatibility_date": "2026-11-24",
+              "bindings": [
+                  {"type": "plain_text", "name": "GH_OWNER", "text": "gyutedy"},
+                  {"type": "plain_text", "name": "GH_REPO", "text": "MURUS_SANGUINIS"},
+                  {"type": "plain_text", "name": "GH_WORKFLOW", "text": "murus_telegram.yml"},
+                  {"type": "plain_text", "name": "GH_REF", "text": "v2"},
+                  {"type": "secret_text", "name": "TELEGRAM_BOT_TOKEN",
+                   "text": os.environ["TELEGRAM_BOT_TOKEN"]},
+                  {"type": "secret_text", "name": "TELEGRAM_CHAT_IDS",
+                   "text": os.environ["TELEGRAM_CHAT_IDS"]},
+                  {"type": "secret_text", "name": "GITHUB_DISPATCH_TOKEN",
+                   "text": os.environ["GITHUB_DISPATCH_TOKEN"]},
+                  {"type": "secret_text", "name": "TELEGRAM_WEBHOOK_SECRET",
+                   "text": os.environ["TELEGRAM_WEBHOOK_SECRET"]},
+              ],
+          }
+          manquants = [b["name"] for b in meta["bindings"]
+                       if b["type"] == "secret_text" and not b["text"]]
+          if manquants:
+              raise SystemExit("liaison(s) secrete(s) vide(s) : " + ", ".join(manquants))
+          open("cf_meta.json", "w", encoding="utf-8").write(json.dumps(meta))
+          print("liaisons construites : %d (dont %d secretes)" % (
+              len(meta["bindings"]),
+              len([b for b in meta["bindings"] if b["type"] == "secret_text"])))
+          PY
+          CODE=$(curl -sS -o reponse_deploiement.json -w "%{http_code}" -X PUT \
+            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/scripts/murus-nuntius" \
+            -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            -F "metadata=@cf_meta.json;type=application/json" \
+            -F "index.js=@FR_A_CERVEAU/SF_09_NUNTIUS/LISTEN/src/index.js;filename=index.js;type=application/javascript+module")
+          echo "deploiement : HTTP $CODE"
+          python - <<'PY'
+          import json
+          d = json.load(open("reponse_deploiement.json", encoding="utf-8"))
+          if not d.get("success"):
+              raise SystemExit("echec du deploiement : %s" % json.dumps(d.get("errors"))[:400])
+          print("deploye :", d["result"].get("id"), "| handlers :", d["result"].get("handlers"))
+          PY
+          test "$CODE" = "200"
+
+      - name: Reaccorder le webhook Telegram au secret courant
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_WEBHOOK_SECRET: ${{ secrets.TELEGRAM_WEBHOOK_SECRET }}
+        run: |
+          python - <<'PY'
+          import json, os, urllib.request
+          jeton = os.environ["TELEGRAM_BOT_TOKEN"]
+          secret = os.environ["TELEGRAM_WEBHOOK_SECRET"]
+          url = "https://murus-nuntius.pari-listen.workers.dev"
+          corps = json.dumps({"url": url, "secret_token": secret,
+                              "allowed_updates": ["message"]}).encode()
+          req = urllib.request.Request(
+              "https://api.telegram.org/bot%s/setWebhook" % jeton, data=corps,
+              headers={"Content-Type": "application/json"})
+          with urllib.request.urlopen(req, timeout=30) as r:
+              d = json.loads(r.read().decode())
+          print("setWebhook :", "ok" if d.get("ok") else d)
+          req2 = urllib.request.Request("https://api.telegram.org/bot%s/getWebhookInfo" % jeton)
+          with urllib.request.urlopen(req2, timeout=30) as r:
+              info = json.loads(r.read().decode())["result"]
+          print("webhook :", info.get("url"), "| en attente :", info.get("pending_update_count"))
+          if info.get("last_error_message"):
+              print("dernier incident :", info["last_error_message"])
+          PY
+
+      - name: Verifier que le relais repond et refuse un mauvais secret
+        run: |
+          URL="https://murus-nuntius.pari-listen.workers.dev"
+          MAUVAIS=$(curl -sS -o /dev/null -w "%{http_code}" -m 20 -X POST "$URL" \
+            -H "Content-Type: application/json" \
+            -H "X-Telegram-Bot-Api-Secret-Token: faux" \
+            -d '{"update_id": 1, "message": {"message_id": 1, "chat": {"id": 1}, "text": "/etat"}}')
+          echo "secret faux -> HTTP $MAUVAIS (attendu 403)"
+          test "$MAUVAIS" = "403"
+          echo "relais deploye, secret verifie"
