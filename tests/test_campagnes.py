@@ -491,5 +491,35 @@ def test_t105_chaque_campagne_ecrit_dans_sa_propre_directive(tmp_path):
          directives.DECLARATIONS) = ancien
 
 
+def test_t106_une_directive_appliquee_rend_la_campagne_prete(tmp_path):
+    """Appliquer une directive doit marquer la campagne prete.
+
+    Sans ce marquage elle restait "a declarer" pour toujours : la boussole
+    repetait la meme demande alors que la directive etait deja posee.
+    """
+    reg, jour = tmp_path / "campagnes.json", tmp_path / "cj.jsonl"
+    directe = tmp_path / "campaign_directive.json"
+    decl = tmp_path / "operator_declarations.json"
+    directe.write_text("{}", encoding="utf-8")
+    decl.write_text("{}", encoding="utf-8")
+    ancien = (campagnes.ETAT, campagnes.JOURNAL, directives.DIRECTIVE,
+              directives.DECLARATIONS)
+    campagnes.ETAT, campagnes.JOURNAL = reg, jour
+    directives.DIRECTIVE, directives.DECLARATIONS = directe, decl
+    jeton = _jeton_test()
+    try:
+        campagnes.creer("T_1", star="T", token=jeton, meme_directive=False, etat=reg)
+        assert campagnes.actif().get("directive_prete") is False
+        cc.repondre_directive("star: Titi")
+        assert campagnes.actif().get("directive_prete") is True, \
+            "une directive appliquee doit rendre la campagne prete"
+    finally:
+        (campagnes.ETAT, campagnes.JOURNAL, directives.DIRECTIVE,
+         directives.DECLARATIONS) = ancien
+        for reste in (campagnes.RACINE / "ARCHIVUM" / "campaign" / "directives").glob(
+                "%s.json" % jeton):
+            reste.unlink()
+
+
 if __name__ == "__main__":
     sys.exit(_main())

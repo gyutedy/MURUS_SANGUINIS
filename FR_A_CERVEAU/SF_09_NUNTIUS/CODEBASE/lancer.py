@@ -102,7 +102,7 @@ def lancer(arguments, verdicts, campagne=None, url_defaut=None, registre=None,
         return ("REFUS : %s. Rien n'a ete lance." % e)
     if not active.get("directive_prete", True):
         return ("REFUS : la campagne %s n'a pas encore sa directive. Colle ton bloc "
-                "(plateformes, taux, budget...) puis relance. Rien n'a ete lance."
+                "ton brief entier puis relance. Rien n'a ete lance."
                 % active.get("star"))
     # Le nom qui compte est celui du REGISTRE (l'accord), pas le `campaign_id` du
     # brief : les verdicts sont ecrits sous ce nom-la.

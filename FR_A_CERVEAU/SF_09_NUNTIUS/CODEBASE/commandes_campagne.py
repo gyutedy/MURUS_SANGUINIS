@@ -54,7 +54,7 @@ def repondre_campagne(arguments, source="telegram"):
         texte = ("Campagne %s ACTIVE (star %s, token %s), directive NEUVE."
                  % (nom_campagne, c["star"], c["token"]))
         return (texte + NL +
-                "  -> ensuite : colle ton bloc (plateformes, taux, budget...), "
+                "  -> ensuite : colle ton bloc ton brief entier, "
                 "puis /lancer siege <url>")
 
     if morceaux[0].lower() == "supprimer":
@@ -132,6 +132,19 @@ def _directive_courante():
     return None
 
 
+def _marquer_prete():
+    """Une directive APPLIQUEE rend la campagne prete.
+
+    Sans ce marquage elle restait "a declarer" pour toujours : la boussole repetait
+    la meme demande alors que la directive etait deja posee. (Perdu une fois par un
+    `git reset --hard` : cette fois il est verifie par une porte.)
+    """
+    try:
+        campagnes.marquer_directive_prete()
+    except campagnes.Refus:
+        pass  # aucune campagne active : il n'y a rien a marquer
+
+
 def _chemin_brouillon():
     c = campagnes.actif()
     if not c:
@@ -201,6 +214,7 @@ def repondre_directive(arguments, source="telegram"):
         try:
             jour = directives.appliquer(brouillon["bloc"], source=source,
                                         directe=_directive_courante())
+            _marquer_prete()
         except directives.Refus as e:
             return "REFUS : %s. Rien n'a ete applique." % e
         _chemin_brouillon().unlink()
@@ -236,6 +250,7 @@ def repondre_directive(arguments, source="telegram"):
     try:
         jour = directives.appliquer(bloc, source=source,
                                     directe=_directive_courante())
+        _marquer_prete()
     except directives.Refus as e:
         # 3. ca ressemble a un brief colle : on le LIT au lieu de refuser
         if len(bloc) > 150 or "#" in bloc or "- " in bloc:
