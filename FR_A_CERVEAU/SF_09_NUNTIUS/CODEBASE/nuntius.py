@@ -228,6 +228,18 @@ def cmd_lancer(arguments, chat_id):
                          url_defaut="https://www.twitch.tv/videos/2909800627")
 
 
+def cmd_transcripts(arguments, chat_id):
+    """D'ou vient chaque transcript : lien de VOD, mots, empreinte verifiee.
+
+    Un transcript sans provenance n'est pas 'probablement bon', il est d'origine
+    inconnue — et cette commande le dit sans detour.
+    """
+    import sys as _sys
+    _sys.path.insert(0, str(RACINE / "FR_A_CERVEAU" / "SF_05_VOX" / "CODEBASE"))
+    import provenance
+    return provenance.lister()
+
+
 def cmd_selection(arguments, chat_id):
     """Repondre a la question que le projet pose sur la selection M1.
 
@@ -542,7 +554,7 @@ COMMANDES = {
     "/parcours": cmd_parcours, "/verdict": cmd_verdict, "/vive": cmd_vive,
     "/rendu": cmd_rendu, "/stop": cmd_stop, "/publier": cmd_publier,
     "/bib": cmd_bib, "/brief": cmd_brief, "/diag": cmd_diag,
-    "/selection": cmd_selection,
+    "/selection": cmd_selection, "/transcripts": cmd_transcripts,
 }
 
 

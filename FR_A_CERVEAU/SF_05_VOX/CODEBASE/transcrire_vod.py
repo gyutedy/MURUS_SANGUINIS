@@ -320,6 +320,15 @@ def main(argv=None):
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(transcript, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
+    # L'acte de naissance du transcript : sans lui, un fichier nomme v<id> ne prouve
+    # rien sur la VOD dont il vient (cause payee : un transcript sans aucun lien).
+    try:
+        import provenance as _prov
+        _prov.ecrire(args.vod, out, modele=args.model, chunks=args.chunks)
+        print("provenance ecrite : %s" % out.name)
+    except (ImportError, ValueError, FileNotFoundError, OSError) as e:
+        print("PROVENANCE NON ECRITE : %s" % e)
+
     rapport = {
         "schema": "murus.transcription_report.v1",
         "source": str(args.vod),

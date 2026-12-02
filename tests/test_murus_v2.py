@@ -19,6 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RACINE = ROOT
+sys.path.insert(0, str(ROOT / "FR_A_CERVEAU/SF_05_VOX/CODEBASE"))
 RUNNER = ROOT / "FR_B_CREATION/SF_12_FABRICA/vive/vive_runner.py"
 VENDOR = ROOT / "FR_B_CREATION/SF_12_FABRICA/vive/vendor/neonclipping"
 PLAN = ROOT / "TRACKING/PLAN_V2.md"
@@ -608,6 +609,44 @@ def test_t36_transcript_ecrit_est_transcript_lu():
     ecrivain = (ROOT / "FR_A_CERVEAU/SF_05_VOX/CODEBASE/transcrire_vod.py").read_text(encoding="utf-8")
     assert '"end": round(fin, 3)' in ecrivain, "les segments n'annoncent plus leur fin"
     assert '"words": [' in ecrivain, "le transcript n'expose plus la liste plate des mots"
+
+
+def test_t120_un_transcript_dit_dou_il_vient(tmp_path=None):
+    """Un transcript sans provenance est d'origine inconnue, pas 'probablement bon'.
+
+    Cause payee : `v2938920024_transcript.json` existait, 9480 mots, et RIEN ne
+    disait de quelle VOD il venait — la seule trace etait `/tmp/vod/audio.wav`. Un
+    tel fichier se propage dans tous les clips avec l'air d'etre bon.
+    """
+    import json as _json
+    import tempfile
+    import provenance
+    dossier = tmp_path or Path(tempfile.mkdtemp())
+    transcript = dossier / "v123456789_transcript.json"
+    transcript.write_text(_json.dumps({"words": [{"word": "a"}] * 3,
+                                       "segments": [{"words": []}]}), encoding="utf-8")
+    # 1. sans provenance : refuse
+    ok, motif = provenance.verifier(transcript)
+    assert not ok and "AUCUNE provenance" in motif, motif
+    # 2. avec provenance : accepte, et le lien est lisible
+    provenance.ecrire("https://twitch.tv/videos/123456789", transcript, modele="test")
+    ok, motif = provenance.verifier(transcript)
+    assert ok, motif
+    assert "123456789" in motif
+    assert provenance.chemin_provenance(transcript).exists()
+    # 3. un transcript modifie apres coup ne passe plus (l'empreinte a change)
+    transcript.write_text(_json.dumps({"words": [], "segments": [], "triche": True}),
+                          encoding="utf-8")
+    ok, motif = provenance.verifier(transcript)
+    assert not ok and "empreinte" in motif, motif
+    # 4. un lien qui ne correspond pas au nom du fichier est refuse a l'ecriture
+    autre = dossier / "v999999999_transcript.json"
+    autre.write_text("{}", encoding="utf-8")
+    try:
+        provenance.ecrire("https://twitch.tv/videos/123456789", autre)
+        raise AssertionError("un transcript ne doit pas accepter le lien d'une autre VOD")
+    except ValueError as e:
+        assert "ne correspond pas" in str(e)
 
 
 if __name__ == "__main__":

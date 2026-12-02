@@ -80,10 +80,21 @@ jobs:
           VOD_URL: ${{ inputs.vod_url }}
         run: |
           VID=$(echo "$VOD_URL" | grep -oE '[0-9]{6,}' | head -1)
-          if [ -f "ARCHIVUM/montage/transcripts/v${VID}_transcript.json" ]; then
-            echo "transcript déjà dans ARCHIVUM pour v$VID : ingestion sautée"
+          FICHIER="ARCHIVUM/montage/transcripts/v${VID}_transcript.json"
+          if [ ! -f "$FICHIER" ]; then
+            echo "aucun transcript pour v$VID : on le produit"
+            echo "skip=0" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # Un fichier au bon nom ne prouve RIEN : il faut son acte de naissance et
+          # que le lien corresponde. Sinon on a le transcript d'une autre video, et
+          # tout ce qui en sort est faux sans le dire.
+          if python FR_A_CERVEAU/SF_05_VOX/CODEBASE/provenance.py --verifier; then
+            echo "transcript v$VID reutilise : provenance verifiee"
+            python FR_A_CERVEAU/SF_05_VOX/CODEBASE/provenance.py --verifier | grep -i "$VID" || true
             echo "skip=1" >> "$GITHUB_OUTPUT"
           else
+            echo "::warning::transcript v$VID present mais SANS provenance valable : on retranscrit"
             echo "skip=0" >> "$GITHUB_OUTPUT"
           fi
 

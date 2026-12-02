@@ -1,0 +1,17 @@
+{
+  "vod_url": "https://twitch.tv/videos/2938920024",
+  "vid": "2938920024",
+  "transcript": "v2938920024_transcript.json",
+  "sha256": "9207ccbcf7485d0cf9479f01f358da61f8ed9046b41333f5bbca0fae50c3fc02",
+  "octets": 3988916,
+  "mots": 9480,
+  "segments": 1081,
+  "duree_sec": 4845.74,
+  "langue": "en",
+  "modele": "faster-whisper (CPU, Actions)",
+  "chunks": "8",
+  "run": null,
+  "quand": "2026-12-02T06:15:34Z",
+  "mesuree": false,
+  "note": "reconstituee apres coup : le lien vient du declenchement, pas d'une trace ecrite au moment de la transcription"
+}
